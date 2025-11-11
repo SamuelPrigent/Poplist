@@ -35,9 +35,9 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-4">
-            <Link to="/account/watchlists">
+            <Link to="/watchlists">
               <Button variant="ghost" size="icon">
-                <Bookmark className="h-5 w-5" />
+                <Bookmark className={`h-5 w-5 ${isAuthenticated ? 'fill-white' : ''}`} />
               </Button>
             </Link>
 
