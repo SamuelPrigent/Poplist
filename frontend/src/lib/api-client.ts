@@ -2,10 +2,56 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 interface RequestOptions extends Omit<RequestInit, 'body'> {
   body?: unknown;
+  _isRetry?: boolean; // Internal flag to prevent infinite retry loops
 }
 
-async function request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
-  const { body, ...restOptions } = options;
+// Callback to notify the app when tokens are invalid (for auto-logout)
+let onAuthError: (() => void) | null = null;
+
+export function setAuthErrorHandler(handler: () => void) {
+  onAuthError = handler;
+}
+
+// Track if a refresh is already in progress to avoid multiple concurrent refreshes
+let refreshPromise: Promise<boolean> | null = null;
+
+async function refreshAccessToken(): Promise<boolean> {
+  // If a refresh is already in progress, wait for it
+  if (refreshPromise) {
+    return refreshPromise;
+  }
+
+  refreshPromise = (async () => {
+    try {
+      const response = await fetch(`${API_URL}/auth/refresh`, {
+        method: "POST",
+        credentials: "include",
+      });
+
+      if (response.ok) {
+        console.log("✅ Access token refreshed successfully");
+        return true;
+      }
+
+      // Silent fail - refresh token expired is expected behavior
+      return false;
+    } catch {
+      // Silent fail - network errors are rare and will be caught elsewhere
+      return false;
+    } finally {
+      // Clear the promise after completion
+      refreshPromise = null;
+    }
+  })();
+
+  return refreshPromise;
+}
+
+async function request<T>(
+  endpoint: string,
+  options: RequestOptions = {},
+): Promise<T> {
+  const { body, _isRetry, ...restOptions } = options;
 
   const config: RequestInit = {
     ...restOptions,
@@ -21,6 +67,35 @@ async function request<T>(endpoint: string, options: RequestOptions = {}): Promi
   }
 
   const response = await fetch(`${API_URL}${endpoint}`, config);
+
+  // Handle 401 Unauthorized - try to refresh token
+  // Exclude /auth/refresh, /auth/logout, and /auth/me from auto-refresh
+  // /auth/me is excluded because 401 is expected when not authenticated
+  const shouldAttemptRefresh =
+    response.status === 401 &&
+    !_isRetry &&
+    endpoint !== "/auth/refresh" &&
+    endpoint !== "/auth/logout" &&
+    endpoint !== "/auth/me";
+
+  if (shouldAttemptRefresh) {
+    console.log("🔄 Access token expired, attempting refresh...");
+
+    const refreshed = await refreshAccessToken();
+
+    if (refreshed) {
+      // Retry the original request with the new access token
+      console.log("🔄 Retrying original request with new token...");
+      return request<T>(endpoint, { ...options, _isRetry: true });
+    }
+
+    // Refresh failed - notify the app to logout (will clean cookies)
+    console.log("🚪 Refresh failed, triggering logout...");
+    if (onAuthError) {
+      onAuthError();
+    }
+    throw new Error("Session expired. Please log in again.");
+  }
 
   if (!response.ok) {
     const error = await response.json().catch(() => ({ error: 'Request failed' }));
