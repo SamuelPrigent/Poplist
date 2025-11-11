@@ -5,7 +5,7 @@ import { useAuth } from "@/context/auth-context";
 import { useState } from "react";
 import { AuthDrawer } from "@/features/auth/AuthDrawer";
 import { useLanguageStore } from "@/store/language";
-import play from "../../../public/4.png";
+import play from "../../assets/play.png";
 
 export function Header() {
   const { isAuthenticated, logout } = useAuth();
