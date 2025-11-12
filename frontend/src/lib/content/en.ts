@@ -90,6 +90,21 @@ export const en: Content = {
       movie: "Movie",
       series: "Series",
     },
+    // Item Details Modal
+    itemDetails: {
+      loading: "Loading...",
+      error: "Failed to load details",
+      mediaDetails: "Media Details",
+      fullDetailsFor: "Full details for",
+      loadingDetails: "Loading details",
+      notAvailable: "N/A",
+      votes: "votes",
+      synopsis: "Synopsis",
+      director: "Director",
+      creator: "Creator",
+      availableOn: "Available on",
+      mainCast: "Main Cast",
+    },
   },
 
   // Home Page

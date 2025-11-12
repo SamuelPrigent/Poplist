@@ -5,7 +5,7 @@ import { User } from '../models/User.model.js';
 import { OneTimeInvite } from '../models/OneTimeInvite.model.js';
 import { generateTokenId, hashToken } from '../lib/jwt.js';
 import { Types } from 'mongoose';
-import { enrichMediaData, searchMedia } from '../services/tmdb.service.js';
+import { enrichMediaData, searchMedia, getFullMediaDetails } from '../services/tmdb.service.js';
 import { v2 as cloudinary } from 'cloudinary';
 
 /**
@@ -859,5 +859,37 @@ export async function searchTMDB(req: Request, res: Response): Promise<void> {
   } catch (error) {
     console.error('Error searching TMDB:', error);
     res.status(500).json({ error: 'Failed to search media' });
+  }
+}
+
+// Get full details for a specific media item (movie or TV show)
+export async function getItemDetails(req: Request, res: Response): Promise<void> {
+  try {
+    const { tmdbId, type } = req.params;
+    const language = (req.query.language as string) || 'fr-FR';
+
+    if (!tmdbId || !type) {
+      res.status(400).json({ error: 'tmdbId and type are required' });
+      return;
+    }
+
+    if (type !== 'movie' && type !== 'tv') {
+      res.status(400).json({ error: 'type must be either "movie" or "tv"' });
+      return;
+    }
+
+    console.log(`🔍 [ITEM DETAILS] Fetching details for ${type} ${tmdbId}`);
+
+    const details = await getFullMediaDetails(tmdbId, type, language);
+
+    if (!details) {
+      res.status(404).json({ error: 'Media details not found' });
+      return;
+    }
+
+    res.json({ details });
+  } catch (error) {
+    console.error('Error fetching item details:', error);
+    res.status(500).json({ error: 'Failed to fetch media details' });
   }
 }

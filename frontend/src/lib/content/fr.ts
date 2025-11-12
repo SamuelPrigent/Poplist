@@ -92,6 +92,21 @@ export const fr: Content = {
       movie: "Film",
       series: "Série",
     },
+    // Item Details Modal
+    itemDetails: {
+      loading: "Chargement...",
+      error: "Échec du chargement des détails",
+      mediaDetails: "Détails du média",
+      fullDetailsFor: "Détails complets pour",
+      loadingDetails: "Chargement des détails",
+      notAvailable: "N/A",
+      votes: "votes",
+      synopsis: "Synopsis",
+      director: "Réalisateur",
+      creator: "Créateur",
+      availableOn: "Disponible sur",
+      mainCast: "Acteurs principaux",
+    },
   },
 
   // Home Page

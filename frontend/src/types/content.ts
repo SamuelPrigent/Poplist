@@ -77,6 +77,20 @@ export interface Content {
       movie: string;
       series: string;
     };
+    itemDetails: {
+      loading: string;
+      error: string;
+      mediaDetails: string;
+      fullDetailsFor: string;
+      loadingDetails: string;
+      notAvailable: string;
+      votes: string;
+      synopsis: string;
+      director: string;
+      creator: string;
+      availableOn: string;
+      mainCast: string;
+    };
   };
   home: {
     hero: {
