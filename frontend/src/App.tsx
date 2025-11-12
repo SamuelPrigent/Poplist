@@ -74,6 +74,9 @@ function App() {
                   </OfflineWatchlistRoute>
                 }
               />
+
+              {/* Catch-all route for 404 - redirect to home */}
+              <Route path="*" element={<SmartRedirect authenticatedPath="/" unauthenticatedPath="/" />} />
             </Routes>
           </main>
           <Footer />

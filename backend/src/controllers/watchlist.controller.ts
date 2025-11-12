@@ -9,6 +9,14 @@ import { enrichMediaData, searchMedia, getFullMediaDetails } from '../services/t
 import { v2 as cloudinary } from 'cloudinary';
 
 /**
+ * Validate if an ID is a valid MongoDB ObjectId
+ * Returns false for offline IDs or invalid ObjectIds
+ */
+function isValidWatchlistId(id: string): boolean {
+  return !id.startsWith('offline-') && Types.ObjectId.isValid(id);
+}
+
+/**
  * Extract Cloudinary public_id from a Cloudinary URL
  * Example: https://res.cloudinary.com/dxqyjaa91/image/upload/v1762789942/watchlists/abc123.jpg
  * Returns: watchlists/abc123
@@ -128,6 +136,11 @@ export async function updateWatchlist(req: Request, res: Response): Promise<void
     const { id } = req.params;
     const data = updateWatchlistSchema.parse(req.body);
 
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
     const watchlist = await Watchlist.findById(id);
 
     if (!watchlist) {
@@ -203,6 +216,11 @@ export async function deleteWatchlist(req: Request, res: Response): Promise<void
     const userId = req.user!.sub;
     const { id } = req.params;
 
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
     const watchlist = await Watchlist.findById(id);
 
     if (!watchlist) {
@@ -228,6 +246,11 @@ export async function createShareLink(req: Request, res: Response): Promise<void
   try {
     const userId = req.user!.sub;
     const { id } = req.params;
+
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
 
     const watchlist = await Watchlist.findById(id);
 
@@ -273,6 +296,11 @@ export async function addCollaborator(req: Request, res: Response): Promise<void
     const { id } = req.params;
     const { email } = addCollaboratorSchema.parse(req.body);
 
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
     const watchlist = await Watchlist.findById(id);
 
     if (!watchlist) {
@@ -317,7 +345,12 @@ export async function getPublicWatchlist(req: Request, res: Response): Promise<v
   try {
     const { id } = req.params;
 
-    const watchlist = await Watchlist.findById(id).populate('ownerId', 'email');
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
+    const watchlist = await Watchlist.findById(id).populate('ownerId', 'email username');
 
     if (!watchlist) {
       res.status(404).json({ error: 'Watchlist not found' });
@@ -341,7 +374,12 @@ export async function getWatchlistById(req: Request, res: Response): Promise<voi
     const userId = req.user!.sub;
     const { id } = req.params;
 
-    const watchlist = await Watchlist.findById(id).populate('ownerId', 'email');
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
+    const watchlist = await Watchlist.findById(id).populate('ownerId', 'email username');
 
     if (!watchlist) {
       res.status(404).json({ error: 'Watchlist not found' });
@@ -370,6 +408,11 @@ export async function addItemToWatchlist(req: Request, res: Response): Promise<v
     const userId = req.user!.sub;
     const { id } = req.params;
     const data = addItemSchema.parse(req.body);
+
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
 
     const watchlist = await Watchlist.findById(id);
 
@@ -523,6 +566,11 @@ export async function reorderItems(req: Request, res: Response): Promise<void> {
     const { id } = req.params;
     const { orderedTmdbIds } = reorderItemsSchema.parse(req.body);
 
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
     const watchlist = await Watchlist.findById(id);
 
     if (!watchlist) {
@@ -609,6 +657,11 @@ export async function uploadCover(req: Request, res: Response): Promise<void> {
     const { id } = req.params;
 
     console.log('📸 [UPLOAD] Starting image upload for watchlist:', id);
+
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
 
     const watchlist = await Watchlist.findById(id);
 
@@ -738,6 +791,11 @@ export async function deleteCover(req: Request, res: Response): Promise<void> {
     const { id } = req.params;
 
     console.log('🗑️  [DELETE] Starting image deletion for watchlist:', id);
+
+    if (!isValidWatchlistId(id)) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
 
     const watchlist = await Watchlist.findById(id);
 
