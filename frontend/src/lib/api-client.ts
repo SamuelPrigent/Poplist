@@ -157,6 +157,24 @@ export const authAPI = {
     request("/auth/refresh", {
       method: "POST",
     }),
+
+  updateUsername: (username: string) =>
+    request("/auth/profile/username", {
+      method: "PUT",
+      body: { username },
+    }),
+
+  changePassword: (oldPassword: string, newPassword: string) =>
+    request("/auth/profile/password", {
+      method: "PUT",
+      body: { oldPassword, newPassword },
+    }),
+
+  updateLanguage: (language: string) =>
+    request("/auth/profile/language", {
+      method: "PUT",
+      body: { language },
+    }),
 };
 
 // Watchlist API
@@ -178,6 +196,7 @@ export interface WatchlistItem {
 export interface WatchlistOwner {
   _id?: string;
   email: string;
+  username?: string;
   [key: string]: unknown;
 }
 
