@@ -92,6 +92,12 @@ export const fr: Content = {
       movie: "Film",
       series: "Série",
     },
+    // Series info
+    seriesInfo: {
+      season: "saison",
+      seasons: "saisons",
+      episodes: "épisodes",
+    },
     // Item Details Modal
     itemDetails: {
       loading: "Chargement...",
@@ -106,6 +112,7 @@ export const fr: Content = {
       creator: "Créateur",
       availableOn: "Disponible sur",
       mainCast: "Acteurs principaux",
+      seeMore: "Voir plus",
     },
   },
 

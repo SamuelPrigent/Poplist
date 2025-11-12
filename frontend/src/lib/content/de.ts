@@ -90,6 +90,12 @@ export const de: Content = {
       movie: "Film",
       series: "Serie",
     },
+    // Series info
+    seriesInfo: {
+      season: "Staffel",
+      seasons: "Staffeln",
+      episodes: "Episoden",
+    },
     // Item Details Modal
     itemDetails: {
       loading: "Lädt...",
@@ -104,6 +110,7 @@ export const de: Content = {
       creator: "Schöpfer",
       availableOn: "Verfügbar auf",
       mainCast: "Hauptbesetzung",
+      seeMore: "Mehr sehen",
     },
   },
 

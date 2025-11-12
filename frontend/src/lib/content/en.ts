@@ -90,6 +90,12 @@ export const en: Content = {
       movie: "Movie",
       series: "Series",
     },
+    // Series info
+    seriesInfo: {
+      season: "season",
+      seasons: "seasons",
+      episodes: "episodes",
+    },
     // Item Details Modal
     itemDetails: {
       loading: "Loading...",
@@ -104,6 +110,7 @@ export const en: Content = {
       creator: "Creator",
       availableOn: "Available on",
       mainCast: "Main Cast",
+      seeMore: "See more",
     },
   },
 
