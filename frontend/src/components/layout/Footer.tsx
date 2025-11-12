@@ -7,7 +7,10 @@ import { ChevronDown } from "lucide-react";
 const languages: { code: Language; flag: string; name: string }[] = [
   { code: "fr", flag: "🇫🇷", name: "Français" },
   { code: "en", flag: "🇬🇧", name: "English" },
+  { code: "de", flag: "🇩🇪", name: "Deutsch" },
   { code: "es", flag: "🇪🇸", name: "Español" },
+  { code: "it", flag: "🇮🇹", name: "Italiano" },
+  { code: "pt", flag: "🇵🇹", name: "Português" },
 ];
 
 export function Footer() {
