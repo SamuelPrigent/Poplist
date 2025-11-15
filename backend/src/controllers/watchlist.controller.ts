@@ -948,7 +948,7 @@ export async function getItemDetails(req: Request, res: Response): Promise<void>
       return;
     }
 
-    console.log(`🔍 [ITEM DETAILS] Fetching details for ${type} ${tmdbId}`);
+    // console.log(`🔍 [ITEM DETAILS] Fetching details for ${type} ${tmdbId}`);
 
     const details = await getFullMediaDetails(tmdbId, type, language);
 
