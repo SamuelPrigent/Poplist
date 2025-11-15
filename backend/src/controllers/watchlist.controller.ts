@@ -39,6 +39,8 @@ const watchlistItemSchema = z.object({
   type: z.enum(['movie', 'tv']),
   platformList: z.array(z.string()).default([]),
   runtime: z.number().optional(),
+  numberOfSeasons: z.number().optional(),
+  numberOfEpisodes: z.number().optional(),
   addedAt: z.string().or(z.date()).optional(),
 });
 
@@ -185,7 +187,13 @@ export async function updateWatchlist(req: Request, res: Response): Promise<void
           .filter((p: any): p is { name: string; logoPath: string } => p !== null);
 
         return {
-          ...item,
+          tmdbId: item.tmdbId,
+          title: item.title,
+          posterUrl: item.posterUrl,
+          type: item.type,
+          runtime: item.runtime,
+          numberOfSeasons: item.numberOfSeasons,
+          numberOfEpisodes: item.numberOfEpisodes,
           platformList:
             cleanedPlatformList.length > 0
               ? cleanedPlatformList
@@ -624,6 +632,8 @@ export async function reorderItems(req: Request, res: Response): Promise<void> {
           posterUrl: item.posterUrl,
           type: item.type,
           runtime: item.runtime,
+          numberOfSeasons: item.numberOfSeasons,
+          numberOfEpisodes: item.numberOfEpisodes,
           addedAt: item.addedAt,
           platformList:
             cleanedPlatformList.length > 0
