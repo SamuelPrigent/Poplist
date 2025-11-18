@@ -1,17 +1,14 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { watchlistAPI } from "@/lib/api-client";
 import type { Watchlist } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
-import { Plus, Film, MoreVertical, Edit, Trash2 } from "lucide-react";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { Plus, Film } from "lucide-react";
 import { useLanguageStore } from "@/store/language";
 import { useWatchlistFiltersStore } from "@/store/watchlistFilters";
-import type { Content } from "@/types/content";
 import { CreateWatchlistDialog } from "@/components/Watchlist/CreateWatchlistDialog";
 import { EditWatchlistDialog } from "@/components/Watchlist/EditWatchlistDialog";
 import { DeleteWatchlistDialog } from "@/components/Watchlist/DeleteWatchlistDialog";
-import { useWatchlistThumbnail } from "@/hooks/useWatchlistThumbnail";
+import { WatchlistCard } from "@/components/Watchlist/WatchlistCard";
 import {
   Empty,
   EmptyHeader,
@@ -38,21 +35,18 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
-interface WatchlistCardProps {
+interface SortableWatchlistCardProps {
   watchlist: Watchlist;
   onEdit: (watchlist: Watchlist) => void;
   onDelete: (watchlist: Watchlist) => void;
-  content: Content;
 }
 
-function WatchlistCard({
+function SortableWatchlistCard({
   watchlist,
   onEdit,
   onDelete,
-  content,
-}: WatchlistCardProps) {
-  const navigate = useNavigate();
-  const thumbnailUrl = useWatchlistThumbnail(watchlist);
+}: SortableWatchlistCardProps) {
+  const { content } = useLanguageStore();
 
   // Use isOwner flag from backend
   const isOwner = watchlist.isOwner ?? false;
@@ -79,130 +73,22 @@ function WatchlistCard({
   };
 
   return (
-    <div
-      ref={setNodeRef}
-      style={style}
-      {...attributes}
-      {...(isDraggable ? listeners : {})}
-      className={`group rounded-lg p-2 transition-colors hover:bg-[#36363780] ${
-        isDraggable ? "cursor-grab active:cursor-grabbing" : ""
-      }`}
-    >
-      {/* Cover Image */}
-      <div
-        onClick={(e) => {
-          e.stopPropagation();
-          navigate(`/account/watchlist/${watchlist._id}`);
-        }}
-        className="relative mb-3 aspect-[1/1] w-full overflow-hidden rounded-md bg-muted"
-      >
-        {thumbnailUrl ? (
-          <img
-            src={thumbnailUrl}
-            alt={watchlist.name}
-            className="h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <Film className="h-12 w-12 text-muted-foreground" />
-          </div>
-        )}
-      </div>
-
-      {/* Text Info */}
-      <div className="flex items-center gap-2">
-        {/* Saved Badge - Indicates this is a followed watchlist, not owned */}
-        {!isOwner && (
-          <img
-            src="/src/assets/checkGreenFull.svg"
-            alt="Suivi"
-            className="h-4 w-4 flex-shrink-0"
-          />
-        )}
-
-        <h3
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/account/watchlist/${watchlist._id}`);
-          }}
-          className="line-clamp-2 text-sm font-semibold text-white"
-        >
-          {watchlist.name}
-        </h3>
-      </div>
-
-      <div className="mt-2 text-xs">
-        <span
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/account/watchlist/${watchlist._id}`);
-          }}
-          className="text-muted-foreground"
-        >
-          {watchlist.isPublic
-            ? content.watchlists.public
-            : content.watchlists.private}
-        </span>
-      </div>
-
-      <div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
-        <span
-          onClick={(e) => {
-            e.stopPropagation();
-            navigate(`/account/watchlist/${watchlist._id}`);
-          }}
-        >
-          {watchlist.items.length}{" "}
-          {watchlist.items.length === 1
-            ? content.watchlists.item
-            : content.watchlists.items}
-        </span>
-
-        {/* More Menu */}
-        <DropdownMenu.Root>
-          <DropdownMenu.Trigger asChild>
-            <button
-              onClick={(e) => e.stopPropagation()}
-              className="flex h-6 w-6 items-center justify-center rounded opacity-0 transition-opacity hover:bg-muted group-hover:opacity-100"
-            >
-              <MoreVertical className="h-4 w-4" />
-            </button>
-          </DropdownMenu.Trigger>
-
-          <DropdownMenu.Portal>
-            <DropdownMenu.Content
-              className="z-50 min-w-[180px] overflow-hidden rounded-md border border-border bg-popover p-1 shadow-md"
-              sideOffset={5}
-              onCloseAutoFocus={(e) => e.preventDefault()}
-            >
-              {/* Edit */}
-              <DropdownMenu.Item
-                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground"
-                onSelect={() => {
-                  onEdit(watchlist);
-                }}
-              >
-                <Edit className="mr-2 h-4 w-4" />
-                <span>{content.watchlists.editWatchlist}</span>
-              </DropdownMenu.Item>
-
-              {/* Delete */}
-              <DropdownMenu.Item
-                className="relative flex cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm text-red-500 outline-none transition-colors hover:bg-red-500/10 hover:text-red-500"
-                onSelect={() => {
-                  onDelete(watchlist);
-                }}
-              >
-                <Trash2 className="mr-2 h-4 w-4" />
-                <span>{content.watchlists.deleteWatchlist}</span>
-              </DropdownMenu.Item>
-            </DropdownMenu.Content>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
-      </div>
-    </div>
+    <WatchlistCard
+      watchlist={watchlist}
+      content={content}
+      href={`/account/watchlist/${watchlist._id}`}
+      onEdit={isOwner ? onEdit : undefined}
+      onDelete={isOwner ? onDelete : undefined}
+      showMenu={isOwner}
+      showVisibility={true}
+      showSavedBadge={!isOwner}
+      draggableProps={{
+        ref: setNodeRef,
+        style,
+        attributes,
+        listeners: isDraggable ? listeners : {},
+      }}
+    />
   );
 }
 
@@ -241,14 +127,14 @@ export function Watchlists() {
     try {
       setLoading(true);
       const data = await watchlistAPI.getMine();
-      console.log(
-        "📦 Watchlists received from backend:",
-        data.watchlists.map((w) => ({
-          name: w.name,
-          isOwner: w.isOwner,
-          isSaved: w.isSaved,
-        })),
-      );
+      //   console.log(
+      //     "📦 Watchlists received from backend:",
+      //     data.watchlists.map((w) => ({
+      //       name: w.name,
+      //       isOwner: w.isOwner,
+      //       isSaved: w.isSaved,
+      //     })),
+      //   );
       setWatchlists(data.watchlists);
     } catch (error) {
       console.error("Failed to fetch watchlists:", error);
@@ -314,7 +200,7 @@ export function Watchlists() {
 
   return (
     <div className="container mx-auto mb-32 px-4 py-8">
-      <div className="mb-4 mt-9 flex items-center justify-between">
+      <div className="mb-4 mt-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <h1 className="text-3xl font-bold text-white">
             {content.watchlists.title}
@@ -405,7 +291,7 @@ export function Watchlists() {
           >
             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {filteredWatchlists.map((watchlist) => (
-                <WatchlistCard
+                <SortableWatchlistCard
                   key={watchlist._id}
                   watchlist={watchlist}
                   onEdit={(wl) => {
@@ -416,7 +302,6 @@ export function Watchlists() {
                     setSelectedWatchlist(wl);
                     setDeleteDialogOpen(true);
                   }}
-                  content={content}
                 />
               ))}
             </div>
