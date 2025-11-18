@@ -128,6 +128,12 @@ export const en: Content = {
       duplicate: "Duplicate to my space",
       inviteCollaborator: "Invite a collaborator",
     },
+    contextMenu: {
+      addToWatchlist: "Add to Watchlist",
+      removeFromWatchlist: "Remove from Watchlist",
+      moveToFirst: "Move to First Position",
+      moveToLast: "Move to Last Position",
+    },
     addToWatchlist: "Add to a watchlist",
     noWatchlist: "No watchlist",
   },

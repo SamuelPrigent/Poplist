@@ -71,8 +71,7 @@ export const fr: Content = {
     editWatchlist: "Modifier la watchlist",
     editWatchlistDescription: "Modifiez les informations de votre watchlist.",
     deleteWatchlist: "Supprimer la watchlist",
-    deleteWatchlistConfirm:
-      'Êtes-vous sûr de vouloir supprimer "{name}" ? Cette action est irréversible.',
+    deleteWatchlistConfirm: 'Êtes-vous sûr de vouloir supprimer "{name}" ?',
     deleteWatchlistWarning:
       "Cette watchlist contient {count} élément(s) qui seront également supprimés.",
     saving: "Enregistrement...",
@@ -130,6 +129,12 @@ export const fr: Content = {
       unsave: "Retirer de la bibliothèque",
       duplicate: "Dupliquer dans mon espace",
       inviteCollaborator: "Inviter un collaborateur",
+    },
+    contextMenu: {
+      addToWatchlist: "Ajouter à une watchlist",
+      removeFromWatchlist: "Retirer de la watchlist",
+      moveToFirst: "Déplacer en première position",
+      moveToLast: "Déplacer en dernière position",
     },
     addToWatchlist: "Ajouter à une watchlist",
     noWatchlist: "Aucune watchlist",
