@@ -175,6 +175,12 @@ export const authAPI = {
       method: "PUT",
       body: { language },
     }),
+
+  deleteAccount: (confirmation: string) =>
+    request("/auth/profile/account", {
+      method: "DELETE",
+      body: { confirmation },
+    }),
 };
 
 // Watchlist API

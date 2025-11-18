@@ -93,6 +93,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await authAPI.changePassword(oldPassword, newPassword);
   };
 
+  const deleteAccount = async (confirmation: string) => {
+    await authAPI.deleteAccount(confirmation);
+    setUser(null);
+  };
+
   const value: AuthContextValue = {
     user,
     isLoading,
@@ -103,6 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refetch,
     updateUsername,
     changePassword,
+    deleteAccount,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
