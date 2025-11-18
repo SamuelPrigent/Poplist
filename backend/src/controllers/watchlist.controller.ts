@@ -100,7 +100,7 @@ export async function getMyWatchlists(req: Request, res: Response): Promise<void
   try {
     const userId = req.user!.sub;
 
-    // Get user to access savedWatchlists
+    // Get user to access savedWatchlists and watchlistsOrder
     const user = await User.findById(userId);
     if (!user) {
       res.status(404).json({ error: 'User not found' });
@@ -110,7 +110,7 @@ export async function getMyWatchlists(req: Request, res: Response): Promise<void
     // Find all watchlists where user is owner or collaborator
     const ownedOrCollaborated = await Watchlist.find({
       $or: [{ ownerId: userId }, { collaborators: userId }],
-    }).sort({ displayOrder: 1, createdAt: -1 });
+    });
 
     // Find all saved watchlists
     const saved =
@@ -148,7 +148,46 @@ export async function getMyWatchlists(req: Request, res: Response): Promise<void
       }
     });
 
-    const watchlists = Array.from(watchlistsMap.values());
+    // Auto-repair logic: Ensure all watchlists are in watchlistsOrder
+    const allWatchlistIds = Array.from(watchlistsMap.keys());
+    const currentOrder = user.watchlistsOrder.map(id => id.toString());
+    let needsSave = false;
+
+    // Find missing watchlists (exist but not in order)
+    const missingIds = allWatchlistIds.filter(id => !currentOrder.includes(id));
+    if (missingIds.length > 0) {
+      // Add missing watchlists to the end
+      user.watchlistsOrder.push(...missingIds.map(id => new Types.ObjectId(id)));
+      needsSave = true;
+    }
+
+    // Find invalid IDs (in order but don't exist)
+    const validOrderIds = user.watchlistsOrder.filter(id => {
+      const idStr = id.toString();
+      return allWatchlistIds.includes(idStr);
+    });
+
+    if (validOrderIds.length !== user.watchlistsOrder.length) {
+      user.watchlistsOrder = validOrderIds;
+      needsSave = true;
+    }
+
+    // Save user if modifications were made
+    if (needsSave) {
+      await user.save();
+    }
+
+    // Sort watchlists by user's custom order
+    const orderMap = new Map<string, number>();
+    user.watchlistsOrder.forEach((id, index) => {
+      orderMap.set(id.toString(), index);
+    });
+
+    const watchlists = Array.from(watchlistsMap.values()).sort((a, b) => {
+      const orderA = orderMap.get(a._id.toString()) ?? Number.MAX_SAFE_INTEGER;
+      const orderB = orderMap.get(b._id.toString()) ?? Number.MAX_SAFE_INTEGER;
+      return orderA - orderB;
+    });
 
     res.json({ watchlists });
   } catch (error) {
@@ -182,6 +221,13 @@ export async function createWatchlist(req: Request, res: Response): Promise<void
       categories: data.categories,
       items: data.items,
     });
+
+    // Add watchlist to owner's watchlistsOrder
+    const owner = await User.findById(userId);
+    if (owner) {
+      owner.watchlistsOrder.push(watchlist._id as Types.ObjectId);
+      await owner.save();
+    }
 
     // Regenerate thumbnail in background if watchlist has items (don't wait for it)
     if (watchlist.items.length > 0) {
@@ -327,6 +373,22 @@ export async function deleteWatchlist(req: Request, res: Response): Promise<void
     if (watchlist.thumbnailUrl) {
       await deleteThumbnailFromCloudinary(id);
     }
+
+    // Remove watchlist from all affected users' watchlistsOrder
+    const watchlistObjectId = new Types.ObjectId(id);
+
+    // Get all users who need to have this watchlist removed from their order
+    const affectedUserIds = [
+      watchlist.ownerId, // Owner
+      ...watchlist.collaborators, // Collaborators
+      ...watchlist.likedBy, // Followers
+    ];
+
+    // Remove watchlist from each user's watchlistsOrder
+    await User.updateMany(
+      { _id: { $in: affectedUserIds } },
+      { $pull: { watchlistsOrder: watchlistObjectId } }
+    );
 
     await Watchlist.findByIdAndDelete(id);
 
@@ -1106,22 +1168,16 @@ export async function reorderWatchlists(req: Request, res: Response): Promise<vo
     const userId = req.user!.sub;
     const { orderedWatchlistIds } = reorderWatchlistsSchema.parse(req.body);
 
-    console.log('🔄 [REORDER] Reordering watchlists for user:', userId);
-    console.log('📋 [REORDER] New order:', orderedWatchlistIds);
+    // Get user
+    const user = await User.findById(userId);
+    if (!user) {
+      res.status(404).json({ error: 'User not found' });
+      return;
+    }
 
-    // Update displayOrder for each watchlist
-    const updatePromises = orderedWatchlistIds.map((watchlistId, index) =>
-      Watchlist.findOneAndUpdate(
-        {
-          _id: watchlistId,
-          $or: [{ ownerId: userId }, { collaborators: userId }],
-        },
-        { displayOrder: index },
-        { new: true }
-      )
-    );
-
-    await Promise.all(updatePromises);
+    // Update user's watchlistsOrder with the new order
+    user.watchlistsOrder = orderedWatchlistIds.map(id => new Types.ObjectId(id));
+    await user.save();
 
     console.log('✅ [REORDER] Watchlists reordered successfully');
 
@@ -1245,6 +1301,12 @@ export async function saveWatchlist(req: Request, res: Response): Promise<void> 
     }
 
     user.savedWatchlists.push(new Types.ObjectId(id));
+
+    // Add to watchlistsOrder
+    if (!user.watchlistsOrder.some(w => w.toString() === id)) {
+      user.watchlistsOrder.push(new Types.ObjectId(id));
+    }
+
     await user.save();
 
     // Add user to likedBy array (avoid duplicates)
@@ -1283,6 +1345,9 @@ export async function unsaveWatchlist(req: Request, res: Response): Promise<void
       res.status(404).json({ error: 'Watchlist not in saved list' });
       return;
     }
+
+    // Remove from watchlistsOrder
+    user.watchlistsOrder = user.watchlistsOrder.filter(w => w.toString() !== id);
 
     await user.save();
 
