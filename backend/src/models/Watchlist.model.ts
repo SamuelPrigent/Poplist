@@ -22,6 +22,7 @@ export interface IWatchlist extends Document {
   name: string;
   description?: string;
   imageUrl?: string; // Custom cover image URL (Cloudinary)
+  thumbnailUrl?: string; // Auto-generated 2x2 poster grid thumbnail (Cloudinary)
   isPublic: boolean;
   categories?: string[]; // Tags/categories for filtering (e.g., 'netflix', 'action', 'comedy')
   collaborators: Types.ObjectId[];
@@ -65,6 +66,7 @@ const watchlistSchema = new Schema<IWatchlist>(
     name: { type: String, required: true },
     description: { type: String },
     imageUrl: { type: String },
+    thumbnailUrl: { type: String },
     isPublic: { type: Boolean, default: false },
     categories: {
       type: [String],

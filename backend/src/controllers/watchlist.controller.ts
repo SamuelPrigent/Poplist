@@ -8,6 +8,7 @@ import { Types } from 'mongoose';
 import { enrichMediaData, searchMedia, getFullMediaDetails } from '../services/tmdb.service.js';
 import { v2 as cloudinary } from 'cloudinary';
 import { saveToCache } from '../middleware/cache.middleware.js';
+import { generateThumbnail, uploadThumbnailToCloudinary, regenerateThumbnail, deleteThumbnailFromCloudinary } from '../services/thumbnail.service.js';
 
 /**
  * Validate if an ID is a valid MongoDB ObjectId
@@ -171,6 +172,23 @@ export async function createWatchlist(req: Request, res: Response): Promise<void
       items: data.items,
     });
 
+    // Regenerate thumbnail in background if watchlist has items (don't wait for it)
+    if (watchlist.items.length > 0) {
+      const posterUrls = watchlist.items
+        .slice(0, 4)
+        .filter(item => item.posterUrl)
+        .map(item => item.posterUrl);
+
+      if (posterUrls.length > 0) {
+        regenerateThumbnail(String(watchlist._id), posterUrls).then(thumbnailUrl => {
+          if (thumbnailUrl) {
+            watchlist.thumbnailUrl = thumbnailUrl;
+            watchlist.save().catch(err => console.error('Failed to save thumbnail URL:', err));
+          }
+        }).catch(err => console.error('Failed to regenerate thumbnail:', err));
+      }
+    }
+
     res.status(201).json({ watchlist });
   } catch (error) {
     if (error instanceof z.ZodError) {
@@ -290,6 +308,11 @@ export async function deleteWatchlist(req: Request, res: Response): Promise<void
     if (watchlist.ownerId.toString() !== userId) {
       res.status(403).json({ error: 'Only owner can delete watchlist' });
       return;
+    }
+
+    // Delete thumbnail from Cloudinary if it exists
+    if (watchlist.thumbnailUrl) {
+      await deleteThumbnailFromCloudinary(id);
     }
 
     await Watchlist.findByIdAndDelete(id);
@@ -461,7 +484,7 @@ export async function getWatchlistsByCategory(req: Request, res: Response): Prom
     })
       .populate('ownerId', 'username email')
       .sort({ createdAt: -1 })
-      .select('_id name description imageUrl items categories ownerId createdAt');
+      .select('_id name description imageUrl thumbnailUrl items categories ownerId createdAt');
 
     res.json({ watchlists });
   } catch (error) {
@@ -588,6 +611,19 @@ export async function addItemToWatchlist(req: Request, res: Response): Promise<v
 
     await watchlist.save();
 
+    // Regenerate thumbnail in background (don't wait for it)
+    const posterUrls = watchlist.items
+      .slice(0, 4)
+      .filter(item => item.posterUrl)
+      .map(item => item.posterUrl);
+
+    regenerateThumbnail(id, posterUrls).then(thumbnailUrl => {
+      if (thumbnailUrl) {
+        watchlist.thumbnailUrl = thumbnailUrl;
+        watchlist.save().catch(err => console.error('Failed to save thumbnail URL:', err));
+      }
+    }).catch(err => console.error('Failed to regenerate thumbnail:', err));
+
     res.json({ watchlist });
   } catch (error) {
     if (error instanceof z.ZodError) {
@@ -630,6 +666,23 @@ export async function removeItemFromWatchlist(req: Request, res: Response): Prom
     }
 
     await watchlist.save();
+
+    // Regenerate thumbnail in background (don't wait for it)
+    const posterUrls = watchlist.items
+      .slice(0, 4)
+      .filter(item => item.posterUrl)
+      .map(item => item.posterUrl);
+
+    regenerateThumbnail(id, posterUrls).then(thumbnailUrl => {
+      if (thumbnailUrl) {
+        watchlist.thumbnailUrl = thumbnailUrl;
+        watchlist.save().catch(err => console.error('Failed to save thumbnail URL:', err));
+      } else if (posterUrls.length === 0) {
+        // Clear thumbnail if no items left
+        watchlist.thumbnailUrl = undefined;
+        watchlist.save().catch(err => console.error('Failed to clear thumbnail URL:', err));
+      }
+    }).catch(err => console.error('Failed to regenerate thumbnail:', err));
 
     res.json({ watchlist });
   } catch (error) {
@@ -771,6 +824,19 @@ export async function reorderItems(req: Request, res: Response): Promise<void> {
 
     watchlist.items = reorderedItems as any;
     await watchlist.save();
+
+    // Regenerate thumbnail in background (don't wait for it)
+    const posterUrls = watchlist.items
+      .slice(0, 4)
+      .filter(item => item.posterUrl)
+      .map(item => item.posterUrl);
+
+    regenerateThumbnail(id, posterUrls).then(thumbnailUrl => {
+      if (thumbnailUrl) {
+        watchlist.thumbnailUrl = thumbnailUrl;
+        watchlist.save().catch(err => console.error('Failed to save thumbnail URL:', err));
+      }
+    }).catch(err => console.error('Failed to regenerate thumbnail:', err));
 
     res.json({ watchlist });
   } catch (error) {
@@ -1218,7 +1284,7 @@ export async function duplicateWatchlist(req: Request, res: Response): Promise<v
       return;
     }
 
-    // Create a copy
+    // Create a copy with temporary thumbnail from original (for instant UX)
     const duplicatedWatchlist = await Watchlist.create({
       ownerId: userId,
       name: `${originalWatchlist.name} (copy)`,
@@ -1226,10 +1292,92 @@ export async function duplicateWatchlist(req: Request, res: Response): Promise<v
       isPublic: false, // Duplicates are private by default
       categories: originalWatchlist.categories,
       items: originalWatchlist.items,
+      thumbnailUrl: originalWatchlist.thumbnailUrl, // Temporary - use original's thumbnail for instant display
+      // Don't copy imageUrl - custom images should not be duplicated
     });
+
+    // Regenerate fresh thumbnail asynchronously (will replace the temporary one)
+    const posterUrls = duplicatedWatchlist.items
+      .slice(0, 4)
+      .map(item => item.posterUrl)
+      .filter(url => url);
+
+    if (posterUrls.length > 0) {
+      regenerateThumbnail(String(duplicatedWatchlist._id), posterUrls).then(thumbnailUrl => {
+        if (thumbnailUrl) {
+          duplicatedWatchlist.thumbnailUrl = thumbnailUrl; // Replace with new dedicated thumbnail
+          duplicatedWatchlist.save().catch(err => console.error('Failed to save thumbnail URL:', err));
+        }
+      }).catch(err => console.error('Failed to regenerate thumbnail:', err));
+    }
 
     res.status(201).json({ watchlist: duplicatedWatchlist });
   } catch (error) {
     throw error;
+  }
+}
+
+/**
+ * POST /api/watchlists/:id/generate-thumbnail
+ * Generate and upload a 2x2 thumbnail grid for a watchlist
+ */
+export async function generateWatchlistThumbnail(req: Request, res: Response): Promise<void> {
+  try {
+    const { id } = req.params;
+    const userId = req.user?.sub;
+
+    if (!userId) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+
+    if (!isValidWatchlistId(id)) {
+      res.status(400).json({ error: 'Invalid watchlist ID' });
+      return;
+    }
+
+    const watchlist = await Watchlist.findById(id);
+
+    if (!watchlist) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
+    // Check if user is owner or collaborator
+    const isOwner = watchlist.ownerId.toString() === userId;
+    const isCollaborator = watchlist.collaborators.some(
+      (collaboratorId) => collaboratorId.toString() === userId
+    );
+
+    if (!isOwner && !isCollaborator) {
+      res.status(403).json({ error: 'Forbidden' });
+      return;
+    }
+
+    // Get first 4 posters
+    const posterUrls = watchlist.items
+      .slice(0, 4)
+      .filter((item) => item.posterUrl)
+      .map((item) => item.posterUrl);
+
+    if (posterUrls.length === 0) {
+      res.status(400).json({ error: 'No posters available to generate thumbnail' });
+      return;
+    }
+
+    // Generate thumbnail
+    const thumbnailBuffer = await generateThumbnail(posterUrls);
+
+    // Upload to Cloudinary
+    const thumbnailUrl = await uploadThumbnailToCloudinary(thumbnailBuffer, id);
+
+    // Update watchlist
+    watchlist.thumbnailUrl = thumbnailUrl;
+    await watchlist.save();
+
+    res.json({ thumbnailUrl });
+  } catch (error) {
+    console.error('Error generating thumbnail:', error);
+    res.status(500).json({ error: 'Failed to generate thumbnail' });
   }
 }

@@ -208,6 +208,7 @@ export interface Watchlist {
   name: string;
   description?: string;
   imageUrl?: string;
+  thumbnailUrl?: string; // Auto-generated 2x2 poster grid (Cloudinary)
   isPublic: boolean;
   categories?: string[];
   collaborators: string[];
