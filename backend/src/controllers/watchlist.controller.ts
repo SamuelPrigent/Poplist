@@ -116,7 +116,7 @@ export async function getMyWatchlists(req: Request, res: Response): Promise<void
     // Add owned/collaborated first (higher priority)
     ownedOrCollaborated.forEach(w => {
       const idStr = (w._id as Types.ObjectId).toString();
-      const watchlistObj = w.toObject();
+      const watchlistObj: any = w.toObject();
       // Check if user is the owner
       const ownerId = (w.ownerId as Types.ObjectId).toString();
       const isOwner = ownerId === userId;
@@ -130,7 +130,7 @@ export async function getMyWatchlists(req: Request, res: Response): Promise<void
     saved.forEach(w => {
       const idStr = (w._id as Types.ObjectId).toString();
       if (!watchlistsMap.has(idStr)) {
-        const watchlistObj = w.toObject();
+        const watchlistObj: any = w.toObject();
         watchlistObj.isOwner = false; // User is not owner (it's a followed watchlist)
         watchlistObj.isSaved = true;
         watchlistsMap.set(idStr, watchlistObj);
@@ -452,17 +452,37 @@ export async function getPublicWatchlist(req: Request, res: Response): Promise<v
 // Get featured/community public watchlists (for homepage)
 export async function getPublicWatchlists(req: Request, res: Response): Promise<void> {
   try {
-    const limit = Math.min(parseInt(req.query.limit as string) || 6, 12);
+    const limit = Math.min(parseInt(req.query.limit as string) || 6, 1000); // Max 1000 for community page
+    const userId = req.user?.sub; // Optional: user may not be authenticated
 
     const watchlists = await Watchlist.find({
       isPublic: true,
     })
-      .populate('ownerId', 'username')
-      .sort({ createdAt: -1 })
+      .populate('ownerId', 'username email')
+      .sort({ followersCount: -1, createdAt: -1 }) // Sort by followers (desc), then by date (desc)
       .limit(limit)
-      .select('_id name description imageUrl items ownerId createdAt');
+      .select('_id name description imageUrl thumbnailUrl items ownerId createdAt followersCount likedBy');
 
-    res.json({ watchlists });
+    // If user is authenticated, add isOwner and isSaved flags
+    if (userId) {
+      const user = await User.findById(userId);
+      const savedIds = new Set(
+        (user?.savedWatchlists || []).map((id) => id.toString())
+      );
+
+      const watchlistsWithFlags = watchlists.map((w) => {
+        const watchlistObj: any = w.toObject();
+        const ownerId = (w.ownerId as any)?._id?.toString() || w.ownerId?.toString();
+        watchlistObj.isOwner = ownerId === userId;
+        watchlistObj.isSaved = savedIds.has((w._id as Types.ObjectId).toString());
+        return watchlistObj;
+      });
+
+      res.json({ watchlists: watchlistsWithFlags });
+    } else {
+      // User not authenticated: return without flags
+      res.json({ watchlists });
+    }
   } catch (error) {
     throw error;
   }
@@ -1216,6 +1236,16 @@ export async function saveWatchlist(req: Request, res: Response): Promise<void> 
     user.savedWatchlists.push(new Types.ObjectId(id));
     await user.save();
 
+    // Add user to likedBy array (avoid duplicates)
+    const userObjectId = new Types.ObjectId(userId);
+    if (!watchlist.likedBy.some(id => id.toString() === userId)) {
+      watchlist.likedBy.push(userObjectId);
+    }
+
+    // Increment followersCount
+    watchlist.followersCount = (watchlist.followersCount || 0) + 1;
+    await watchlist.save();
+
     res.json({ message: 'Watchlist saved successfully' });
   } catch (error) {
     throw error;
@@ -1244,6 +1274,19 @@ export async function unsaveWatchlist(req: Request, res: Response): Promise<void
     }
 
     await user.save();
+
+    // Remove user from likedBy array and decrement followersCount
+    if (isValidWatchlistId(id)) {
+      const watchlist = await Watchlist.findById(id);
+      if (watchlist) {
+        // Remove from likedBy array
+        watchlist.likedBy = watchlist.likedBy.filter(
+          likedUserId => likedUserId.toString() !== userId
+        );
+        watchlist.followersCount = Math.max(0, (watchlist.followersCount || 0) - 1);
+        await watchlist.save();
+      }
+    }
 
     res.json({ message: 'Watchlist removed from library' });
   } catch (error) {

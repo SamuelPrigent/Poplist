@@ -29,9 +29,12 @@ router.put('/:id/items/reorder', requireAuth, watchlistController.reorderItems);
 router.post('/:id/upload-cover', requireAuth, watchlistController.uploadCover);
 router.delete('/:id/cover', requireAuth, watchlistController.deleteCover);
 
-// Save/Unsave/Duplicate routes
-router.post('/:id/save', requireAuth, watchlistController.saveWatchlist);
-router.delete('/:id/unsave', requireAuth, watchlistController.unsaveWatchlist);
+// Thumbnail generation route
+router.post('/:id/generate-thumbnail', requireAuth, watchlistController.generateWatchlistThumbnail);
+
+// Like and Save/Unlike and Unsave/Duplicate routes
+router.post('/:id/like-and-save', requireAuth, watchlistController.saveWatchlist);
+router.delete('/:id/unlike-and-unsave', requireAuth, watchlistController.unsaveWatchlist);
 router.post('/:id/duplicate', requireAuth, watchlistController.duplicateWatchlist);
 
 // Public routes
