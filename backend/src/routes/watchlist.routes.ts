@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import * as watchlistController from '../controllers/watchlist.controller.js';
 import { requireAuth, optionalAuth } from '../middleware/auth.js';
+import { cacheMiddleware } from '../middleware/cache.middleware.js';
 
 const router = Router();
 
@@ -41,10 +42,10 @@ router.get('/public/:id', watchlistController.getPublicWatchlist);
 router.get('/by-category/:category', watchlistController.getWatchlistsByCategory);
 router.get('/count-by-category/:category', watchlistController.getWatchlistCountByCategory);
 
-// Search route (no auth required)
-router.get('/search/tmdb', watchlistController.searchTMDB);
+// Search route (no auth required) - avec cache 30 jours
+router.get('/search/tmdb', cacheMiddleware(30), watchlistController.searchTMDB);
 
-// Get full item details (no auth required)
-router.get('/items/:tmdbId/:type/details', watchlistController.getItemDetails);
+// Get full item details (no auth required) - avec cache 30 jours
+router.get('/items/:tmdbId/:type/details', cacheMiddleware(30), watchlistController.getItemDetails);
 
 export default router;

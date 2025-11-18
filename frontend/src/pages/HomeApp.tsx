@@ -89,21 +89,17 @@ export function HomeApp() {
         // Fetch recommendations based on user's items or trending
         if (allItems.length > 0) {
           // Use similar items from random items in user's watchlists
-          const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+          const API_URL =
+            import.meta.env.VITE_API_URL || "http://localhost:3000";
           const randomItems = allItems
             .sort(() => Math.random() - 0.5)
             .slice(0, 3); // Pick 3 random items
 
           const similarPromises = randomItems.map(async (item) => {
             try {
+              // Use backend cached route instead of direct TMDB call
               const response = await fetch(
-                `https://api.themoviedb.org/3/${item.type}/${item.tmdbId}/similar?language=fr-FR&page=1`,
-                {
-                  headers: {
-                    Authorization: `Bearer ${TMDB_API_KEY}`,
-                    "Content-Type": "application/json",
-                  },
-                },
+                `${API_URL}/tmdb/${item.type}/${item.tmdbId}/similar?language=fr-FR&page=1`,
               );
               const data = await response.json();
               return (data.results || []).map((result: any) => ({
@@ -125,7 +121,14 @@ export function HomeApp() {
               index === self.findIndex((t) => t.id === item.id),
           );
 
-          setRecommendations(uniqueSimilar.slice(0, 5));
+          // If we got similar items, use them. Otherwise fallback to trending
+          if (uniqueSimilar.length > 0) {
+            setRecommendations(uniqueSimilar.slice(0, 5));
+          } else {
+            // Fallback to trending if similar items failed
+            const trendingData = await tmdbAPI.getTrending("day");
+            setRecommendations((trendingData.results || []).slice(0, 5));
+          }
         } else {
           // Fallback to trending if no items in watchlists
           const trendingData = await tmdbAPI.getTrending("day");
@@ -190,21 +193,17 @@ export function HomeApp() {
           );
 
           if (watchlistIndex !== -1) {
-            // Fetch item details from TMDB
-            const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+            // Fetch item details from backend cached route
+            const API_URL =
+              import.meta.env.VITE_API_URL || "http://localhost:3000";
             const type = item.media_type || "movie";
             const response = await fetch(
-              `https://api.themoviedb.org/3/${type}/${item.id}?language=fr-FR`,
-              {
-                headers: {
-                  Authorization: `Bearer ${TMDB_API_KEY}`,
-                  "Content-Type": "application/json",
-                },
-              },
+              `${API_URL}/watchlists/items/${item.id}/${type}/details?language=fr-FR`,
             );
 
             if (response.ok) {
-              const details = await response.json();
+              const data = await response.json();
+              const details = data.details;
               const newItem = {
                 tmdbId: item.id.toString(),
                 title: details.title || details.name || "",

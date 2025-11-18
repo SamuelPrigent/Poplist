@@ -7,6 +7,7 @@ import { generateTokenId, hashToken } from '../lib/jwt.js';
 import { Types } from 'mongoose';
 import { enrichMediaData, searchMedia, getFullMediaDetails } from '../services/tmdb.service.js';
 import { v2 as cloudinary } from 'cloudinary';
+import { saveToCache } from '../middleware/cache.middleware.js';
 
 /**
  * Validate if an ID is a valid MongoDB ObjectId
@@ -1044,6 +1045,15 @@ export async function searchTMDB(req: Request, res: Response): Promise<void> {
 
     const results = await searchMedia(query, language, region, page);
 
+    // Sauvegarder en cache si l'URL est fournie par le middleware
+    if (res.locals.cacheKey) {
+      await saveToCache(
+        res.locals.cacheKey,
+        results,
+        res.locals.cacheDurationDays
+      );
+    }
+
     res.json(results);
   } catch (error) {
     console.error('Error searching TMDB:', error);
@@ -1076,7 +1086,18 @@ export async function getItemDetails(req: Request, res: Response): Promise<void>
       return;
     }
 
-    res.json({ details });
+    const responseData = { details };
+
+    // Sauvegarder en cache si l'URL est fournie par le middleware
+    if (res.locals.cacheKey) {
+      await saveToCache(
+        res.locals.cacheKey,
+        responseData,
+        res.locals.cacheDurationDays
+      );
+    }
+
+    res.json(responseData);
   } catch (error) {
     console.error('Error fetching item details:', error);
     res.status(500).json({ error: 'Failed to fetch media details' });
