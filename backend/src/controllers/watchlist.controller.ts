@@ -74,7 +74,7 @@ const updateWatchlistSchema = z.object({
 });
 
 const addCollaboratorSchema = z.object({
-  email: z.string().email(),
+  username: z.string().min(3).max(20),
 });
 
 const addItemSchema = z.object({
@@ -132,6 +132,9 @@ export async function getMyWatchlists(req: Request, res: Response): Promise<void
       const ownerId = (w.ownerId as Types.ObjectId).toString();
       const isOwner = ownerId === userId;
       watchlistObj.isOwner = isOwner;
+      // Check if user is a collaborator
+      const isCollaborator = w.collaborators.some(id => id.toString() === userId);
+      watchlistObj.isCollaborator = isCollaborator;
       // Mark as saved if it's also in the saved list
       watchlistObj.isSaved = savedIds.has(idStr);
       watchlistsMap.set(idStr, watchlistObj);
@@ -143,6 +146,7 @@ export async function getMyWatchlists(req: Request, res: Response): Promise<void
       if (!watchlistsMap.has(idStr)) {
         const watchlistObj: any = w.toObject();
         watchlistObj.isOwner = false; // User is not owner (it's a followed watchlist)
+        watchlistObj.isCollaborator = false;
         watchlistObj.isSaved = true;
         watchlistsMap.set(idStr, watchlistObj);
       }
@@ -446,57 +450,6 @@ export async function createShareLink(req: Request, res: Response): Promise<void
   }
 }
 
-export async function addCollaborator(req: Request, res: Response): Promise<void> {
-  try {
-    const userId = req.user!.sub;
-    const { id } = req.params;
-    const { email } = addCollaboratorSchema.parse(req.body);
-
-    if (!isValidWatchlistId(id)) {
-      res.status(404).json({ error: 'Watchlist not found' });
-      return;
-    }
-
-    const watchlist = await Watchlist.findById(id);
-
-    if (!watchlist) {
-      res.status(404).json({ error: 'Watchlist not found' });
-      return;
-    }
-
-    // Only owner can add collaborators
-    if (watchlist.ownerId.toString() !== userId) {
-      res.status(403).json({ error: 'Only owner can add collaborators' });
-      return;
-    }
-
-    // Find user by email
-    const collaborator = await User.findOne({ email });
-
-    if (!collaborator) {
-      res.status(404).json({ error: 'User not found' });
-      return;
-    }
-
-    // Check if already a collaborator
-    if (watchlist.collaborators.some(c => c.toString() === collaborator._id.toString())) {
-      res.status(400).json({ error: 'User is already a collaborator' });
-      return;
-    }
-
-    watchlist.collaborators.push(collaborator._id as Types.ObjectId);
-    await watchlist.save();
-
-    res.json({ message: 'Collaborator added successfully' });
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      res.status(400).json({ error: 'Invalid input', details: error.errors });
-      return;
-    }
-    throw error;
-  }
-}
-
 export async function getPublicWatchlist(req: Request, res: Response): Promise<void> {
   try {
     const { id } = req.params;
@@ -619,7 +572,9 @@ export async function getWatchlistById(req: Request, res: Response): Promise<voi
       return;
     }
 
-    const watchlist = await Watchlist.findById(id).populate('ownerId', 'email username');
+    const watchlist = await Watchlist.findById(id)
+      .populate('ownerId', 'email username')
+      .populate('collaborators', 'email username');
 
     if (!watchlist) {
       res.status(404).json({ error: 'Watchlist not found' });
@@ -628,7 +583,7 @@ export async function getWatchlistById(req: Request, res: Response): Promise<voi
 
     // Check if user has access (owner, collaborator, or public)
     const isOwner = watchlist.ownerId._id.toString() === userId;
-    const isCollaborator = watchlist.collaborators.some(c => c.toString() === userId);
+    const isCollaborator = watchlist.collaborators.some(c => c._id.toString() === userId);
     const isPublic = watchlist.isPublic;
 
     if (!isOwner && !isCollaborator && !isPublic) {
@@ -642,7 +597,7 @@ export async function getWatchlistById(req: Request, res: Response): Promise<voi
       user?.savedWatchlists?.some(savedId => (savedId as Types.ObjectId).toString() === id) ||
       false;
 
-    res.json({ watchlist, isSaved });
+    res.json({ watchlist, isSaved, isOwner, isCollaborator });
   } catch (error) {
     throw error;
   }
@@ -1502,5 +1457,243 @@ export async function generateWatchlistThumbnail(req: Request, res: Response): P
   } catch (error) {
     console.error('Error generating thumbnail:', error);
     res.status(500).json({ error: 'Failed to generate thumbnail' });
+  }
+}
+
+/**
+ * Add a collaborator to a watchlist
+ */
+export async function addCollaborator(req: Request, res: Response): Promise<void> {
+  try {
+    const userId = req.user!.sub;
+    const { id } = req.params;
+
+    // Validate request body
+    const validation = addCollaboratorSchema.safeParse(req.body);
+    if (!validation.success) {
+      res.status(400).json({ error: 'Invalid request data', details: validation.error });
+      return;
+    }
+
+    const { username } = validation.data;
+
+    if (!isValidWatchlistId(id)) {
+      res.status(400).json({ error: 'Invalid watchlist ID' });
+      return;
+    }
+
+    // Find watchlist
+    const watchlist = await Watchlist.findById(id);
+    if (!watchlist) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
+    // Check if user is owner
+    if (watchlist.ownerId.toString() !== userId) {
+      res.status(403).json({ error: 'Only the owner can add collaborators' });
+      return;
+    }
+
+    // Find collaborator by username
+    const collaborator = await User.findOne({ username });
+    if (!collaborator) {
+      res.status(404).json({ error: 'User not found' });
+      return;
+    }
+
+    const collaboratorId = collaborator._id;
+
+    // Check if user is trying to add themselves
+    if (collaboratorId.toString() === userId) {
+      res.status(400).json({ error: 'Cannot add yourself as a collaborator' });
+      return;
+    }
+
+    // Check if already a collaborator
+    if (watchlist.collaborators.some(id => id.toString() === collaboratorId.toString())) {
+      res.status(400).json({ error: 'User is already a collaborator' });
+      return;
+    }
+
+    // Track if we need to save the collaborator
+    let needsCollaboratorSave = false;
+
+    // Remove like/save if user was following this watchlist
+    // (becoming a collaborator makes following redundant)
+    const wasFollowing = watchlist.likedBy.some(id => id.toString() === collaboratorId.toString());
+    if (wasFollowing) {
+      watchlist.likedBy = watchlist.likedBy.filter(
+        id => id.toString() !== collaboratorId.toString()
+      );
+
+      // Remove from user's saved watchlists
+      if (
+        collaborator.savedWatchlists.some(
+          id => id.toString() === (watchlist._id as Types.ObjectId).toString()
+        )
+      ) {
+        collaborator.savedWatchlists = collaborator.savedWatchlists.filter(
+          id => id.toString() !== (watchlist._id as Types.ObjectId).toString()
+        );
+        needsCollaboratorSave = true;
+      }
+    }
+
+    // Add collaborator to watchlist
+    watchlist.collaborators.push(collaboratorId);
+    await watchlist.save();
+
+    // Add watchlist to user's collaborativeWatchlists
+    if (!collaborator.collaborativeWatchlists.includes(watchlist._id as Types.ObjectId)) {
+      collaborator.collaborativeWatchlists.push(watchlist._id as Types.ObjectId);
+      needsCollaboratorSave = true;
+    }
+
+    // Add to watchlistsOrder if not already present
+    const watchlistIdStr = (watchlist._id as Types.ObjectId).toString();
+    if (!collaborator.watchlistsOrder.some(id => id.toString() === watchlistIdStr)) {
+      collaborator.watchlistsOrder.push(watchlist._id as Types.ObjectId);
+      needsCollaboratorSave = true;
+    }
+
+    // Save collaborator if any changes were made
+    if (needsCollaboratorSave) {
+      await collaborator.save();
+    }
+
+    res.json({
+      message: 'Collaborator added successfully',
+      collaborator: {
+        _id: collaborator._id,
+        username: collaborator.username,
+        email: collaborator.email,
+      },
+    });
+  } catch (error) {
+    console.error('Error adding collaborator:', error);
+    res.status(500).json({ error: 'Failed to add collaborator' });
+  }
+}
+
+/**
+ * Remove a collaborator from a watchlist
+ */
+export async function removeCollaborator(req: Request, res: Response): Promise<void> {
+  try {
+    const userId = req.user!.sub;
+    const { id, collaboratorId } = req.params;
+
+    if (!isValidWatchlistId(id)) {
+      res.status(400).json({ error: 'Invalid watchlist ID' });
+      return;
+    }
+
+    // Find watchlist
+    const watchlist = await Watchlist.findById(id);
+    if (!watchlist) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
+    // Check if user is owner
+    if (watchlist.ownerId.toString() !== userId) {
+      res.status(403).json({ error: 'Only the owner can remove collaborators' });
+      return;
+    }
+
+    // Check if collaboratorId is valid
+    if (!Types.ObjectId.isValid(collaboratorId)) {
+      res.status(400).json({ error: 'Invalid collaborator ID' });
+      return;
+    }
+
+    // Check if user is actually a collaborator
+    const collaboratorIndex = watchlist.collaborators.findIndex(
+      id => id.toString() === collaboratorId
+    );
+
+    if (collaboratorIndex === -1) {
+      res.status(404).json({ error: 'Collaborator not found' });
+      return;
+    }
+
+    // Remove collaborator from watchlist
+    watchlist.collaborators.splice(collaboratorIndex, 1);
+    await watchlist.save();
+
+    // Remove watchlist from user's collaborativeWatchlists
+    const collaborator = await User.findById(collaboratorId);
+    if (collaborator) {
+      collaborator.collaborativeWatchlists = collaborator.collaborativeWatchlists.filter(
+        wId => wId.toString() !== id
+      );
+
+      // Remove from watchlistsOrder
+      collaborator.watchlistsOrder = collaborator.watchlistsOrder.filter(
+        wId => wId.toString() !== id
+      );
+
+      await collaborator.save();
+    }
+
+    res.json({ message: 'Collaborator removed successfully' });
+  } catch (error) {
+    console.error('Error removing collaborator:', error);
+    res.status(500).json({ error: 'Failed to remove collaborator' });
+  }
+}
+
+/**
+ * Leave a watchlist as a collaborator
+ */
+export async function leaveWatchlist(req: Request, res: Response): Promise<void> {
+  try {
+    const userId = req.user!.sub;
+    const { id } = req.params;
+
+    if (!isValidWatchlistId(id)) {
+      res.status(400).json({ error: 'Invalid watchlist ID' });
+      return;
+    }
+
+    // Find watchlist
+    const watchlist = await Watchlist.findById(id);
+    if (!watchlist) {
+      res.status(404).json({ error: 'Watchlist not found' });
+      return;
+    }
+
+    // Check if user is a collaborator
+    const collaboratorIndex = watchlist.collaborators.findIndex(id => id.toString() === userId);
+
+    if (collaboratorIndex === -1) {
+      res.status(403).json({ error: 'You are not a collaborator of this watchlist' });
+      return;
+    }
+
+    // Remove user from watchlist collaborators
+    watchlist.collaborators.splice(collaboratorIndex, 1);
+    await watchlist.save();
+
+    // Remove watchlist from user's collaborativeWatchlists
+    const user = await User.findById(userId);
+    if (user) {
+      user.collaborativeWatchlists = user.collaborativeWatchlists.filter(
+        wId => wId.toString() !== id
+      );
+
+      // Remove from watchlistsOrder
+      user.watchlistsOrder = user.watchlistsOrder.filter(
+        wId => wId.toString() !== id
+      );
+
+      await user.save();
+    }
+
+    res.json({ message: 'Left watchlist successfully' });
+  } catch (error) {
+    console.error('Error leaving watchlist:', error);
+    res.status(500).json({ error: 'Failed to leave watchlist' });
   }
 }

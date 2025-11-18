@@ -81,7 +81,8 @@ function SortableWatchlistCard({
       onDelete={isOwner ? onDelete : undefined}
       showMenu={isOwner}
       showVisibility={true}
-      showSavedBadge={!isOwner}
+      showSavedBadge={!isOwner && watchlist.isSaved}
+      showCollaborativeBadge={watchlist.isCollaborator === true}
       draggableProps={{
         ref: setNodeRef,
         style,
