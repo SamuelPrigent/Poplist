@@ -34,12 +34,17 @@ function extractPublicIdFromUrl(imageUrl: string): string | null {
   }
 }
 
+const platformSchema = z.object({
+  name: z.string(),
+  logoPath: z.string().default(''),
+});
+
 const watchlistItemSchema = z.object({
   tmdbId: z.string(),
   title: z.string(),
   posterUrl: z.string(),
   type: z.enum(['movie', 'tv']),
-  platformList: z.array(z.string()).default([]),
+  platformList: z.array(platformSchema).default([]),
   runtime: z.number().optional(),
   numberOfSeasons: z.number().optional(),
   numberOfEpisodes: z.number().optional(),
