@@ -40,6 +40,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Watchlist, WatchlistItem } from "@/lib/api-client";
+import type { Content } from "@/types/content";
 import { watchlistAPI } from "@/lib/api-client";
 import { useLanguageStore } from "@/store/language";
 import { useAuth } from "@/context/auth-context";
@@ -84,7 +85,7 @@ interface DraggableRowProps {
   totalItems: number;
   isDragDisabled: boolean;
   canEdit: boolean;
-  content: any;
+  content: Content;
   watchlists: Watchlist[];
   addingTo: string | null;
   handleAddToWatchlist: (watchlistId: string, item: WatchlistItem) => void;
@@ -287,7 +288,7 @@ export function WatchlistItemsTable({
   //   onUpdate,
   isOwner = true,
   isCollaborator = false,
-  offline: _offline = false,
+  //   offline: _offline = false,
 }: WatchlistItemsTableProps) {
   const { content } = useLanguageStore();
 

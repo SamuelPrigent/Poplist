@@ -40,6 +40,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { Watchlist, WatchlistItem } from "@/lib/api-client";
+import type { Content } from "@/types/content";
 import { useLanguageStore } from "@/store/language";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
@@ -78,7 +79,7 @@ interface DraggableRowProps {
   handleMoveItem: (tmdbId: string, position: "first" | "last") => void;
   totalItems: number;
   isDragDisabled: boolean;
-  content: any;
+  content: Content;
 }
 
 function DraggableRow({
