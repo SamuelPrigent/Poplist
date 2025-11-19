@@ -9,10 +9,17 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X, Pencil, Image as ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { watchlistAPI, type Watchlist } from "@/lib/api-client";
+import { watchlistAPI, type Watchlist, type WatchlistItem } from "@/lib/api-client";
 import { useLanguageStore } from "@/store/language";
-import { WATCHLIST_CATEGORIES, getCategoryInfo, type WatchlistCategory } from "@/types/categories";
-import { generateAndCacheThumbnail, deleteCachedThumbnail } from "@/lib/thumbnailGenerator";
+import {
+  WATCHLIST_CATEGORIES,
+  getCategoryInfo,
+  type WatchlistCategory,
+} from "@/types/categories";
+import {
+  generateAndCacheThumbnail,
+  deleteCachedThumbnail,
+} from "@/lib/thumbnailGenerator";
 
 interface EditWatchlistDialogProps {
   open: boolean;
@@ -52,7 +59,7 @@ export const EditWatchlistDialog = forwardRef<
     setCategories((prev) =>
       prev.includes(category)
         ? prev.filter((c) => c !== category)
-        : [...prev, category]
+        : [...prev, category],
     );
   };
 
@@ -72,7 +79,7 @@ export const EditWatchlistDialog = forwardRef<
     if (!isPublic && categories.length > 0) {
       setCategories([]);
     }
-  }, [isPublic]);
+  }, [isPublic, categories.length]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -141,7 +148,7 @@ export const EditWatchlistDialog = forwardRef<
             if (updatedWatchlist.items && updatedWatchlist.items.length > 0) {
               const posterUrls = updatedWatchlist.items
                 .slice(0, 4)
-                .map((item: any) => item.posterUrl)
+                .map((item: WatchlistItem) => item.posterUrl)
                 .filter(Boolean);
               if (posterUrls.length > 0) {
                 await generateAndCacheThumbnail(watchlist._id, posterUrls);
@@ -191,7 +198,7 @@ export const EditWatchlistDialog = forwardRef<
           if (updatedWatchlist.watchlist.items.length > 0) {
             const posterUrls = updatedWatchlist.watchlist.items
               .slice(0, 4)
-              .map((item: any) => item.posterUrl)
+              .map((item: WatchlistItem) => item.posterUrl)
               .filter(Boolean);
             if (posterUrls.length > 0) {
               await generateAndCacheThumbnail(watchlist._id, posterUrls);
@@ -379,10 +386,7 @@ export const EditWatchlistDialog = forwardRef<
             )}
 
             <div className="flex justify-end">
-              <Button
-                type="submit"
-                disabled={loading}
-              >
+              <Button type="submit" disabled={loading}>
                 {loading ? content.watchlists.saving : content.watchlists.save}
               </Button>
             </div>
