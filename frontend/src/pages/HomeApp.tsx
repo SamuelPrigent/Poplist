@@ -70,6 +70,15 @@ export function HomeApp() {
   const fetchPublicWatchlists = async () => {
     try {
       const publicData = await watchlistAPI.getPublicWatchlists(10);
+      console.log(
+        "📦 [HomeApp.tsx] Public watchlists received from backend:",
+        publicData.watchlists?.map((w) => ({
+          name: w.name,
+          isOwner: w.isOwner,
+          isCollaborator: w.isCollaborator,
+          isSaved: w.isSaved,
+        })),
+      );
       setPublicWatchlists(publicData.watchlists || []);
     } catch (error) {
       console.error("Failed to fetch public watchlists:", error);
@@ -415,20 +424,28 @@ export function HomeApp() {
         ) : publicWatchlists.length > 0 ? (
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
             {publicWatchlists.slice(0, 10).map((watchlist) => {
-              // Calculate isOwner by comparing user email with watchlist owner email
-              const ownerEmail =
-                typeof watchlist.ownerId === "string"
-                  ? null
-                  : watchlist.ownerId?.email;
-              const isOwner = user?.email === ownerEmail;
+              // Use same approach as CommunityWatchlists: cross-reference with user's watchlists
+              const userWatchlist = userWatchlists.find(
+                (uw) => uw._id === watchlist._id,
+              );
+              const isOwner = userWatchlist?.isOwner ?? false;
+              const isCollaborator = userWatchlist?.isCollaborator ?? false;
+              const isSaved =
+                userWatchlist && !userWatchlist.isOwner && !isCollaborator;
 
-              // Find this watchlist in user's watchlists to check status
-              const userWatchlist = userWatchlists.find((uw) => uw._id === watchlist._id);
-              const isCollaborator = userWatchlist?.isCollaborator === true;
-              const isSaved = userWatchlist && !userWatchlist.isOwner && !isCollaborator;
-
-              const showSavedBadge = !isOwner && isSaved;
+              // Show saved badge: not owner, not collaborator, but saved/followed
+              const showSavedBadge = !isOwner && !isCollaborator && isSaved;
+              // Show collaborative badge: user is a collaborator
               const showCollaborativeBadge = isCollaborator;
+
+              console.log(`🏠 [HomeApp] Rendering "${watchlist.name}":`, {
+                isOwner,
+                isCollaborator,
+                isSaved,
+                showSavedBadge,
+                showCollaborativeBadge,
+                hasUserWatchlist: !!userWatchlist,
+              });
 
               return (
                 <WatchlistCard
@@ -519,9 +536,11 @@ export function HomeApp() {
                       <DropdownMenu.Label className="px-2 py-1.5 text-xs font-semibold text-muted-foreground">
                         {content.watchlists.addToWatchlist}
                       </DropdownMenu.Label>
-                      {userWatchlists.filter((w) => w.isOwner).length > 0 ? (
+                      {userWatchlists.filter(
+                        (w) => w.isOwner || w.isCollaborator,
+                      ).length > 0 ? (
                         userWatchlists
-                          .filter((w) => w.isOwner)
+                          .filter((w) => w.isOwner || w.isCollaborator)
                           .map((watchlist) => (
                             <DropdownMenu.Item
                               key={watchlist._id}
