@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { watchlistAPI } from "@/lib/api-client";
 import type { Watchlist } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
-import { Plus, Film } from "lucide-react";
+import { Film } from "lucide-react";
 import { useLanguageStore } from "@/store/language";
 import { useWatchlistFiltersStore } from "@/store/watchlistFilters";
 import { CreateWatchlistDialog } from "@/components/Watchlist/CreateWatchlistDialog";
@@ -219,40 +219,45 @@ export function Watchlists() {
 
   return (
     <div className="container mx-auto mb-32 px-4 py-8">
-      <div className="mb-4 mt-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <h1 className="text-3xl font-bold text-white">
-            {content.watchlists.title}
-          </h1>
+      {/* Title */}
+      <div className="mb-6 mt-5">
+        <h1 className="mb-1 text-3xl font-bold text-white">
+          {content.watchlists.title}
+        </h1>
+        <div className="text-muted-foreground">
+          {content.home.library.subtitle}
         </div>
-        <Button onClick={() => setDialogOpen(true)}>
-          <Plus className="h-4 w-4" />
-          {content.watchlists.createWatchlist}
-        </Button>
       </div>
 
-      {/* Filters */}
-      <div className="mb-6 flex items-center gap-2">
-        <button
-          onClick={toggleOwned}
-          className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-            showOwned
-              ? "bg-primary text-primary-foreground"
-              : "bg-muted text-muted-foreground hover:bg-muted/80"
-          }`}
-        >
-          {content.watchlists.myWatchlists || "Mes watchlists"}
-        </button>
-        <button
-          onClick={toggleSaved}
-          className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-            showSaved
-              ? "bg-primary text-primary-foreground"
-              : "bg-muted text-muted-foreground hover:bg-muted/80"
-          }`}
-        >
-          {content.watchlists.followed || "Suivies"}
-        </button>
+      {/* Filters and Create Button */}
+      <div className="mb-6 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={toggleOwned}
+            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              showOwned
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground hover:bg-muted/80"
+            }`}
+          >
+            {content.watchlists.myWatchlists || "Mes watchlists"}
+          </button>
+          <button
+            onClick={toggleSaved}
+            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              showSaved
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted text-muted-foreground hover:bg-muted/80"
+            }`}
+          >
+            {content.watchlists.followed || "Suivies"}
+          </button>
+        </div>
+
+        <Button onClick={() => setDialogOpen(true)}>
+          {/* <Plus className="h-4 w-4" /> */}
+          {content.watchlists.createWatchlist}
+        </Button>
       </div>
 
       <CreateWatchlistDialog

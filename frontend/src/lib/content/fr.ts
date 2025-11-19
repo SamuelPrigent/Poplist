@@ -31,8 +31,8 @@ export const fr: Content = {
 
   // Watchlists Page
   watchlists: {
-    title: "Vos watchlists",
-    createWatchlist: "Créer",
+    title: "Bibliothèque",
+    createWatchlist: "Nouvelle watchlist",
     createWatchlistDescription:
       "Créez une nouvelle watchlist pour organiser vos films et séries.",
     notLoggedInWarning: "Données locales",
@@ -43,7 +43,9 @@ export const fr: Content = {
     adjustFilters: "Ajustez les filtres pour voir plus de watchlists",
     items: "éléments",
     item: "élément",
-    public: "Public",
+    headerPublic: "Liste publique",
+    headerPrivate: "Liste privée",
+    public: "Publique",
     private: "Privé",
     loading: "Chargement...",
     accountDataBadge: "Données du compte utilisateur",
@@ -252,7 +254,7 @@ export const fr: Content = {
     },
     categories: {
       title: "Watchlists par thème",
-      subtitle: "Sélection WatchlistHub",
+      subtitle: "Catégorie WatchlistHub",
       seeMore: "Voir plus",
       items: {
         // Ligne 1 - Par type et plateforme

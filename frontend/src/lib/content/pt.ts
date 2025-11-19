@@ -32,7 +32,7 @@ export const pt: Content = {
   // Watchlists Page
   watchlists: {
     title: "As suas watchlists",
-    createWatchlist: "Criar",
+    createWatchlist: "Nova lista",
     createWatchlistDescription:
       "Crie uma nova watchlist para organizar os seus filmes e séries.",
     notLoggedInWarning: "Dados locais",
@@ -43,6 +43,8 @@ export const pt: Content = {
     adjustFilters: "Ajuste os filtros para ver mais watchlists",
     items: "itens",
     item: "item",
+    headerPublic: "Lista pública",
+    headerPrivate: "Lista privada",
     public: "Público",
     private: "Privado",
     loading: "A carregar...",
