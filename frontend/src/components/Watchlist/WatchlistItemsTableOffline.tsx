@@ -173,7 +173,9 @@ function DraggableRow({
                       disabled
                     >
                       <Plus className="mr-2.5 h-4 w-4" />
-                      <span>{content.watchlists.contextMenu.addToWatchlist}</span>
+                      <span>
+                        {content.watchlists.contextMenu.addToWatchlist}
+                      </span>
                       <span className="ml-auto text-xs text-muted-foreground">
                         →
                       </span>
@@ -184,7 +186,9 @@ function DraggableRow({
                       onSelect={() => handleRemoveItem(item.tmdbId)}
                     >
                       <Trash2 className="mr-2.5 h-4 w-4" />
-                      <span>{content.watchlists.contextMenu.removeFromWatchlist}</span>
+                      <span>
+                        {content.watchlists.contextMenu.removeFromWatchlist}
+                      </span>
                     </DropdownMenu.Item>
 
                     <DropdownMenu.Separator className="my-1.5 h-px bg-border" />

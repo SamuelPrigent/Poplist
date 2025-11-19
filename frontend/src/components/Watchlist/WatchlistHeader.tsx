@@ -192,9 +192,19 @@ export function WatchlistHeader({
                                 className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-muted ring-2 ring-background"
                                 title={collaborator.username}
                               >
-                                {(collaborator as Collaborator & { avatarUrl?: string }).avatarUrl ? (
+                                {(
+                                  collaborator as Collaborator & {
+                                    avatarUrl?: string;
+                                  }
+                                ).avatarUrl ? (
                                   <img
-                                    src={(collaborator as Collaborator & { avatarUrl?: string }).avatarUrl}
+                                    src={
+                                      (
+                                        collaborator as Collaborator & {
+                                          avatarUrl?: string;
+                                        }
+                                      ).avatarUrl
+                                    }
                                     alt={collaborator.username}
                                     className="h-full w-full object-cover"
                                   />

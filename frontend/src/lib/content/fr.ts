@@ -138,7 +138,8 @@ export const fr: Content = {
     },
     collaborators: {
       addTitle: "Ajouter un collaborateur",
-      addDescription: "Entrez le nom d'utilisateur pour inviter un collaborateur",
+      addDescription:
+        "Entrez le nom d'utilisateur pour inviter un collaborateur",
       usernamePlaceholder: "Nom d'utilisateur",
       add: "Ajouter",
       adding: "Ajout...",
@@ -149,7 +150,8 @@ export const fr: Content = {
       removeSuccess: "Collaborateur retiré",
       removeError: "Impossible de retirer le collaborateur",
       leaveTitle: "Quitter la watchlist ?",
-      leaveDescription: "Êtes-vous sûr de vouloir quitter cette watchlist ? Vous perdrez vos droits de collaborateur.",
+      leaveDescription:
+        "Êtes-vous sûr de vouloir quitter cette watchlist ? Vous perdrez vos droits de collaborateur.",
       leave: "Quitter",
       leaving: "Sortie...",
       leaveSuccess: "Vous avez quitté la watchlist",
@@ -469,8 +471,10 @@ export const fr: Content = {
       hint: "3-20 caractères. Lettres, chiffres et underscores uniquement.",
       updateButton: "Mettre à jour",
       validation: {
-        lengthError: "Le nom d'utilisateur doit contenir entre 3 et 20 caractères",
-        formatError: "Le nom d'utilisateur ne peut contenir que des lettres, chiffres et underscores",
+        lengthError:
+          "Le nom d'utilisateur doit contenir entre 3 et 20 caractères",
+        formatError:
+          "Le nom d'utilisateur ne peut contenir que des lettres, chiffres et underscores",
         alreadyTaken: "Le nom d'utilisateur est déjà pris",
       },
     },
@@ -488,8 +492,7 @@ export const fr: Content = {
     },
     deleteSection: {
       title: "Supprimer le compte",
-      description:
-        "Action irréversible. Toutes vos données seront supprimées.",
+      description: "Action irréversible. Toutes vos données seront supprimées.",
       dialogTitle: "Supprimer votre compte",
       dialogDescription:
         "Action irréversible. Toutes vos données seront supprimées.",

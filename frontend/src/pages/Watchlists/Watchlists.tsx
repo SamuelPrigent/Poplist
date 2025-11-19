@@ -81,7 +81,9 @@ function SortableWatchlistCard({
       onDelete={isOwner ? onDelete : undefined}
       showMenu={isOwner}
       showVisibility={true}
-      showSavedBadge={!isOwner && !watchlist.isCollaborator && watchlist.isSaved}
+      showSavedBadge={
+        !isOwner && !watchlist.isCollaborator && watchlist.isSaved
+      }
       showCollaborativeBadge={watchlist.isCollaborator === true}
       draggableProps={{
         ref: setNodeRef,
@@ -195,17 +197,23 @@ export function Watchlists() {
 
     // "Mes watchlists" filter: show owned watchlists AND collaborative watchlists
     if (showOwned && (isOwner || isCollaborator)) {
-      console.log(`✅ [Filter] "${watchlist.name}" shown in "Mes watchlists" (isOwner=${isOwner}, isCollaborator=${isCollaborator})`);
+      console.log(
+        `✅ [Filter] "${watchlist.name}" shown in "Mes watchlists" (isOwner=${isOwner}, isCollaborator=${isCollaborator})`,
+      );
       return true;
     }
 
     // "Suivies" filter: show followed watchlists (not owned, not collaborative)
     if (showSaved && isSaved && !isOwner && !isCollaborator) {
-      console.log(`✅ [Filter] "${watchlist.name}" shown in "Suivies" (isSaved=${isSaved})`);
+      console.log(
+        `✅ [Filter] "${watchlist.name}" shown in "Suivies" (isSaved=${isSaved})`,
+      );
       return true;
     }
 
-    console.log(`❌ [Filter] "${watchlist.name}" filtered out (isOwner=${isOwner}, isCollaborator=${isCollaborator}, isSaved=${isSaved}, showOwned=${showOwned}, showSaved=${showSaved})`);
+    console.log(
+      `❌ [Filter] "${watchlist.name}" filtered out (isOwner=${isOwner}, isCollaborator=${isCollaborator}, isSaved=${isSaved}, showOwned=${showOwned}, showSaved=${showSaved})`,
+    );
     return false;
   });
 
