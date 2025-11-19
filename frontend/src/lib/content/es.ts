@@ -347,8 +347,8 @@ export const es: Content = {
       noImage: "Sin imagen",
     },
     recommendations: {
-      title: "Títulos que te podrían gustar",
-      subtitle: "Basado en las tendencias actuales",
+      title: "Tendencias del momento",
+      subtitle: "Los títulos que están de moda esta semana.",
       seeMore: "Ver todo",
     },
   },

@@ -349,8 +349,8 @@ export const fr: Content = {
       noImage: "Pas d'image",
     },
     recommendations: {
-      title: "Des titres qui pourraient vous plaire",
-      subtitle: "Basé sur les tendances actuelles",
+      title: "Tendances du moment",
+      subtitle: "Les titres qui cartonnent cette semaine.",
       seeMore: "Voir tout",
     },
   },

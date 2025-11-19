@@ -346,8 +346,8 @@ export const en: Content = {
       noImage: "No Image",
     },
     recommendations: {
-      title: "Titles You Might Like",
-      subtitle: "Based on current trends",
+      title: "Trending Now",
+      subtitle: "Titles trending this week.",
       seeMore: "See all",
     },
   },

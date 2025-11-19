@@ -353,8 +353,8 @@ export const de: Content = {
       noImage: "Kein Bild",
     },
     recommendations: {
-      title: "Titel, die Ihnen gefallen könnten",
-      subtitle: "Basierend auf aktuellen Trends",
+      title: "Gerade im Trend",
+      subtitle: "Die angesagtesten Titel dieser Woche.",
       seeMore: "Alle anzeigen",
     },
   },
