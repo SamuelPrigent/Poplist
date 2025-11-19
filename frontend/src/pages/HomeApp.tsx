@@ -15,6 +15,7 @@ import { ItemDetailsModal } from "@/components/Watchlist/ItemDetailsModal";
 import { useLanguageStore } from "@/store/language";
 import { useAuth } from "@/context/auth-context";
 import { WATCHLIST_CATEGORIES, getCategoryInfo } from "@/types/categories";
+import { getLocalWatchlistsWithOwnership } from "@/lib/localStorageHelpers";
 
 interface TrendingItem {
   id: number;
@@ -106,11 +107,9 @@ export function HomeApp() {
           userWatchlistsData = userData.watchlists || [];
           setUserWatchlists(userWatchlistsData);
         } else {
-          const localWatchlists = localStorage.getItem("watchlists");
-          if (localWatchlists) {
-            userWatchlistsData = JSON.parse(localWatchlists) as Watchlist[];
-            setUserWatchlists(userWatchlistsData);
-          }
+          // Offline mode: get watchlists with ownership flags
+          userWatchlistsData = getLocalWatchlistsWithOwnership();
+          setUserWatchlists(userWatchlistsData);
         }
 
         // Simplified recommendations: Fetch multiple pages for more variety
@@ -257,8 +256,12 @@ export function HomeApp() {
 
               if (!itemExists) {
                 watchlists[watchlistIndex].items.push(newItem);
+                watchlists[watchlistIndex].updatedAt = new Date().toISOString();
                 localStorage.setItem("watchlists", JSON.stringify(watchlists));
-                setUserWatchlists([...watchlists]);
+
+                // Reload with ownership flags to maintain correct state
+                const updatedWatchlists = getLocalWatchlistsWithOwnership();
+                setUserWatchlists(updatedWatchlists);
               }
             }
           }
