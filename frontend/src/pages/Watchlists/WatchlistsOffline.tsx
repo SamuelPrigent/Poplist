@@ -9,7 +9,7 @@ import type { Content } from "@/types/content";
 import { cn } from "@/lib/cn";
 import { OfflineIcon } from "@/components/icons/OfflineIcon";
 import { CreateWatchlistDialog } from "@/components/Watchlist/CreateWatchlistDialog";
-import { EditWatchlistDialog } from "@/components/Watchlist/EditWatchlistDialog";
+import { EditWatchlistDialogOffline } from "@/components/Watchlist/EditWatchlistDialogOffline";
 import { DeleteWatchlistDialog } from "@/components/Watchlist/DeleteWatchlistDialog";
 import { useWatchlistThumbnail } from "@/hooks/useWatchlistThumbnail";
 import { getLocalWatchlists } from "@/lib/localStorageHelpers";
@@ -212,12 +212,11 @@ export function WatchlistsOffline() {
 
       {selectedWatchlist && (
         <>
-          <EditWatchlistDialog
+          <EditWatchlistDialogOffline
             open={editDialogOpen}
             onOpenChange={setEditDialogOpen}
             onSuccess={fetchWatchlists}
             watchlist={selectedWatchlist}
-            offline={true}
           />
           <DeleteWatchlistDialog
             open={deleteDialogOpen}
