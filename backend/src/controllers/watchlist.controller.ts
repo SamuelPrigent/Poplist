@@ -573,8 +573,8 @@ export async function getWatchlistById(req: Request, res: Response): Promise<voi
     }
 
     const watchlist = await Watchlist.findById(id)
-      .populate('ownerId', 'email username')
-      .populate('collaborators', 'email username');
+      .populate('ownerId', 'email username avatarUrl')
+      .populate('collaborators', 'email username avatarUrl');
 
     if (!watchlist) {
       res.status(404).json({ error: 'Watchlist not found' });
