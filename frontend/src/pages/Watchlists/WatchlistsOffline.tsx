@@ -96,7 +96,8 @@ function WatchlistCardOffline({
 			className="group cursor-pointer rounded-lg p-2 transition-colors hover:bg-[#36363780]"
 		>
 			{/* Cover Image */}
-			<div
+			<button
+				type="button"
 				onClick={() => navigate(`/local/watchlist/${watchlist._id}`)}
 				className="relative mb-3 aspect-[1/1] w-full overflow-hidden rounded-md bg-muted"
 			>
@@ -113,34 +114,39 @@ function WatchlistCardOffline({
 						<Film className="h-12 w-12 text-muted-foreground" />
 					</div>
 				)}
-			</div>
+			</button>
 
 			{/* Text Info */}
-			<h3
+			<button
+				type="button"
 				onClick={() => navigate(`/local/watchlist/${watchlist._id}`)}
-				className="line-clamp-2 text-sm font-semibold text-white"
+				className="line-clamp-2 w-full text-left text-sm font-semibold text-white"
 			>
 				{watchlist.name}
-			</h3>
+			</button>
 
 			<div className="mt-2 text-xs">
-				<span
+				<button
+					type="button"
 					onClick={() => navigate(`/local/watchlist/${watchlist._id}`)}
 					className="text-muted-foreground"
 				>
 					{watchlist.isPublic
 						? content.watchlists.public
 						: content.watchlists.private}
-				</span>
+				</button>
 			</div>
 
 			<div className="mt-1 flex items-center justify-between text-xs text-muted-foreground">
-				<span onClick={() => navigate(`/local/watchlist/${watchlist._id}`)}>
+				<button
+					type="button"
+					onClick={() => navigate(`/local/watchlist/${watchlist._id}`)}
+				>
 					{watchlist.items.length}{" "}
 					{watchlist.items.length === 1
 						? content.watchlists.item
 						: content.watchlists.items}
-				</span>
+				</button>
 
 				{/* More Menu */}
 				<DropdownMenu.Root
