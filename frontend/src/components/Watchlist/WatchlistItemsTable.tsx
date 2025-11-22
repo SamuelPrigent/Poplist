@@ -54,7 +54,7 @@ import { cn } from "@/lib/cn";
 import { generateAndCacheThumbnail } from "@/lib/thumbnailGenerator";
 import { useLanguageStore } from "@/store/language";
 import type { Content } from "@/types/content";
-import { ItemDetailsModal } from "./ItemDetailsModal";
+import { ItemDetailsModal } from "./modal/ItemDetailsModal";
 import { WatchProviderList } from "./WatchProviderBubble";
 
 // Bracket icon component (left/right arrows)

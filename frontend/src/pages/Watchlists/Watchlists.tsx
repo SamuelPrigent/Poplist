@@ -26,9 +26,9 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@/components/ui/empty";
-import { CreateWatchlistDialog } from "@/components/Watchlist/CreateWatchlistDialog";
-import { DeleteWatchlistDialog } from "@/components/Watchlist/DeleteWatchlistDialog";
-import { EditWatchlistDialog } from "@/components/Watchlist/EditWatchlistDialog";
+import { CreateWatchlistDialog } from "@/components/Watchlist/modal/CreateWatchlistDialog";
+import { DeleteWatchlistDialog } from "@/components/Watchlist/modal/DeleteWatchlistDialog";
+import { EditWatchlistDialog } from "@/components/Watchlist/modal/EditWatchlistDialog";
 import { WatchlistCard } from "@/components/Watchlist/WatchlistCard";
 import type { Watchlist } from "@/lib/api-client";
 import { watchlistAPI } from "@/lib/api-client";
