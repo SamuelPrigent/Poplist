@@ -39,6 +39,8 @@ import { getLocalWatchlists } from "@/lib/localStorageHelpers";
 import { useLanguageStore } from "@/store/language";
 import type { Content } from "@/types/content";
 
+type WatchlistWithOrder = Watchlist & { order?: number };
+
 const STORAGE_KEY = "watchlists";
 
 interface WatchlistCardOfflineProps {
@@ -293,13 +295,16 @@ export function WatchlistsOffline() {
 
 			// Sort by order if it exists, otherwise by creation date (oldest first)
 			ownedWatchlists = ownedWatchlists.sort((a, b) => {
+				const aWithOrder = a as WatchlistWithOrder;
+				const bWithOrder = b as WatchlistWithOrder;
+
 				// If both have order, sort by order
-				if ((a as any).order !== undefined && (b as any).order !== undefined) {
-					return (a as any).order - (b as any).order;
+				if (aWithOrder.order !== undefined && bWithOrder.order !== undefined) {
+					return aWithOrder.order - bWithOrder.order;
 				}
 				// If only one has order, it comes first
-				if ((a as any).order !== undefined) return -1;
-				if ((b as any).order !== undefined) return 1;
+				if (aWithOrder.order !== undefined) return -1;
+				if (bWithOrder.order !== undefined) return 1;
 				// Otherwise sort by creation date (oldest first)
 				return (
 					new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
