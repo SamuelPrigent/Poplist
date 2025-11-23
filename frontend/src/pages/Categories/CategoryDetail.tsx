@@ -25,11 +25,6 @@ export function CategoryDetail() {
 		scrollToTop();
 	}, []);
 
-	const handleBackClick = () => {
-		navigate("/home");
-		scrollToTop();
-	};
-
 	useEffect(() => {
 		const fetchData = async () => {
 			if (!id) return;
@@ -86,8 +81,8 @@ export function CategoryDetail() {
 						<div className="mb-6">
 							<button
 								type="button"
-								onClick={handleBackClick}
-								className="flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
+								onClick={() => navigate(-1)}
+								className="flex cursor-pointer items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
 							>
 								<ArrowLeft className="h-4 w-4" />
 								<span>{content.watchlists.back}</span>
