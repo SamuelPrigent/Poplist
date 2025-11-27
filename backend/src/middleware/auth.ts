@@ -10,7 +10,7 @@ declare module "express-serve-static-core" {
 export function requireAuth(
 	req: Request,
 	res: Response,
-	next: NextFunction,
+	next: NextFunction
 ): void {
 	try {
 		const accessToken = req.cookies.accessToken;
@@ -32,7 +32,7 @@ export function requireAuth(
 export function optionalAuth(
 	req: Request,
 	res: Response,
-	next: NextFunction,
+	next: NextFunction
 ): void {
 	try {
 		const accessToken = req.cookies.accessToken;
