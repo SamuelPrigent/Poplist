@@ -504,25 +504,30 @@ export const userAPI = {
 };
 
 // TMDB API
-const TMDB_API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-const TMDB_BASE_URL = "https://api.themoviedb.org/3";
-
 export const tmdbAPI = {
-	getTrending: async (timeWindow: "day" | "week" = "day", page: number = 1) => {
-		const response = await fetch(
-			`${TMDB_BASE_URL}/trending/all/${timeWindow}?page=${page}`,
-			{
-				headers: {
-					Authorization: `Bearer ${TMDB_API_KEY}`,
-					"Content-Type": "application/json",
-				},
-			},
-		);
-
-		if (!response.ok) {
-			throw new Error("Failed to fetch trending");
-		}
-
-		return response.json();
+	getTrending: (
+		timeWindow: "day" | "week" = "day",
+		page: number = 1
+	): Promise<{
+		results: Array<{
+			id: number;
+			media_type: "movie" | "tv";
+			title?: string;
+			name?: string;
+			poster_path?: string;
+			backdrop_path?: string;
+			overview?: string;
+			vote_average?: number;
+			release_date?: string;
+			first_air_date?: string;
+		}>;
+		page: number;
+		total_pages: number;
+		total_results: number;
+	}> => {
+		const searchParams = new URLSearchParams({
+			page: page.toString(),
+		});
+		return request(`/tmdb/trending/${timeWindow}?${searchParams.toString()}`);
 	},
 };
