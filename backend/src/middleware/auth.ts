@@ -1,11 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 import { type AccessTokenPayload, verifyAccessToken } from "../lib/jwt.js";
 
-declare global {
-	namespace Express {
-		interface Request {
-			user?: AccessTokenPayload;
-		}
+declare module "express-serve-static-core" {
+	interface Request {
+		user?: AccessTokenPayload;
 	}
 }
 
