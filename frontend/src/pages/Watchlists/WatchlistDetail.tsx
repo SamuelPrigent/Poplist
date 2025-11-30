@@ -263,7 +263,7 @@ export function WatchlistDetail() {
 							<DropdownMenu.Trigger asChild>
 								<button
 									type="button"
-									className="cursor-pointer rounded p-3 transition-all select-none hover:scale-105"
+									className="cursor-pointer rounded p-3 transition-all select-none hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 								>
 									<img
 										src={pointIcon}
