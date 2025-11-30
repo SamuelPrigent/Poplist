@@ -174,13 +174,30 @@ export function HeroSection({
 					{content.home.hero.subtitle}
 				</p>
 
-				{/* CTA Button - Gray */}
-				<Link
-					to={watchlistsUrl}
-					className="corner-squircle inline-flex h-10 items-center justify-center gap-2 rounded-2xl bg-gray-200 px-6 py-[1.4rem] text-sm font-semibold whitespace-nowrap text-black transition-colors hover:bg-gray-300"
-				>
-					{content.home.hero.cta}
-				</Link>
+				{/* CTA Buttons */}
+				<div className="flex flex-wrap items-center justify-center gap-4">
+					<Link
+						to={watchlistsUrl}
+						className="corner-squircle inline-flex h-10 items-center justify-center gap-2 rounded-2xl bg-gray-200 px-6 py-[1.4rem] text-sm font-semibold whitespace-nowrap text-black transition-colors hover:bg-gray-300"
+					>
+						{content.home.hero.cta}
+					</Link>
+					<button
+						type="button"
+						onClick={() => {
+							const featuresSection = document.querySelector(
+								"section:nth-of-type(2)"
+							);
+							featuresSection?.scrollIntoView({
+								behavior: "smooth",
+								block: "start",
+							});
+						}}
+						className="corner-squircle inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-gray-400/30 bg-transparent px-6 py-[1.4rem] text-sm font-semibold whitespace-nowrap text-gray-200 transition-colors hover:border-gray-400/50 hover:bg-gray-400/10"
+					>
+						{content.home.hero.ctaSecondary}
+					</button>
+				</div>
 			</div>
 		</section>
 	);
