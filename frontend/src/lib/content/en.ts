@@ -52,6 +52,10 @@ export const en: Content = {
 		categories: "Categories / Tags",
 		categoriesDescription:
 			"Select one or more categories to make your watchlist easier to discover",
+		genreCategories: "Genre Categories",
+		platformCategories: "Streaming Platforms",
+		platformsDescription:
+			"Select the platforms where your list is available",
 		name: "Name",
 		namePlaceholder: "My watchlist",
 		description: "Description",
@@ -421,6 +425,38 @@ export const en: Content = {
 			"disney-plus": {
 				name: "Disney+",
 				description: "The Disney, Pixar, Marvel and Star Wars universe",
+			},
+			"apple-tv": {
+				name: "Apple TV+",
+				description: "Apple TV+ original productions",
+			},
+			crunchyroll: {
+				name: "Crunchyroll",
+				description: "The best anime streaming",
+			},
+			"hbo-max": {
+				name: "HBO Max",
+				description: "HBO series and films",
+			},
+			youtube: {
+				name: "YouTube",
+				description: "Films and series available on YouTube",
+			},
+			"canal-plus": {
+				name: "Canal+",
+				description: "Canal+ programs",
+			},
+			ocs: {
+				name: "OCS",
+				description: "The best of cinema and series",
+			},
+			"paramount-plus": {
+				name: "Paramount+",
+				description: "Paramount+ productions",
+			},
+			"rakuten-tv": {
+				name: "Rakuten TV",
+				description: "Films and series on Rakuten TV",
 			},
 			anime: {
 				name: "Animation",
