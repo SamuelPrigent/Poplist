@@ -168,7 +168,7 @@ export const en: Content = {
 	landing: {
 		hero: {
 			tagline: "Plan, track and enjoy your movies together",
-			title: "Your Watchlists perfectly organized",
+			title: "Create and share lists of your favorite movies and series",
 			subtitle:
 				"Organize your TV nights and share your discoveries with your friends",
 			cta: "Create a watchlist",

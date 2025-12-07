@@ -71,8 +71,14 @@ export function HeroSection({
 										const col3Idx = groupIdx - 3;
 										const col4Idx = groupIdx - 2;
 
-										const col3Items = createWatchlistGroup(trending, col3Idx * 4);
-										const col4Items = createWatchlistGroup(trending, col4Idx * 4);
+										const col3Items = createWatchlistGroup(
+											trending,
+											col3Idx * 4
+										);
+										const col4Items = createWatchlistGroup(
+											trending,
+											col4Idx * 4
+										);
 
 										if (col3Items.length === 0 || col4Items.length === 0)
 											return null;
@@ -140,38 +146,35 @@ export function HeroSection({
 			<div className="relative z-10 flex min-h-[80vh] flex-col items-center justify-center px-4 py-20 text-center">
 				{/* Feature Pills - Top */}
 				<div className="mb-8 flex flex-wrap items-center justify-center gap-4">
-					<div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 backdrop-blur-sm">
+					<div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-[5px] backdrop-blur-sm">
 						<ListChecks className="h-4 w-4 text-blue-400" />
-						<span className="text-sm text-gray-300">
+						<span className="text-sm font-medium text-gray-200">
 							{content.home.hero.pills.organize}
 						</span>
 					</div>
-					<div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 backdrop-blur-sm">
-						<Users className="h-4 w-4 text-purple-400" />
-						<span className="text-sm text-gray-300">
-							{content.home.hero.pills.share}
+					<div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-[5px] backdrop-blur-sm">
+						<Sparkles className="h-4 w-4 text-yellow-400" />
+						<span className="text-sm font-medium text-gray-200">
+							{content.home.hero.pills.discover}
 						</span>
 					</div>
-					<div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 backdrop-blur-sm">
-						<Sparkles className="h-4 w-4 text-yellow-400" />
-						<span className="text-sm text-gray-300">
-							{content.home.hero.pills.discover}
+					<div className="flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-[5px] backdrop-blur-sm">
+						<Users className="h-4 w-4 text-purple-400" />
+						<span className="text-sm font-medium text-gray-200">
+							{content.home.hero.pills.share}
 						</span>
 					</div>
 				</div>
 
 				{/* Main Title */}
-				<h1 className="mb-6 max-w-4xl text-5xl leading-tight font-bold md:text-7xl">
-					<span className="text-white">
-						{content.home.hero.title.split(" ").slice(0, 2).join(" ")}
-					</span>{" "}
-					<span className="text-gray-400">
-						{content.home.hero.title.split(" ").slice(2).join(" ")}
+				<h1 className="mb-8 max-w-[67%] text-[65px] leading-[0.97] font-semibold tracking-tighter drop-shadow-2xl">
+					<span className="bg-[linear-gradient(99deg,rgba(255,255,255,0.5)_0%,rgba(255,255,255,1)_26%,rgba(255,255,255,1)_76%,rgba(255,255,255,0.3)_100%)] bg-clip-text text-transparent">
+						{content.landing.hero.title}
 					</span>
 				</h1>
 
 				<p className="mb-12 max-w-2xl text-xl text-gray-300">
-					{content.home.hero.subtitle}
+					{content.landing.hero.subtitle}
 				</p>
 
 				{/* CTA Buttons */}
@@ -186,7 +189,7 @@ export function HeroSection({
 						type="button"
 						onClick={() => {
 							const featuresSection = document.querySelector(
-								"section:nth-of-type(2)"
+								"section:nth-of-type(3)"
 							);
 							featuresSection?.scrollIntoView({
 								behavior: "smooth",

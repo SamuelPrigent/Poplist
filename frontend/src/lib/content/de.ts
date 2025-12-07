@@ -173,7 +173,7 @@ export const de: Content = {
 	landing: {
 		hero: {
 			tagline: "Planen, verfolgen und genießen Sie Ihre Filme gemeinsam",
-			title: "Ihre Watchlists perfekt organisiert",
+			title: "Erstellen und teilen Sie Listen Ihrer Lieblingsfilme und -serien",
 			subtitle:
 				"Organisieren Sie Ihre TV-Abende und teilen Sie Ihre Entdeckungen mit Ihren Freunden",
 			cta: "Watchlist erstellen",

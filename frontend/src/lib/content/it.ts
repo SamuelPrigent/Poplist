@@ -168,7 +168,7 @@ export const it: Content = {
 	landing: {
 		hero: {
 			tagline: "Pianifica, segui e goditi i tuoi film insieme",
-			title: "Le tue Watchlist perfettamente organizzate",
+			title: "Crea e condividi liste dei tuoi film e serie preferiti",
 			subtitle:
 				"Organizza le tue serate TV e condividi le tue scoperte con i tuoi amici",
 			cta: "Crea una watchlist",

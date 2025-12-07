@@ -170,9 +170,9 @@ export const fr: Content = {
 	landing: {
 		hero: {
 			tagline: "Planifiez, suivez et profitez de vos films ensemble",
-			title: "Vos Watchlists parfaitement organisées",
+			title: "Créez et partagez des listes de vos films et séries préférés",
 			subtitle:
-				"Organisez vos soirées TV et partagez vos découvertes avec vos amis",
+				"Organisez vos soirées TV et partagez vos découvertes avec vos amis.",
 			cta: "Créer une watchlist",
 		},
 		features: {
@@ -242,7 +242,6 @@ export const fr: Content = {
 	// Home Page
 	home: {
 		hero: {
-			//   title: "Découvre, crée et partage tes watchlists",
 			title: "Vos Watchlists parfaitement organisées",
 			subtitle: "Ton univers cinéma, organisé et partagé avec tes amis.",
 			cta: "Créer une watchlist",
