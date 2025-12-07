@@ -136,6 +136,13 @@ export function AddItemModal({
 
 				if (watchlistIndex === -1) return;
 
+				// Fetch providers from TMDB via backend
+				const platformList = await watchlistAPI.fetchTMDBProviders(
+					item.id.toString(),
+					item.media_type,
+					region
+				);
+
 				// Add item to watchlist
 				watchlists[watchlistIndex].items.push({
 					tmdbId: item.id.toString(),
@@ -144,7 +151,7 @@ export function AddItemModal({
 						? `https://image.tmdb.org/t/p/w500${item.poster_path}`
 						: "",
 					type: item.media_type,
-					platformList: [{ name: "Inconnu", logoPath: "" }], // Platform data not available in search results
+					platformList,
 					runtime: item.runtime,
 					addedAt: new Date().toISOString(),
 				});

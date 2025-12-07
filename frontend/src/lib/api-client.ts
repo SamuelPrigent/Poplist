@@ -410,6 +410,93 @@ export const watchlistAPI = {
 			method: "DELETE",
 		}),
 
+	fetchTMDBProviders: async (
+		tmdbId: string,
+		type: "movie" | "tv",
+		region: string = "FR"
+	): Promise<Platform[]> => {
+		try {
+			const response = await request(
+				`/tmdb/${type}/${tmdbId}/providers?region=${region}`
+			);
+			const data = response as {
+				results: {
+					[countryCode: string]: {
+						link: string;
+						flatrate?: Array<{
+							logo_path: string;
+							provider_id: number;
+							provider_name: string;
+							display_priority: number;
+						}>;
+						buy?: Array<{
+							logo_path: string;
+							provider_id: number;
+							provider_name: string;
+							display_priority: number;
+						}>;
+						rent?: Array<{
+							logo_path: string;
+							provider_id: number;
+							provider_name: string;
+							display_priority: number;
+						}>;
+					};
+				};
+			};
+
+			const regionData = data.results[region];
+			if (!regionData) {
+				return [{ name: "Inconnu", logoPath: "" }];
+			}
+
+			// Collect all providers
+			const allProviders: Platform[] = [];
+
+			// Priority: flatrate (streaming) > buy > rent
+			if (regionData.flatrate) {
+				allProviders.push(
+					...regionData.flatrate.map((p) => ({
+						name: p.provider_name,
+						logoPath: p.logo_path,
+					}))
+				);
+			}
+
+			if (regionData.buy) {
+				allProviders.push(
+					...regionData.buy.map((p) => ({
+						name: p.provider_name,
+						logoPath: p.logo_path,
+					}))
+				);
+			}
+
+			if (regionData.rent) {
+				allProviders.push(
+					...regionData.rent.map((p) => ({
+						name: p.provider_name,
+						logoPath: p.logo_path,
+					}))
+				);
+			}
+
+			// Remove duplicates by provider name
+			const uniqueProviders = new Map<string, Platform>();
+			for (const provider of allProviders) {
+				if (!uniqueProviders.has(provider.name)) {
+					uniqueProviders.set(provider.name, provider);
+				}
+			}
+
+			const result = Array.from(uniqueProviders.values());
+			return result.length > 0 ? result : [{ name: "Inconnu", logoPath: "" }];
+		} catch (error) {
+			console.error("Failed to fetch TMDB providers:", error);
+			return [{ name: "Inconnu", logoPath: "" }];
+		}
+	},
+
 	searchTMDB: (params: {
 		query: string;
 		language?: string;
