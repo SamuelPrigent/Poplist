@@ -58,6 +58,29 @@ import type { Content } from "@/types/content";
 import { ItemDetailsModal } from "./modal/ItemDetailsModal";
 import { WatchProviderList } from "./WatchProviderBubble";
 
+// Separate component for poster image with its own loading state
+function PosterImage({ src, alt }: { src: string; alt: string }) {
+	const [loaded, setLoaded] = useState(false);
+
+	return (
+		<div className="relative h-16 w-12 shrink-0 overflow-hidden rounded">
+			{/* Skeleton - shown while loading */}
+			{!loaded && <div className="bg-muted absolute inset-0 animate-pulse" />}
+			{/* Actual image */}
+			<img
+				src={src}
+				alt={alt}
+				className={`h-full w-full object-cover transition-opacity duration-200 ${
+					loaded ? "opacity-100" : "opacity-0"
+				}`}
+				loading="lazy"
+				decoding="async"
+				onLoad={() => setLoaded(true)}
+			/>
+		</div>
+	);
+}
+
 // Bracket icon component (left/right arrows)
 function BracketIcon({ className }: { className?: string }) {
 	return (
@@ -683,21 +706,13 @@ export function WatchlistItemsTable({
 					const item = info.row.original;
 					return (
 						<div className="flex items-center gap-3">
-							<div className="bg-muted h-16 w-12 shrink-0 overflow-hidden rounded">
-								{item.posterUrl ? (
-									<img
-										src={item.posterUrl}
-										alt={item.title}
-										className="h-full w-full object-cover"
-										loading="lazy"
-										decoding="async"
-									/>
-								) : (
-									<div className="text-muted-foreground flex h-full w-full items-center justify-center">
-										?
-									</div>
-								)}
-							</div>
+							{item.posterUrl ? (
+								<PosterImage src={item.posterUrl} alt={item.title} />
+							) : (
+								<div className="bg-muted text-muted-foreground flex h-16 w-12 shrink-0 items-center justify-center overflow-hidden rounded">
+									?
+								</div>
+							)}
 							<span className="font-medium text-white">{item.title}</span>
 						</div>
 					);
@@ -829,7 +844,7 @@ export function WatchlistItemsTable({
 								setSelectedItem(item);
 								setDetailsModalOpen(true);
 							}}
-							className="h-8 gap-1.5 px-3 text-xs"
+							className="h-8 cursor-pointer gap-1.5 px-3 text-xs"
 						>
 							<Eye className="h-3 w-3" />
 							{content.watchlists.preview}
