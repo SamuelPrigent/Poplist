@@ -40,7 +40,7 @@ export function Header() {
 	return (
 		<>
 			<header className="border-border bg-background border-b">
-				<div className="container mx-auto flex h-16 items-center justify-between px-4">
+				<div className="mx-auto flex h-16 w-[92%] max-w-(--maxWidth) items-center justify-between px-4">
 					<div className="flex items-center gap-6">
 						<div className="flex items-center gap-2">
 							<img src={play} className="h-4 w-4" alt="" />

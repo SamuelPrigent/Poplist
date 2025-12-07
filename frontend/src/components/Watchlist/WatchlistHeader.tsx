@@ -70,7 +70,7 @@ export function WatchlistHeader({
 			{/* Background Gradient */}
 			<div className="via-background/60 to-background absolute inset-0 bg-linear-to-b from-purple-900/20" />
 
-			<div className="relative container mx-auto px-4 pt-8">
+			<div className="relative container mx-auto w-(--sectionWidth) max-w-(--maxWidth) px-4 pt-8">
 				{/* Back Button */}
 				<div className="mb-8">
 					<button

@@ -93,7 +93,7 @@ export function WatchlistDetail() {
 
 	if (loading) {
 		return (
-			<div className="container mx-auto px-4 py-8">
+			<div className="container mx-auto w-(--sectionWidth) max-w-(--maxWidth) px-4 py-8">
 				<div className="flex items-center justify-center py-12">
 					<div className="text-muted-foreground">
 						{content.watchlists.loading}
@@ -105,7 +105,7 @@ export function WatchlistDetail() {
 
 	if (notFound || !watchlist) {
 		return (
-			<div className="container mx-auto px-4 py-8">
+			<div className="container mx-auto w-(--sectionWidth) max-w-(--maxWidth) px-4 py-8">
 				<div className="flex min-h-[60vh] flex-col items-center justify-center gap-6">
 					<div className="bg-muted rounded-full p-6">
 						<svg
@@ -334,7 +334,7 @@ export function WatchlistDetail() {
 				}
 			/>
 
-			<div className="container mx-auto px-4 py-8">
+			<div className="container mx-auto w-(--sectionWidth) max-w-(--maxWidth) px-4 py-8">
 				<WatchlistItemsTable
 					watchlist={watchlist}
 					onUpdate={fetchWatchlist}
