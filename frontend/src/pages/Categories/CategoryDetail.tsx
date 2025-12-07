@@ -8,6 +8,18 @@ import { scrollToTop } from "@/lib/utils";
 import { useLanguageStore } from "@/store/language";
 import { getCategoryInfo, type WatchlistCategory } from "@/types/categories";
 
+// Category header colors (Hex with 35% opacity - 59 in hex)
+// Based on the color variation logic with 35° hue rotation per index
+const CATEGORY_HEADER_COLORS: Record<string, string> = {
+	movies: "#11314475", // Index 0: bleu
+	series: "#21114496", // Index 1: +35° rotation -> Greenish
+	anime: "#3611449b", // Index 2: +70° rotation -> Pinkish
+	enfant: "#3c114483", // Index 3: +105° rotation -> Orange
+	documentaries: "#451c0b86", // Index 4: +140° rotation -> Purple
+	jeunesse: "#41370d74", // Index 5: Similar to above
+	action: "#273a0a67", // Index 6: +210° rotation -> Red
+};
+
 export function CategoryDetail() {
 	const { id } = useParams<{ id: string }>();
 	const { content } = useLanguageStore();
@@ -56,7 +68,7 @@ export function CategoryDetail() {
 	if (!categoryInfo) {
 		return (
 			<div className="bg-background min-h-screen pb-20">
-				<div className="container mx-auto px-4 py-12">
+				<div className="container mx-auto max-w-(--maxWidth) px-4 py-12">
 					<div className="border-border bg-card rounded-lg border p-12 text-center">
 						<p className="text-muted-foreground">Catégorie non trouvée</p>
 					</div>
@@ -70,13 +82,13 @@ export function CategoryDetail() {
 			{/* Header with subtle gradient */}
 			<div className="relative w-full">
 				<div
-					className="relative h-[210px] w-full overflow-hidden"
+					className="relative h-[197px] w-full overflow-hidden"
 					style={{
-						background: `linear-gradient(to bottom, ${categoryInfo.headerGradient.match(/rgb\([^)]+\)/)?.[0]?.replace(")", " / 35%)") || "rgb(30, 30, 30 / 35%)"}, transparent 60%)`,
+						background: `linear-gradient(to bottom, ${CATEGORY_HEADER_COLORS[id || "movies"] || "#4A90E259"}, transparent 60%)`,
 					}}
 				>
 					{/* Content */}
-					<div className="relative container mx-auto flex h-full flex-col justify-start px-4 pt-[1.7rem]">
+					<div className="relative container mx-auto flex h-full w-(--sectionWidth) max-w-(--maxWidth) flex-col justify-start px-10 pt-[1.7rem]">
 						{/* Back Button */}
 						<div className="mb-6">
 							<button
@@ -104,7 +116,7 @@ export function CategoryDetail() {
 
 			{/* Watchlists section without gradient */}
 			<div className="relative w-full">
-				<div className="container mx-auto min-h-[75vh] px-4 py-4">
+				<div className="container mx-auto min-h-[75vh] w-(--sectionWidth) max-w-(--maxWidth) px-10 py-4">
 					{/* Watchlists Grid */}
 					{loading ? (
 						<div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
