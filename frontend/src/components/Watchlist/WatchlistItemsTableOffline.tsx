@@ -395,7 +395,7 @@ export function WatchlistItemsTableOffline({
 	}, [watchlist.items]);
 
 	// Load other watchlists for "Add to watchlist" feature
-	useEffect(() => {
+	const loadOtherWatchlists = useCallback(() => {
 		const allWatchlists = getLocalWatchlists();
 		// Filter to exclude current watchlist and only show owned offline watchlists
 		const filtered = allWatchlists.filter(
@@ -403,6 +403,40 @@ export function WatchlistItemsTableOffline({
 		);
 		setOtherWatchlists(filtered);
 	}, [watchlist._id]);
+
+	// Load watchlists on mount and when watchlist ID changes
+	useEffect(() => {
+		loadOtherWatchlists();
+	}, [loadOtherWatchlists]);
+
+	// Listen for localStorage changes (from other tabs or same tab)
+	useEffect(() => {
+		const handleStorageChange = (e: StorageEvent) => {
+			if (e.key === "watchlists") {
+				loadOtherWatchlists();
+			}
+		};
+
+		// Listen for storage events from other tabs
+		window.addEventListener("storage", handleStorageChange);
+
+		// Also listen for custom events from same tab
+		const handleCustomStorageChange = () => {
+			loadOtherWatchlists();
+		};
+		window.addEventListener(
+			"localStorageWatchlistsChanged",
+			handleCustomStorageChange
+		);
+
+		return () => {
+			window.removeEventListener("storage", handleStorageChange);
+			window.removeEventListener(
+				"localStorageWatchlistsChanged",
+				handleCustomStorageChange
+			);
+		};
+	}, [loadOtherWatchlists]);
 
 	// Setup drag sensors
 	const sensors = useSensors(
@@ -442,6 +476,9 @@ export function WatchlistItemsTableOffline({
 
 		watchlists[watchlistIndex].items = updatedItems;
 		localStorage.setItem(STORAGE_KEY, JSON.stringify(watchlists));
+
+		// Dispatch custom event for same-tab detection
+		window.dispatchEvent(new Event("localStorageWatchlistsChanged"));
 
 		// Invalidate thumbnail cache so it regenerates with new items
 		deleteCachedThumbnail(watchlist._id);
@@ -532,6 +569,9 @@ export function WatchlistItemsTableOffline({
 
 			// Update localStorage
 			localStorage.setItem(STORAGE_KEY, JSON.stringify(watchlists));
+
+			// Dispatch custom event for same-tab detection
+			window.dispatchEvent(new Event("localStorageWatchlistsChanged"));
 
 			// Invalidate thumbnail cache for target watchlist
 			deleteCachedThumbnail(targetWatchlistId);

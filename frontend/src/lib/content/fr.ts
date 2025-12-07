@@ -35,7 +35,7 @@ export const fr: Content = {
 		createWatchlist: "Nouvelle watchlist",
 		createWatchlistDescription:
 			"Créez une nouvelle watchlist pour organiser vos films et séries.",
-		notLoggedInWarning: "Données locales",
+		notLoggedInWarning: "Données locale",
 		noWatchlists: "Vous n'avez pas encore créé de watchlist.",
 		myWatchlists: "Mes watchlists",
 		followed: "Suivies",

@@ -51,6 +51,7 @@ import { useAuth } from "@/context/auth-context";
 import type { Watchlist, WatchlistItem } from "@/lib/api-client";
 import { watchlistAPI } from "@/lib/api-client";
 import { cn } from "@/lib/cn";
+import { getLocalWatchlistsWithOwnership } from "@/lib/localStorageHelpers";
 import { generateAndCacheThumbnail } from "@/lib/thumbnailGenerator";
 import { useLanguageStore } from "@/store/language";
 import type { Content } from "@/types/content";
@@ -427,8 +428,8 @@ export function WatchlistItemsTable({
 		setItems(watchlist.items);
 	}, [watchlist.items]);
 
-	// Fetch user watchlists if authenticated
-	useEffect(() => {
+	// Fetch user watchlists if authenticated, or load from localStorage if not
+	const loadWatchlists = useCallback(() => {
 		if (isAuthenticated) {
 			watchlistAPI
 				.getMine()
@@ -436,8 +437,49 @@ export function WatchlistItemsTable({
 					setWatchlists(data.watchlists);
 				})
 				.catch(console.error);
+		} else {
+			// User is not authenticated - load from localStorage with ownership info
+			const localWatchlists = getLocalWatchlistsWithOwnership();
+			// Only show owned watchlists (isOwner === true), excluding current one
+			const ownedWatchlists = localWatchlists.filter(
+				(wl) => wl.isOwner && wl._id !== watchlist._id
+			);
+			setWatchlists(ownedWatchlists);
 		}
-	}, [isAuthenticated]);
+	}, [isAuthenticated, watchlist._id]);
+
+	useEffect(() => {
+		loadWatchlists();
+	}, [loadWatchlists]);
+
+	// Listen for localStorage changes when not authenticated
+	useEffect(() => {
+		if (isAuthenticated) return;
+
+		const handleStorageChange = (e: StorageEvent) => {
+			if (e.key === "watchlists") {
+				loadWatchlists();
+			}
+		};
+
+		const handleCustomStorageChange = () => {
+			loadWatchlists();
+		};
+
+		window.addEventListener("storage", handleStorageChange);
+		window.addEventListener(
+			"localStorageWatchlistsChanged",
+			handleCustomStorageChange
+		);
+
+		return () => {
+			window.removeEventListener("storage", handleStorageChange);
+			window.removeEventListener(
+				"localStorageWatchlistsChanged",
+				handleCustomStorageChange
+			);
+		};
+	}, [isAuthenticated, loadWatchlists]);
 
 	// Setup drag sensors
 	const sensors = useSensors(
