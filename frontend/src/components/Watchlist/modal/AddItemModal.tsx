@@ -243,8 +243,8 @@ export function AddItemModal({
 						{/* Results */}
 						<div
 							ref={scrollContainerRef}
-							className="flex-1 overflow-y-auto px-6 pb-6"
-							style={{ maxHeight: "calc(80vh - 200px)" }}
+							className="flex-1 overflow-y-auto px-6 pb-6 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-gray-600 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb:hover]:bg-gray-500"
+							style={{ maxHeight: "calc(80vh - 200px)", scrollbarColor: "#4b5563 transparent" }}
 						>
 							{loading && (
 								<div className="flex items-center justify-center py-12">
