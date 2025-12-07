@@ -327,6 +327,10 @@ export interface Content {
 			subtitle: string;
 			seeMore: string;
 		};
+		communityWatchlists: {
+			title: string;
+			subtitle: string;
+		};
 	};
 	explore: {
 		title: string;

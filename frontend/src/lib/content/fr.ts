@@ -366,6 +366,10 @@ export const fr: Content = {
 			subtitle: "Les titres qui cartonnent cette semaine.",
 			seeMore: "Voir tout",
 		},
+		communityWatchlists: {
+			title: "Listes de la communauté",
+			subtitle: "Découvrez les collections partagées par nos utilisateurs",
+		},
 	},
 
 	explore: {

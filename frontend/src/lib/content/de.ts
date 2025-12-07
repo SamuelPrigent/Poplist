@@ -369,6 +369,10 @@ export const de: Content = {
 			subtitle: "Die angesagtesten Titel dieser Woche.",
 			seeMore: "Alle anzeigen",
 		},
+		communityWatchlists: {
+			title: "Community-Listen",
+			subtitle: "Entdecken Sie von unseren Nutzern geteilte Sammlungen",
+		},
 	},
 
 	explore: {

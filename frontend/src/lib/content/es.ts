@@ -364,6 +364,10 @@ export const es: Content = {
 			subtitle: "Los títulos que están de moda esta semana.",
 			seeMore: "Ver todo",
 		},
+		communityWatchlists: {
+			title: "Listas de la comunidad",
+			subtitle: "Descubre colecciones compartidas por nuestros usuarios",
+		},
 	},
 
 	explore: {

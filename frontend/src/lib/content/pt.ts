@@ -367,6 +367,10 @@ export const pt: Content = {
 			subtitle: "Os títulos em alta esta semana.",
 			seeMore: "Ver tudo",
 		},
+		communityWatchlists: {
+			title: "Listas da comunidade",
+			subtitle: "Descubra coleções compartilhadas por nossos usuários",
+		},
 	},
 
 	explore: {
