@@ -281,6 +281,11 @@ export interface Content {
 				};
 			};
 		};
+		platformsSection: {
+			title: string;
+			subtitle: string;
+			seeAll: string;
+		};
 		popularWatchlists: {
 			title: string;
 			subtitle: string;

@@ -262,7 +262,7 @@ export const de: Content = {
 			seeAll: "Alle anzeigen",
 		},
 		categories: {
-			title: "Watchlists nach Thema",
+			title: "Listen nach Kategorie",
 			subtitle: "WatchlistHub-Auswahl",
 			seeMore: "Mehr sehen",
 			items: {
@@ -317,6 +317,11 @@ export const de: Content = {
 					description: "Japanische Animationsserien",
 				},
 			},
+		},
+		platformsSection: {
+			title: "Listen nach Plattform",
+			subtitle: "Ihre Lieblingsplattformen",
+			seeAll: "Alle anzeigen",
 		},
 		popularWatchlists: {
 			title: "Beliebte Watchlists",

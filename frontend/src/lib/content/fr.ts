@@ -259,7 +259,7 @@ export const fr: Content = {
 			seeAll: "Voir tout",
 		},
 		categories: {
-			title: "Watchlists par thème",
+			title: "Listes par catégorie",
 			subtitle: "Catégorie WatchlistHub",
 			seeMore: "Voir plus",
 			items: {
@@ -315,8 +315,13 @@ export const fr: Content = {
 				},
 			},
 		},
+		platformsSection: {
+			title: "Listes par plateformes",
+			subtitle: "Vos plateformes favorites",
+			seeAll: "Voir tout",
+		},
 		popularWatchlists: {
-			title: "Watchlists populaires",
+			title: "Listes populaires",
 			subtitle: "Partagées par la communauté",
 			seeMore: "Voir plus",
 			noWatchlists: "Aucune watchlist publique pour le moment",
