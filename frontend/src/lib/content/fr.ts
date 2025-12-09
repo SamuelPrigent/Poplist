@@ -165,6 +165,13 @@ export const fr: Content = {
 		},
 		addToWatchlist: "Ajouter à une watchlist",
 		noWatchlist: "Aucune watchlist",
+		offlinePopover: {
+			title: "Pourquoi s'inscrire ?",
+			accessEverywhere: "Accéder à tes listes partout",
+			collaborativeLists: "Créer des listes collaboratives",
+			shareWithFriends: "Partager tes listes avec tes amis",
+			signup: "Inscription",
+		},
 	},
 
 	landing: {
