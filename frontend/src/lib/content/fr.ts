@@ -14,8 +14,7 @@ export const fr: Content = {
 	// Auth Drawer
 	auth: {
 		loginTitle: "Connexion",
-		loginDescription:
-			"Bienvenue ! Connectez-vous pour accéder à vos watchlists.",
+		loginDescription: "Connectez-vous pour accéder à vos watchlists.",
 		signupTitle: "Inscription",
 		signupDescription: "Créez un compte pour sauvegarder vos watchlists.",
 		continueWithGoogle: "Continuer avec Google",
