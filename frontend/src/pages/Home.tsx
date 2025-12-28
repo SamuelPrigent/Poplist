@@ -1,5 +1,5 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Eye, Film, Plus } from "lucide-react";
+import { Film, Plus } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { MoviePoster } from "@/components/Home/MoviePoster";
@@ -613,23 +613,11 @@ export function Home() {
 								posterPath={item.poster_path}
 								voteAverage={item.vote_average}
 								overview={item.overview}
+								onClick={() => handleOpenDetails(item)}
 							/>
 
-							{/* Action buttons */}
-							<div className="absolute top-2 right-2 flex gap-2 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
-								{/* Preview button */}
-								<button
-									type="button"
-									className="cursor-pointer rounded-full bg-black/80 p-2 text-white backdrop-blur-sm hover:bg-black"
-									onClick={(e) => {
-										e.stopPropagation();
-										handleOpenDetails(item);
-									}}
-								>
-									<Eye className="h-4 w-4" />
-								</button>
-
-								{/* Add button with dropdown - always visible */}
+							{/* Add button in top right - small */}
+							<div className="absolute top-2 right-2 z-10 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
 								<DropdownMenu.Root
 									onOpenChange={(open) => {
 										if (!open) {
@@ -644,7 +632,7 @@ export function Home() {
 									<DropdownMenu.Trigger asChild>
 										<button
 											type="button"
-											className="cursor-pointer rounded-full bg-black/80 p-2 text-white backdrop-blur-sm hover:bg-black"
+											className="cursor-pointer rounded-full bg-black/70 p-1.5 text-white backdrop-blur-sm transition-colors hover:bg-black"
 											disabled={addingTo === item.id}
 											onClick={(e) => e.stopPropagation()}
 										>
