@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { MoviePoster } from "@/components/Home/MoviePoster";
 import { ItemDetailsModal } from "@/components/Watchlist/modal/ItemDetailsModal";
 import { WatchlistCard } from "@/components/Watchlist/WatchlistCard";
-import { WatchlistCardImg } from "@/components/Watchlist/WatchlistCardImg";
+// import { WatchlistCardImg } from "@/components/Watchlist/WatchlistCardImg";
 import { WatchlistCardGenre } from "@/components/Watchlist/WatchlistCardGenre";
 // import { WatchlistCardGenre2 } from "@/components/Watchlist/WatchlistCardGenre2";
 import { WatchlistCardSmall } from "@/components/Watchlist/WatchlistCardSmall";
@@ -23,10 +23,10 @@ import {
 	GENRE_CATEGORIES,
 	getCategoryInfo,
 	// PLATFORM_CATEGORIES,
-	PLATFORM_CATEGORIES_WITH_LOGOS,
+	// PLATFORM_CATEGORIES_WITH_LOGOS,
 	// type PlatformCategory,
 } from "@/types/categories";
-import { getWatchProviderLogo } from "@/lib/api-client";
+// import { getWatchProviderLogo } from "@/lib/api-client";
 import { Section } from "@/components/layout/Section";
 
 interface TrendingItem {
@@ -449,7 +449,7 @@ export function Home() {
 				</div>
 			</Section>
 			{/* Platforms Section */}
-			<Section>
+			{/* <Section>
 				<div className="mb-6 flex items-center justify-between">
 					<div>
 						<h2 className="text-2xl font-bold text-white">
@@ -513,7 +513,7 @@ export function Home() {
 						);
 					})}
 				</div>
-			</Section>
+			</Section> */}
 
 			{/* Popular Watchlists Section */}
 			<Section>
