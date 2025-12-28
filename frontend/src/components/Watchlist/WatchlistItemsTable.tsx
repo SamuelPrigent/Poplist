@@ -124,6 +124,8 @@ interface WatchlistItemsTableProps {
 	isOwner?: boolean;
 	isCollaborator?: boolean;
 	offline?: boolean;
+	currentPage?: number;
+	itemsPerPage?: number;
 }
 
 // Extend RowData for custom meta
@@ -431,6 +433,8 @@ export function WatchlistItemsTable({
 	isOwner = true,
 	isCollaborator = false,
 	//   offline: _offline = false,
+	currentPage = 1,
+	itemsPerPage,
 }: WatchlistItemsTableProps) {
 	const { content } = useLanguageStore();
 
@@ -867,12 +871,19 @@ export function WatchlistItemsTable({
 	const isCustomOrder = sorting.length === 0;
 
 	// Use sorted items if sorting is active, otherwise use local state
+	// Apply pagination if provided
 	const displayItems = useMemo(() => {
-		if (!isCustomOrder) {
-			return items;
+		let itemsToDisplay = items;
+
+		// Apply pagination if currentPage and itemsPerPage are provided
+		if (itemsPerPage !== undefined && itemsPerPage < items.length) {
+			const startIndex = (currentPage - 1) * itemsPerPage;
+			const endIndex = startIndex + itemsPerPage;
+			itemsToDisplay = items.slice(startIndex, endIndex);
 		}
-		return items;
-	}, [items, isCustomOrder]);
+
+		return itemsToDisplay;
+	}, [items, isCustomOrder, currentPage, itemsPerPage]);
 
 	const table = useReactTable({
 		data: displayItems,

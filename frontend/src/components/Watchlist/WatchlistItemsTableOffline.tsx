@@ -118,6 +118,8 @@ function SortIcon({ sortState }: { sortState: false | "asc" | "desc" }) {
 interface WatchlistItemsTableProps {
 	watchlist: Watchlist;
 	//   onUpdate: () => void;
+	currentPage?: number;
+	itemsPerPage?: number;
 }
 
 // Extend RowData for custom meta
@@ -399,6 +401,8 @@ function DraggableRow({
 
 export function WatchlistItemsTableOffline({
 	watchlist,
+	currentPage = 1,
+	itemsPerPage,
 }: WatchlistItemsTableProps) {
 	const { content } = useLanguageStore();
 	const [items, setItems] = useState<WatchlistItem[]>(watchlist.items);
@@ -828,12 +832,19 @@ export function WatchlistItemsTableOffline({
 	const isCustomOrder = sorting.length === 0;
 
 	// Use sorted items if sorting is active, otherwise use local state
+	// Apply pagination if provided
 	const displayItems = useMemo(() => {
-		if (!isCustomOrder) {
-			return items;
+		let itemsToDisplay = items;
+
+		// Apply pagination if currentPage and itemsPerPage are provided
+		if (itemsPerPage !== undefined && itemsPerPage < items.length) {
+			const startIndex = (currentPage - 1) * itemsPerPage;
+			const endIndex = startIndex + itemsPerPage;
+			itemsToDisplay = items.slice(startIndex, endIndex);
 		}
-		return items;
-	}, [items, isCustomOrder]);
+
+		return itemsToDisplay;
+	}, [items, isCustomOrder, currentPage, itemsPerPage]);
 
 	const table = useReactTable({
 		data: displayItems,
