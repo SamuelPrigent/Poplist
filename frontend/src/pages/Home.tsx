@@ -334,7 +334,7 @@ export function Home() {
 				description: categoryInfo.description,
 				gradient: categoryInfo.cardGradient,
 				itemCount: categoryCounts[categoryId] || 0,
-				username: "WatchlistHub",
+				username: "Poplist",
 			};
 		}
 	);
@@ -420,7 +420,7 @@ export function Home() {
 						const mockWatchlist: Watchlist = {
 							_id: category.id,
 							ownerId: {
-								email: "featured@watchlisthub.app",
+								email: "featured@poplist.app",
 								username: category.username,
 							},
 							name: category.name,
@@ -488,8 +488,8 @@ export function Home() {
 						const mockWatchlist: Watchlist = {
 							_id: platformId,
 							ownerId: {
-								email: "featured@watchlisthub.app",
-								username: "WatchlistHub",
+								email: "featured@poplist.app",
+								username: "Poplist",
 							},
 							name: categoryInfo.name,
 							description: categoryInfo.description,
