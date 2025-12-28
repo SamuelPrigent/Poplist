@@ -115,7 +115,7 @@ function SortIcon({ sortState }: { sortState: false | "asc" | "desc" }) {
 	);
 }
 
-interface WatchlistItemsTableProps {
+interface ListItemsTableOfflineProps {
 	watchlist: Watchlist;
 	//   onUpdate: () => void;
 	currentPage?: number;
@@ -356,11 +356,11 @@ function DraggableRow({
 	);
 }
 
-export function WatchlistItemsTableOffline({
+export function ListItemsTableOffline({
 	watchlist,
 	currentPage = 1,
 	itemsPerPage,
-}: WatchlistItemsTableProps) {
+}: ListItemsTableOfflineProps) {
 	const { content } = useLanguageStore();
 	const [items, setItems] = useState<WatchlistItem[]>(watchlist.items);
 	const [sorting, setSorting] = useState<SortingState>([]);

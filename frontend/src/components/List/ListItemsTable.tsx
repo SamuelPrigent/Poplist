@@ -118,7 +118,7 @@ function SortIcon({ sortState }: { sortState: false | "asc" | "desc" }) {
 	);
 }
 
-interface WatchlistItemsTableProps {
+interface ListItemsTableProps {
 	watchlist: Watchlist;
 	onUpdate: () => void;
 	isOwner?: boolean;
@@ -369,7 +369,7 @@ function DraggableRow({
 	);
 }
 
-export function WatchlistItemsTable({
+export function ListItemsTable({
 	watchlist,
 	//   onUpdate,
 	isOwner = true,
@@ -377,7 +377,7 @@ export function WatchlistItemsTable({
 	//   offline: _offline = false,
 	currentPage = 1,
 	itemsPerPage,
-}: WatchlistItemsTableProps) {
+}: ListItemsTableProps) {
 	const { content } = useLanguageStore();
 
 	// Both owners and collaborators can edit
