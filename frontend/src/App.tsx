@@ -8,7 +8,7 @@ import {
 } from "./components/guards/RouteGuards";
 import { SmartRedirect } from "./components/guards/SmartRedirect";
 import { Footer } from "./components/layout/Footer";
-import { Header } from "./components/layout/Header";
+import { Navbar } from "./components/layout/Navbar";
 import { ToasterLight } from "./components/ui/sonner-light";
 import { AuthProvider } from "./context/AuthContext";
 import { Account } from "./pages/Account";
@@ -30,7 +30,7 @@ function App() {
 			<BrowserRouter>
 				<AuthProvider>
 					<div className="bg-background flex min-h-screen flex-col">
-						<Header />
+						<Navbar />
 						<main className="flex-1">
 							<Routes>
 								<Route path="/" element={<Landing />} />
