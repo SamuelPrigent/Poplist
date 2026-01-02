@@ -360,10 +360,10 @@ export function Home() {
 		<div className="bg-background min-h-screen pb-20">
 			{/* My Watchlists - Library Section */}
 			{userWatchlists.length > 0 && (
-				<Section className="pb-7">
+				<Section className="pb-5">
 					<div className="mb-6 flex items-center justify-between">
 						<div>
-							<h2 className="text-2xl font-bold text-white">
+							<h2 className="text-3xl font-bold text-white">
 								{content.home.library.title}
 							</h2>
 							<p className="text-muted-foreground mt-1 text-sm">
@@ -398,7 +398,7 @@ export function Home() {
 			<Section>
 				<div className="mb-6 flex items-center justify-between">
 					<div>
-						<h2 className="text-2xl font-bold text-white">
+						<h2 className="text-3xl font-bold text-white">
 							{content.home.categories.title}
 						</h2>
 						<p className="text-muted-foreground mt-1 text-sm">
@@ -407,7 +407,7 @@ export function Home() {
 					</div>
 					<Link
 						to="/categories"
-						className="bg-muted/50 hover:bg-muted rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
+						className="bg-muted/50 hover:bg-muted rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors"
 					>
 						{content.home.categories.seeMore}
 					</Link>
@@ -464,7 +464,7 @@ export function Home() {
 			<Section>
 				<div className="mb-6 flex items-center justify-between">
 					<div>
-						<h2 className="text-2xl font-bold text-white">
+						<h2 className="text-3xl font-bold text-white">
 							{content.home.popularWatchlists.title}
 						</h2>
 						<p className="text-muted-foreground mt-1 text-sm">
@@ -472,8 +472,8 @@ export function Home() {
 						</p>
 					</div>
 					<Link
-						to="/community-watchlists"
-						className="bg-muted/50 hover:bg-muted rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
+						to="/community-lists"
+						className="bg-muted/50 hover:bg-muted rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors"
 					>
 						{content.home.popularWatchlists.seeMore}
 					</Link>
@@ -533,7 +533,7 @@ export function Home() {
 			<Section>
 				<div className="mb-6 flex items-center justify-between">
 					<div>
-						<h2 className="text-2xl font-bold text-white">
+						<h2 className="text-3xl font-bold text-white">
 							{content.home.recommendations.title}
 						</h2>
 						<p className="text-muted-foreground mt-1 text-sm">
@@ -542,7 +542,7 @@ export function Home() {
 					</div>
 					<Link
 						to="/explore"
-						className="bg-muted/50 hover:bg-muted rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
+						className="bg-muted/50 hover:bg-muted rounded-full px-4 py-1.5 text-sm font-medium whitespace-nowrap transition-colors"
 					>
 						{content.home.recommendations.seeMore}
 					</Link>
