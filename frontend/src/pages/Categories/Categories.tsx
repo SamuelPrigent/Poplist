@@ -26,18 +26,17 @@ export function Categories() {
 	useEffect(() => {
 		const fetchCategoryCounts = async () => {
 			try {
-				const categoryIds = [...GENRE_CATEGORIES];
+				const genreIds = [...GENRE_CATEGORIES];
 
 				const counts: Record<string, number> = {};
 				await Promise.all(
-					categoryIds.map(async (categoryId) => {
+					genreIds.map(async (genreId) => {
 						try {
-							const data =
-								await watchlistAPI.getWatchlistsByCategory(categoryId);
-							counts[categoryId] = data.watchlists?.length || 0;
+							const data = await watchlistAPI.getWatchlistsByGenre(genreId);
+							counts[genreId] = data.watchlists?.length || 0;
 						} catch (error) {
-							console.error(`Failed to fetch count for ${categoryId}:`, error);
-							counts[categoryId] = 0;
+							console.error(`Failed to fetch count for ${genreId}:`, error);
+							counts[genreId] = 0;
 						}
 					})
 				);

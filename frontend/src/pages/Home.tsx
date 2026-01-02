@@ -189,31 +189,26 @@ export function Home() {
 				);
 				setRecommendations(selectedRecommendations);
 
-				// Fetch category counts for genres and platforms
-				const categoryIds = [
+				// Fetch category counts for genres only (platforms removed)
+				const genreIds = [
 					"movies",
 					"series",
 					"anime",
 					"action",
 					"enfant",
 					"documentaries",
-					"netflix",
-					"prime-video",
-					"disney-plus",
-					"apple-tv",
-					"crunchyroll",
+					"jeunesse",
 				];
 
 				const counts: Record<string, number> = {};
 				await Promise.all(
-					categoryIds.map(async (categoryId) => {
+					genreIds.map(async (genreId) => {
 						try {
-							const data =
-								await watchlistAPI.getWatchlistsByCategory(categoryId);
-							counts[categoryId] = data.watchlists?.length || 0;
+							const data = await watchlistAPI.getWatchlistsByGenre(genreId);
+							counts[genreId] = data.watchlists?.length || 0;
 						} catch (error) {
-							console.error(`Failed to fetch count for ${categoryId}:`, error);
-							counts[categoryId] = 0;
+							console.error(`Failed to fetch count for ${genreId}:`, error);
+							counts[genreId] = 0;
 						}
 					})
 				);
@@ -448,72 +443,6 @@ export function Home() {
 					})}
 				</div>
 			</Section>
-			{/* Platforms Section */}
-			{/* <Section>
-				<div className="mb-6 flex items-center justify-between">
-					<div>
-						<h2 className="text-2xl font-bold text-white">
-							{content.home.platformsSection.title}
-						</h2>
-						<p className="text-muted-foreground mt-1 text-sm">
-							{content.home.platformsSection.subtitle}
-						</p>
-					</div>
-					<Link
-						to="/platforms"
-						className="bg-muted/50 hover:bg-muted rounded-full px-4 py-1.5 text-sm font-medium transition-colors"
-					>
-						{content.home.platformsSection.seeAll}
-					</Link>
-				</div>
-
-				<div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-					{PLATFORM_CATEGORIES_WITH_LOGOS.slice(0, 5).map((platformId) => {
-						const categoryInfo = getCategoryInfo(platformId, content);
-						const itemCount = categoryCounts[platformId] || 0;
-						const logo = getWatchProviderLogo(platformId);
-						const placeholderTimestamp = "1970-01-01T00:00:00.000Z";
-						const placeholderItems: WatchlistItem[] = Array.from(
-							{ length: itemCount },
-							(_, index) => ({
-								tmdbId: `${platformId}-item-${index}`,
-								title: categoryInfo.name,
-								posterUrl: "",
-								type: "movie",
-								platformList: [],
-								addedAt: placeholderTimestamp,
-							})
-						);
-
-						const mockWatchlist: Watchlist = {
-							_id: platformId,
-							ownerId: {
-								email: "featured@poplist.app",
-								username: "Poplist",
-							},
-							name: categoryInfo.name,
-							description: categoryInfo.description,
-							imageUrl: "",
-							isPublic: true,
-							collaborators: [],
-							items: placeholderItems,
-							createdAt: placeholderTimestamp,
-							updatedAt: placeholderTimestamp,
-							likedBy: [],
-						};
-
-						return (
-							<ListCardImg
-								key={platformId}
-								watchlist={mockWatchlist}
-								content={content}
-								href={`/platform/${platformId}`}
-								logoUrl={logo || ""}
-							/>
-						);
-					})}
-				</div>
-			</Section> */}
 
 			{/* Popular Watchlists Section */}
 			<Section>

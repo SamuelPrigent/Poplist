@@ -6,7 +6,7 @@ import { useAuth } from "@/context/auth-context";
 import { type Watchlist, watchlistAPI } from "@/lib/api-client";
 import { scrollToTop } from "@/lib/utils";
 import { useLanguageStore } from "@/store/language";
-import { getCategoryInfo, type WatchlistCategory } from "@/types/categories";
+import { getCategoryInfo, type GenreCategory } from "@/types/categories";
 
 // Category header colors (Hex with 35% opacity - 59 in hex)
 // Based on the color variation logic with 35° hue rotation per index
@@ -30,7 +30,7 @@ export function CategoryDetail() {
 	const [loading, setLoading] = useState(true);
 
 	const categoryInfo = id
-		? getCategoryInfo(id as WatchlistCategory, content)
+		? getCategoryInfo(id as GenreCategory, content)
 		: null;
 
 	useEffect(() => {
@@ -42,8 +42,8 @@ export function CategoryDetail() {
 			if (!id) return;
 
 			try {
-				// Fetch category watchlists
-				const data = await watchlistAPI.getWatchlistsByCategory(id);
+				// Fetch genre watchlists
+				const data = await watchlistAPI.getWatchlistsByGenre(id);
 				setWatchlists(data.watchlists || []);
 
 				// Fetch user's watchlists if authenticated

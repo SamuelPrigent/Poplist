@@ -15,8 +15,6 @@ import { Account } from "./pages/Account";
 import { Categories } from "./pages/Categories/Categories";
 import { CategoryDetail } from "./pages/Categories/CategoryDetail";
 import { Explore } from "./pages/Explore";
-import { PlatformDetail } from "./pages/Platforms/PlatformDetail";
-import { Platforms } from "./pages/Platforms/Platforms";
 import { Home } from "./pages/Home";
 import { Landing } from "./pages/Landing";
 import { UserProfile } from "./pages/User/UserProfile";
@@ -40,12 +38,7 @@ function App() {
 								<Route path="/explore" element={<Explore />} />
 								<Route path="/categories" element={<Categories />} />
 								<Route path="/category/:id" element={<CategoryDetail />} />
-								<Route path="/platforms" element={<Platforms />} />
-								<Route path="/platform/:id" element={<PlatformDetail />} />
-								<Route
-									path="/community-lists"
-									element={<CommunityLists />}
-								/>
+								<Route path="/community-lists" element={<CommunityLists />} />
 
 								{/* Profile page */}
 								<Route
