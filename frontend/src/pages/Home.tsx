@@ -77,6 +77,7 @@ export function Home() {
 		tmdbId: string;
 		type: "movie" | "tv";
 	} | null>(null);
+	const [selectedIndex, setSelectedIndex] = useState<number>(-1);
 
 	const fetchPublicWatchlists = useCallback(async () => {
 		try {
@@ -311,12 +312,27 @@ export function Home() {
 		}
 	};
 
-	const handleOpenDetails = (item: TrendingItem) => {
+	const handleOpenDetails = (item: TrendingItem, index: number) => {
 		setSelectedItem({
 			tmdbId: item.id.toString(),
 			type: item.media_type || "movie",
 		});
+		setSelectedIndex(index);
 		setDetailsModalOpen(true);
+	};
+
+	const handleNavigatePrevious = () => {
+		if (selectedIndex > 0) {
+			const prevItem = safeRecommendations[selectedIndex - 1];
+			handleOpenDetails(prevItem, selectedIndex - 1);
+		}
+	};
+
+	const handleNavigateNext = () => {
+		if (selectedIndex < safeRecommendations.length - 1) {
+			const nextItem = safeRecommendations[selectedIndex + 1];
+			handleOpenDetails(nextItem, selectedIndex + 1);
+		}
 	};
 
 	// Featured categories - using getCategoryInfo for translations
@@ -533,7 +549,7 @@ export function Home() {
 				</div>
 
 				<div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-					{safeRecommendations.map((item) => (
+					{safeRecommendations.map((item, index) => (
 						<div key={item.id} className="group relative">
 							<MoviePoster
 								id={item.id}
@@ -542,7 +558,7 @@ export function Home() {
 								posterPath={item.poster_path}
 								voteAverage={item.vote_average}
 								overview={item.overview}
-								onClick={() => handleOpenDetails(item)}
+								onClick={() => handleOpenDetails(item, index)}
 							/>
 
 							{/* Add button in top right - small */}
@@ -616,10 +632,17 @@ export function Home() {
 						setDetailsModalOpen(open);
 						if (!open) {
 							setSelectedItem(null);
+							setSelectedIndex(-1);
 						}
 					}}
 					tmdbId={selectedItem.tmdbId}
 					type={selectedItem.type}
+					onPrevious={selectedIndex > 0 ? handleNavigatePrevious : undefined}
+					onNext={
+						selectedIndex < safeRecommendations.length - 1
+							? handleNavigateNext
+							: undefined
+					}
 				/>
 			)}
 		</div>
