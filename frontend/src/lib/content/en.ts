@@ -242,137 +242,142 @@ export const en: Content = {
 		},
 	},
 
-	// Home Page
-	home: {
-		hero: {
-			title: "Your lists perfectly organized",
-			subtitle: "Your movie universe, organized and shared with friends.",
-			cta: "Create a list",
-			ctaSecondary: "Learn more",
-			pills: {
-				organize: "Organize your movies",
-				share: "Share with your friends",
-				discover: "Discover gems",
-			},
-		},
-		library: {
-			title: "Library",
-			subtitle: "Your personal lists",
-			seeAll: "See all",
-		},
-		categories: {
-			title: "Lists by category",
-			subtitle: "Poplist selection",
-			seeMore: "See more",
-			items: {
-				// Line 1 - By type and platform
-				movies: {
-					title: "Movies",
-					description: "Movie selection",
-				},
-				series: {
-					title: "Series",
-					description: "Series selection",
-				},
-				netflix: {
-					title: "Netflix only",
-					description: "Exclusively on Netflix",
-				},
-				primeVideo: {
-					title: "Prime Video only",
-					description: "Exclusively on Prime Video",
-				},
-				disneyPlus: {
-					title: "Disney+ only",
-					description: "Exclusively on Disney+",
-				},
-				crunchyroll: {
-					title: "Crunchyroll only",
-					description: "Exclusively on Crunchyroll",
-				},
-				// Line 2 - By genre and theme
-				netflixChill: {
-					title: "Netflix & Chill",
-					description: "Popular movies to watch together",
-				},
-				films2010s: {
-					title: "Films 2010–2020",
-					description: "Modern must-sees",
-				},
-				childhood: {
-					title: "Childhood Classics",
-					description: "Youth films and nostalgia",
-				},
-				comedy: {
-					title: "Comedy",
-					description: "Laugh and relax",
-				},
-				action: {
-					title: "Action",
-					description: "Action films and blockbusters",
-				},
-				anime: {
-					title: "Anime",
-					description: "Japanese animated series",
-				},
-			},
-		},
-		platformsSection: {
-			title: "Lists by platform",
-			subtitle: "Your favorite platforms",
-			seeAll: "See all",
-		},
-		popularWatchlists: {
-			title: "Popular lists",
-			subtitle: "Shared by the community",
-			seeMore: "See more",
-			noWatchlists: "No public lists at the moment",
-		},
-		faq: {
-			title: "Frequently Asked Questions",
-			subtitle: "Everything you need to know to get started",
-			questions: {
-				privateWatchlists: {
-					question: "How do private lists work?",
-					answer:
-						"Private lists allow you to keep your selections to yourself. They are only visible to you and cannot be shared with other users. You can switch between private and public at any time from your list settings.",
-				},
-				pricing: {
-					question: "Is it free to use?",
-					answer:
-						"Yes, the app is completely free! You can create as many lists as you want, share them with your friends, and explore thousands of movies and series without any fees.",
-				},
-				exploreSection: {
-					question: "What is the Explore section for?",
-					answer:
-						"The Explore section allows you to discover new content by browsing current trends, the most popular or best-rated movies and series. You can filter by genre to find exactly what you're looking for and add items directly to your lists.",
-				},
-				whatMakesDifferent: {
-					question: "What makes this app different?",
-					answer:
-						"This application aims to remain simple with few features and pages to be clear and easy to use. The experience is intended to be natural and intuitive, without unnecessary complexity. We focus on the essentials: organizing and sharing your favorite movies and series.",
-				},
-				streaming: {
-					question: "Can I watch series or movies?",
-					answer:
-						"No, the purpose of this application is not streaming but easy sharing of content you enjoyed on your favorite platforms. We help you organize what you want to watch and share it with your community, but to view the content, you'll need to go to the appropriate streaming platforms.",
-				},
-			},
-		},
-		trending: {
-			title: "Trending Today",
-			noImage: "No Image",
-		},
-		recommendations: {
-			title: "Trending Now",
-			subtitle: "Titles trending this week.",
-			seeMore: "See all",
-		},
-		communityWatchlists: {
-			title: "Community Lists",
-			subtitle: "Discover collections shared by our users",
-		},
-	},
+  // Home Page
+  home: {
+    hero: {
+      title: 'Your lists perfectly organized',
+      subtitle: 'Your movie universe, organized and shared with friends.',
+      cta: 'Create a list',
+      ctaSecondary: 'Learn more',
+      pills: {
+        organize: 'Organize your movies',
+        share: 'Share with your friends',
+        discover: 'Discover gems',
+      },
+    },
+    library: {
+      title: 'Library',
+      subtitle: 'Your personal lists',
+      seeAll: 'See all',
+    },
+    categories: {
+      title: 'Lists by category',
+      subtitle: 'Poplist selection',
+      seeMore: 'See more',
+      items: {
+        // Line 1 - By type and platform
+        movies: {
+          title: 'Movies',
+          description: 'Movie selection',
+        },
+        series: {
+          title: 'Series',
+          description: 'Series selection',
+        },
+        netflix: {
+          title: 'Netflix only',
+          description: 'Exclusively on Netflix',
+        },
+        primeVideo: {
+          title: 'Prime Video only',
+          description: 'Exclusively on Prime Video',
+        },
+        disneyPlus: {
+          title: 'Disney+ only',
+          description: 'Exclusively on Disney+',
+        },
+        crunchyroll: {
+          title: 'Crunchyroll only',
+          description: 'Exclusively on Crunchyroll',
+        },
+        // Line 2 - By genre and theme
+        netflixChill: {
+          title: 'Netflix & Chill',
+          description: 'Popular movies to watch together',
+        },
+        films2010s: {
+          title: 'Films 2010–2020',
+          description: 'Modern must-sees',
+        },
+        childhood: {
+          title: 'Childhood Classics',
+          description: 'Youth films and nostalgia',
+        },
+        comedy: {
+          title: 'Comedy',
+          description: 'Laugh and relax',
+        },
+        action: {
+          title: 'Action',
+          description: 'Action films and blockbusters',
+        },
+        anime: {
+          title: 'Anime',
+          description: 'Japanese animated series',
+        },
+      },
+    },
+    platformsSection: {
+      title: 'Lists by platform',
+      subtitle: 'Your favorite platforms',
+      seeAll: 'See all',
+    },
+    popularWatchlists: {
+      title: 'Popular lists',
+      subtitle: 'Shared by the community',
+      seeMore: 'See more',
+      noWatchlists: 'No public lists at the moment',
+    },
+    faq: {
+      title: 'Frequently Asked Questions',
+      subtitle: 'Everything you need to know to get started',
+      questions: {
+        privateWatchlists: {
+          question: 'How do private lists work?',
+          answer:
+            'Private lists allow you to keep your selections to yourself. They are only visible to you and cannot be shared with other users. You can switch between private and public at any time from your list settings.',
+        },
+        pricing: {
+          question: 'Is it free to use?',
+          answer:
+            'Yes, the app is completely free! You can create as many lists as you want, share them with your friends, and explore thousands of movies and series without any fees.',
+        },
+        exploreSection: {
+          question: 'What is the Explore section for?',
+          answer:
+            "The Explore section allows you to discover new content by browsing current trends, the most popular or best-rated movies and series. You can filter by genre to find exactly what you're looking for and add items directly to your lists.",
+        },
+        whatMakesDifferent: {
+          question: 'What makes this app different?',
+          answer:
+            'This application aims to remain simple with few features and pages to be clear and easy to use. The experience is intended to be natural and intuitive, without unnecessary complexity. We focus on the essentials: organizing and sharing your favorite movies and series.',
+        },
+        streaming: {
+          question: 'Can I watch series or movies?',
+          answer:
+            "No, the purpose of this application is not streaming but easy sharing of content you enjoyed on your favorite platforms. We help you organize what you want to watch and share it with your community, but to view the content, you'll need to go to the appropriate streaming platforms.",
+        },
+      },
+    },
+    trending: {
+      title: 'Trending Today',
+      noImage: 'No Image',
+    },
+    recommendations: {
+      title: 'Trending Now',
+      subtitle: 'Titles trending this week.',
+      seeMore: 'See all',
+    },
+    creators: {
+      title: 'Our Creators',
+      subtitle: 'The most active members of the community',
+      seeMore: 'See all',
+    },
+    communityWatchlists: {
+      title: 'Community Lists',
+      subtitle: 'Discover collections shared by our users',
+    },
+  },
 
 	explore: {
 		title: "Explore",

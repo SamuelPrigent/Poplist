@@ -133,15 +133,12 @@ export default function CategoryDetailPage() {
 						<div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
 							{watchlists.map((watchlist) => {
 								// Calculate isOwner by comparing user email with watchlist owner email
-								const ownerEmail =
-									typeof watchlist.ownerId === "string"
-										? null
-										: watchlist.ownerId?.email;
+								const ownerEmail = watchlist.owner?.email || null;
 								const isOwner = user?.email === ownerEmail;
 
 								// Check if this watchlist is in user's watchlists
 								const userWatchlist = userWatchlists.find(
-									(uw) => uw._id === watchlist._id,
+									(uw) => uw.id === watchlist.id,
 								);
 								const isCollaborator = userWatchlist?.isCollaborator === true;
 								const isSaved =
@@ -151,10 +148,10 @@ export default function CategoryDetailPage() {
 
 								return (
 									<ListCard
-										key={watchlist._id}
+										key={watchlist.id}
 										watchlist={watchlist}
 										content={content}
-										href={`/account/list/${watchlist._id}`}
+										href={`/lists/${watchlist.id}`}
 										showMenu={false}
 										showOwner={true}
 										showSavedBadge={showSavedBadge}

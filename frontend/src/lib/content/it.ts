@@ -244,138 +244,142 @@ export const it: Content = {
 		},
 	},
 
-	// Home Page
-	home: {
-		hero: {
-			title: "Le tue liste perfettamente organizzate",
-			subtitle:
-				"Il tuo universo cinematografico, organizzato e condiviso con gli amici.",
-			cta: "Crea una lista",
-			ctaSecondary: "Scopri di più",
-			pills: {
-				organize: "Organizza i tuoi film",
-				share: "Condividi con gli amici",
-				discover: "Scopri perle",
-			},
-		},
-		library: {
-			title: "Biblioteca",
-			subtitle: "Le tue liste personali",
-			seeAll: "Vedi tutto",
-		},
-		categories: {
-			title: "Liste per categoria",
-			subtitle: "Selezione Poplist",
-			seeMore: "Vedi altro",
-			items: {
-				// Riga 1 - Per tipo e piattaforma
-				movies: {
-					title: "Film",
-					description: "Selezione di film",
-				},
-				series: {
-					title: "Serie",
-					description: "Selezione di serie",
-				},
-				netflix: {
-					title: "Netflix only",
-					description: "Esclusivamente su Netflix",
-				},
-				primeVideo: {
-					title: "Prime Video only",
-					description: "Esclusivamente su Prime Video",
-				},
-				disneyPlus: {
-					title: "Disney+ only",
-					description: "Esclusivamente su Disney+",
-				},
-				crunchyroll: {
-					title: "Crunchyroll only",
-					description: "Esclusivamente su Crunchyroll",
-				},
-				// Riga 2 - Per genere e tema
-				netflixChill: {
-					title: "Netflix & Chill",
-					description: "Film popolari da guardare insieme",
-				},
-				films2010s: {
-					title: "Film 2010–2020",
-					description: "Imperdibili moderni",
-				},
-				childhood: {
-					title: "Classici dell'infanzia",
-					description: "Film per ragazzi e nostalgia",
-				},
-				comedy: {
-					title: "Commedia",
-					description: "Per ridere e rilassarsi",
-				},
-				action: {
-					title: "Azione",
-					description: "Film d'azione e blockbuster",
-				},
-				anime: {
-					title: "Anime",
-					description: "Serie animate giapponesi",
-				},
-			},
-		},
-		platformsSection: {
-			title: "Liste per piattaforma",
-			subtitle: "Le tue piattaforme preferite",
-			seeAll: "Vedi tutto",
-		},
-		popularWatchlists: {
-			title: "Liste popolari",
-			subtitle: "Condivise dalla community",
-			seeMore: "Vedi altro",
-			noWatchlists: "Nessuna lista pubblica al momento",
-		},
-		faq: {
-			title: "Domande frequenti",
-			subtitle: "Tutto ciò che devi sapere per iniziare",
-			questions: {
-				privateWatchlists: {
-					question: "Come funzionano le liste private?",
-					answer:
-						"Le liste private ti permettono di mantenere le tue selezioni per te. Sono visibili solo a te e non possono essere condivise con altri utenti. Puoi passare da privato a pubblico in qualsiasi momento dalle impostazioni della tua lista.",
-				},
-				pricing: {
-					question: "È gratuito da usare?",
-					answer:
-						"Sì, l'app è completamente gratuita! Puoi creare tutte le liste che vuoi, condividerle con i tuoi amici ed esplorare migliaia di film e serie senza alcun costo.",
-				},
-				exploreSection: {
-					question: "A cosa serve la sezione Esplora?",
-					answer:
-						"La sezione Esplora ti permette di scoprire nuovi contenuti navigando tra le tendenze attuali, i film e le serie più popolari o meglio valutati. Puoi filtrare per genere per trovare esattamente quello che cerchi e aggiungere elementi direttamente alle tue liste.",
-				},
-				whatMakesDifferent: {
-					question: "Cosa rende questa app diversa?",
-					answer:
-						"Questa applicazione mira a rimanere semplice con poche funzionalità e pagine per essere chiara e facile da usare. L'esperienza vuole essere naturale e intuitiva, senza complessità inutili. Ci concentriamo sull'essenziale: organizzare e condividere i tuoi film e serie preferiti.",
-				},
-				streaming: {
-					question: "Posso guardare serie o film?",
-					answer:
-						"No, lo scopo di questa applicazione non è lo streaming ma la condivisione facile di contenuti che ti sono piaciuti sulle tue piattaforme preferite. Ti aiutiamo a organizzare cosa vuoi guardare e a condividerlo con la tua community, ma per visualizzare il contenuto dovrai recarti sulle piattaforme di streaming appropriate.",
-				},
-			},
-		},
-		trending: {
-			title: "Tendenze di oggi",
-			noImage: "Nessuna immagine",
-		},
-		recommendations: {
-			title: "Tendenze del momento",
-			subtitle: "I titoli di tendenza questa settimana.",
-			seeMore: "Vedi tutto",
-		},
-		communityWatchlists: {
-			title: "Liste della comunità",
-			subtitle: "Scopri le collezioni condivise dai nostri utenti",
-		},
-	},
+  // Home Page
+  home: {
+    hero: {
+      title: 'Le tue liste perfettamente organizzate',
+      subtitle: 'Il tuo universo cinematografico, organizzato e condiviso con gli amici.',
+      cta: 'Crea una lista',
+      ctaSecondary: 'Scopri di più',
+      pills: {
+        organize: 'Organizza i tuoi film',
+        share: 'Condividi con gli amici',
+        discover: 'Scopri perle',
+      },
+    },
+    library: {
+      title: 'Biblioteca',
+      subtitle: 'Le tue liste personali',
+      seeAll: 'Vedi tutto',
+    },
+    categories: {
+      title: 'Liste per categoria',
+      subtitle: 'Selezione Poplist',
+      seeMore: 'Vedi altro',
+      items: {
+        // Riga 1 - Per tipo e piattaforma
+        movies: {
+          title: 'Film',
+          description: 'Selezione di film',
+        },
+        series: {
+          title: 'Serie',
+          description: 'Selezione di serie',
+        },
+        netflix: {
+          title: 'Netflix only',
+          description: 'Esclusivamente su Netflix',
+        },
+        primeVideo: {
+          title: 'Prime Video only',
+          description: 'Esclusivamente su Prime Video',
+        },
+        disneyPlus: {
+          title: 'Disney+ only',
+          description: 'Esclusivamente su Disney+',
+        },
+        crunchyroll: {
+          title: 'Crunchyroll only',
+          description: 'Esclusivamente su Crunchyroll',
+        },
+        // Riga 2 - Per genere e tema
+        netflixChill: {
+          title: 'Netflix & Chill',
+          description: 'Film popolari da guardare insieme',
+        },
+        films2010s: {
+          title: 'Film 2010–2020',
+          description: 'Imperdibili moderni',
+        },
+        childhood: {
+          title: "Classici dell'infanzia",
+          description: 'Film per ragazzi e nostalgia',
+        },
+        comedy: {
+          title: 'Commedia',
+          description: 'Per ridere e rilassarsi',
+        },
+        action: {
+          title: 'Azione',
+          description: "Film d'azione e blockbuster",
+        },
+        anime: {
+          title: 'Anime',
+          description: 'Serie animate giapponesi',
+        },
+      },
+    },
+    platformsSection: {
+      title: 'Liste per piattaforma',
+      subtitle: 'Le tue piattaforme preferite',
+      seeAll: 'Vedi tutto',
+    },
+    popularWatchlists: {
+      title: 'Liste popolari',
+      subtitle: 'Condivise dalla community',
+      seeMore: 'Vedi altro',
+      noWatchlists: 'Nessuna lista pubblica al momento',
+    },
+    faq: {
+      title: 'Domande frequenti',
+      subtitle: 'Tutto ciò che devi sapere per iniziare',
+      questions: {
+        privateWatchlists: {
+          question: 'Come funzionano le liste private?',
+          answer:
+            'Le liste private ti permettono di mantenere le tue selezioni per te. Sono visibili solo a te e non possono essere condivise con altri utenti. Puoi passare da privato a pubblico in qualsiasi momento dalle impostazioni della tua lista.',
+        },
+        pricing: {
+          question: 'È gratuito da usare?',
+          answer:
+            "Sì, l'app è completamente gratuita! Puoi creare tutte le liste che vuoi, condividerle con i tuoi amici ed esplorare migliaia di film e serie senza alcun costo.",
+        },
+        exploreSection: {
+          question: 'A cosa serve la sezione Esplora?',
+          answer:
+            'La sezione Esplora ti permette di scoprire nuovi contenuti navigando tra le tendenze attuali, i film e le serie più popolari o meglio valutati. Puoi filtrare per genere per trovare esattamente quello che cerchi e aggiungere elementi direttamente alle tue liste.',
+        },
+        whatMakesDifferent: {
+          question: 'Cosa rende questa app diversa?',
+          answer:
+            "Questa applicazione mira a rimanere semplice con poche funzionalità e pagine per essere chiara e facile da usare. L'esperienza vuole essere naturale e intuitiva, senza complessità inutili. Ci concentriamo sull'essenziale: organizzare e condividere i tuoi film e serie preferiti.",
+        },
+        streaming: {
+          question: 'Posso guardare serie o film?',
+          answer:
+            'No, lo scopo di questa applicazione non è lo streaming ma la condivisione facile di contenuti che ti sono piaciuti sulle tue piattaforme preferite. Ti aiutiamo a organizzare cosa vuoi guardare e a condividerlo con la tua community, ma per visualizzare il contenuto dovrai recarti sulle piattaforme di streaming appropriate.',
+        },
+      },
+    },
+    trending: {
+      title: 'Tendenze di oggi',
+      noImage: 'Nessuna immagine',
+    },
+    recommendations: {
+      title: 'Tendenze del momento',
+      subtitle: 'I titoli di tendenza questa settimana.',
+      seeMore: 'Vedi tutto',
+    },
+    creators: {
+      title: 'I nostri creatori',
+      subtitle: 'I membri più attivi della comunità',
+      seeMore: 'Vedi tutto',
+    },
+    communityWatchlists: {
+      title: 'Liste della comunità',
+      subtitle: 'Scopri le collezioni condivise dai nostri utenti',
+    },
+  },
 
 	explore: {
 		title: "Esplora",

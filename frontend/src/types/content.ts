@@ -334,6 +334,11 @@ export interface Content {
 			subtitle: string;
 			seeMore: string;
 		};
+		creators: {
+			title: string;
+			subtitle: string;
+			seeMore: string;
+		};
 		communityWatchlists: {
 			title: string;
 			subtitle: string;
