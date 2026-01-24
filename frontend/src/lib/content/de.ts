@@ -174,78 +174,81 @@ export const de: Content = {
 		},
 	},
 
-	landing: {
-		hero: {
-			tagline: "Planen, verfolgen und genießen Sie Ihre Filme gemeinsam",
-			title: "Erstellen und teilen Sie Listen Ihrer Lieblingsfilme und -serien",
-			subtitle:
-				"Organisieren Sie Ihre TV-Abende und teilen Sie Ihre Entdeckungen mit Ihren Freunden",
-			cta: "Liste erstellen",
-		},
-		features: {
-			organize: {
-				tagline: "Organisation",
-				title: "Erstellung kollaborativer Listen",
-				description:
-					"Erstellen Sie persönliche oder kollaborative Listen von Filmen und Serien.",
-			},
-			discover: {
-				tagline: "Entdeckung",
-				title: "Filme und Serien entdecken",
-				description:
-					"Nutzen Sie die Erkundungsfunktion, um Inhalte zu finden, die Sie Ihren Listen hinzufügen können.",
-			},
-			share: {
-				tagline: "Teilen",
-				title: "Folgen Sie Community-Listen",
-				description:
-					"Fügen Sie die Listen anderer Benutzer zu Ihrem persönlichen Bereich hinzu.",
-			},
-		},
-		startInSeconds: {
-			title: "In Sekunden starten",
-			subtitle:
-				"Keine komplizierte Einrichtung, nur Sie und Ihre Lieblingsinhalte",
-			step1: {
-				title: "Erstellen Sie Ihre Liste",
-				description:
-					'Beginnen Sie mit "Meine Lieblingsfilme" oder werden Sie nostalgisch mit "Kindheitsfilme".',
-			},
-			step2: {
-				title: "Filme hinzufügen",
-				description:
-					"Suchen Sie mit einem Stichwort nach einem Film oder einer Serie und fügen Sie ihn zu Ihrer aktuellen Liste hinzu.",
-			},
-			step3: {
-				title: "Mit Freunden teilen",
-				description:
-					'Machen Sie Ihre Listen "öffentlich" und teilen Sie sie einfach mit einem Link.',
-			},
-		},
-		testimonials: {
-			title: "Beliebt bei Enthusiasten",
-			subtitle: "Treten Sie einer Gemeinschaft zufriedener Nutzer bei",
-			testimonial1: {
-				text: "Perfekte App zum Organisieren meiner Listen. Klare und intuitive Benutzeroberfläche.",
-				author: "— Marie L.",
-			},
-			testimonial2: {
-				text: "Sehr praktisch! Hilft dabei, den Überblick zu behalten, was wir gesehen haben und was wir empfehlen möchten.",
-				author: "— Thomas D.",
-			},
-			testimonial3: {
-				text: "Einfach, effektiv, genau das, was ich gesucht habe, um meine zu sehenden Filme zu verwalten.",
-				author: "— Julie M.",
-			},
-		},
-		finalCta: {
-			title: "Beginnen Sie einfach mit der Erstellung Ihrer Listen",
-			subtitle:
-				"Treten Sie Poplist bei und organisieren Sie Ihre Lieblingsinhalte mit nur wenigen Klicks.",
-			button: "Meine Liste erstellen",
-			disclaimer: "Kostenlose Anwendung • Keine Karte erforderlich",
-		},
-	},
+  landing: {
+    hero: {
+      tagline: 'Planen, verfolgen und genießen Sie Ihre Filme gemeinsam',
+      title: 'Erstellen und teilen Sie Listen Ihrer Lieblingsfilme und -serien',
+      subtitle:
+        'Organisieren Sie Ihre TV-Abende und teilen Sie Ihre Entdeckungen mit Ihren Freunden',
+      cta: 'Liste erstellen',
+    },
+    features: {
+      sectionTitle: 'Teilen Sie Ihr Filmuniversum',
+      sectionSubtitle: 'Entdecken Sie alle unsere Funktionen',
+      organize: {
+        tagline: 'Organisation',
+        title: 'Listen erstellen',
+        description: 'Erstellen Sie persönliche Listen von Filmen und Serien.',
+      },
+      collaborate: {
+        tagline: 'Zusammenarbeit',
+        title: 'Mitarbeiter hinzufügen',
+        description: 'Laden Sie Freunde ein, in Echtzeit zu Ihren Listen beizutragen.',
+      },
+      share: {
+        tagline: 'Teilen',
+        title: 'Listen teilen',
+        description: 'Teilen Sie Ihre Listen mit einem einfachen Link an Freunde.',
+      },
+      discover: {
+        tagline: 'Entdeckung',
+        title: 'Community-Listen folgen',
+        description: 'Entdecken und folgen Sie Listen anderer Benutzer.',
+      },
+    },
+    startInSeconds: {
+      title: 'In Sekunden starten',
+      subtitle: 'Keine komplizierte Einrichtung, nur Sie und Ihre Lieblingsinhalte',
+      step1: {
+        title: 'Erstellen Sie Ihre Liste',
+        description: 'Benennen Sie Ihre Liste und beginnen Sie zu organisieren.',
+      },
+      step2: {
+        title: 'Filme hinzufügen',
+        description: 'Fügen Sie Filme und Serien mit wenigen Klicks hinzu.',
+      },
+      step3: {
+        title: 'Mit Freunden teilen',
+        description: 'Ein Link genügt zum Teilen.',
+      },
+    },
+    testimonials: {
+      title: 'Beliebt bei Enthusiasten',
+      subtitle: 'Treten Sie einer Gemeinschaft zufriedener Nutzer bei',
+      testimonial1: {
+        text: 'Perfekte App zum Organisieren meiner Listen. Klare und intuitive Benutzeroberfläche.',
+        author: 'Marie L.',
+        pseudo: '@maried',
+      },
+      testimonial2: {
+        text: 'Sehr praktisch! Hilft dabei, den Überblick zu behalten, was wir gesehen haben und was wir empfehlen möchten.',
+        author: 'Thomas D.',
+        pseudo: '@thomasdlm',
+      },
+      testimonial3: {
+        text: 'Einfach, effektiv, genau das, was ich gesucht habe, um meine zu sehenden Filme zu verwalten.',
+        author: 'Julie M.',
+        pseudo: '@juliem',
+      },
+    },
+    finalCta: {
+      title: 'Beginnen Sie einfach mit der Erstellung Ihrer Listen',
+      subtitle:
+        'Treten Sie Poplist bei und organisieren Sie Ihre Lieblingsinhalte mit nur wenigen Klicks.',
+      button: 'Meine Liste erstellen',
+      disclaimer: 'Kostenlose Anwendung • Keine Karte erforderlich',
+    },
+  },
 
   // Home Page
   home: {

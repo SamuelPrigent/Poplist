@@ -171,76 +171,79 @@ export const en: Content = {
 		},
 	},
 
-	landing: {
-		hero: {
-			tagline: "Plan, track and enjoy your movies together",
-			title: "Create and share lists of your favorite movies and series",
-			subtitle:
-				"Organize your TV nights and share your discoveries with your friends",
-			cta: "Create a list",
-		},
-		features: {
-			organize: {
-				tagline: "Organization",
-				title: "Create collaborative lists",
-				description:
-					"Create personal or collaborative lists of movies and series.",
-			},
-			discover: {
-				tagline: "Discovery",
-				title: "Discover movies and series",
-				description:
-					"Use the explore feature to find content to add to your lists.",
-			},
-			share: {
-				tagline: "Sharing",
-				title: "Follow community lists",
-				description: "Add other users' lists to your personal space.",
-			},
-		},
-		startInSeconds: {
-			title: "Start in Seconds",
-			subtitle: "No complicated setup, just you and your favorite content",
-			step1: {
-				title: "Create your list",
-				description:
-					'Start with "My Favorite Movies" or get nostalgic with "Childhood Films".',
-			},
-			step2: {
-				title: "Add movies",
-				description:
-					"Search for a movie or series using a keyword and add it to your current list.",
-			},
-			step3: {
-				title: "Share with your friends",
-				description:
-					'Make your lists "public" and easily share them with a link.',
-			},
-		},
-		testimonials: {
-			title: "Loved by enthusiasts",
-			subtitle: "Join a community of satisfied users",
-			testimonial1: {
-				text: "Perfect app for organizing my lists. Clear and intuitive interface.",
-				author: "— Marie L.",
-			},
-			testimonial2: {
-				text: "Very practical! Helps keep track of what we've watched and what we want to recommend.",
-				author: "— Thomas D.",
-			},
-			testimonial3: {
-				text: "Simple, effective, exactly what I was looking for to manage my movies to watch.",
-				author: "— Julie M.",
-			},
-		},
-		finalCta: {
-			title: "Start creating your lists easily",
-			subtitle:
-				"Join Poplist and organize your favorite content in just a few clicks.",
-			button: "Create my list",
-			disclaimer: "Free application • No card required",
-		},
-	},
+  landing: {
+    hero: {
+      tagline: 'Plan, track and enjoy your movies together',
+      title: 'Create and share lists of your favorite movies and series',
+      subtitle: 'Organize your TV nights and share your discoveries with your friends',
+      cta: 'Create a list',
+    },
+    features: {
+      sectionTitle: 'Share your cinematic universe',
+      sectionSubtitle: 'Discover all our features',
+      organize: {
+        tagline: 'Organization',
+        title: 'Create lists',
+        description: 'Create personal lists of movies and series to watch.',
+      },
+      collaborate: {
+        tagline: 'Collaboration',
+        title: 'Add collaborators',
+        description: 'Invite friends to contribute to your lists in real-time.',
+      },
+      share: {
+        tagline: 'Sharing',
+        title: 'Share your lists',
+        description: 'Share your lists with a simple link to your friends.',
+      },
+      discover: {
+        tagline: 'Discovery',
+        title: 'Follow community lists',
+        description: 'Explore and follow lists from other users.',
+      },
+    },
+    startInSeconds: {
+      title: 'Start in Seconds',
+      subtitle: 'No complicated setup, just you and your favorite content',
+      step1: {
+        title: 'Create your list',
+        description: 'Name your list and start organizing.',
+      },
+      step2: {
+        title: 'Add movies',
+        description: 'Add movies and series in just a few clicks.',
+      },
+      step3: {
+        title: 'Share with your friends',
+        description: 'A link is all it takes to share.',
+      },
+    },
+    testimonials: {
+      title: 'Loved by enthusiasts',
+      subtitle: 'Join a community of satisfied users',
+      testimonial1: {
+        text: 'Perfect app for organizing my lists. Clear and intuitive interface.',
+        author: 'Marie L.',
+        pseudo: '@maried',
+      },
+      testimonial2: {
+        text: "Very practical! Helps keep track of what we've watched and what we want to recommend.",
+        author: 'Thomas D.',
+        pseudo: '@thomasdlm',
+      },
+      testimonial3: {
+        text: 'Simple, effective, exactly what I was looking for to manage my movies to watch.',
+        author: 'Julie M.',
+        pseudo: '@juliem',
+      },
+    },
+    finalCta: {
+      title: 'Start creating your lists easily',
+      subtitle: 'Join Poplist and organize your favorite content in just a few clicks.',
+      button: 'Create my list',
+      disclaimer: 'Free application • No card required',
+    },
+  },
 
   // Home Page
   home: {

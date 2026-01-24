@@ -172,77 +172,79 @@ export const it: Content = {
 		},
 	},
 
-	landing: {
-		hero: {
-			tagline: "Pianifica, segui e goditi i tuoi film insieme",
-			title: "Crea e condividi liste dei tuoi film e serie preferiti",
-			subtitle:
-				"Organizza le tue serate TV e condividi le tue scoperte con i tuoi amici",
-			cta: "Crea una lista",
-		},
-		features: {
-			organize: {
-				tagline: "Organizzazione",
-				title: "Creazione di liste collaborative",
-				description: "Crea liste personali o collaborative di film e serie.",
-			},
-			discover: {
-				tagline: "Scoperta",
-				title: "Scopri film e serie",
-				description:
-					"Usa la funzione di esplorazione per trovare contenuti da aggiungere alle tue liste.",
-			},
-			share: {
-				tagline: "Condivisione",
-				title: "Segui le liste della community",
-				description:
-					"Aggiungi le liste di altri utenti al tuo spazio personale.",
-			},
-		},
-		startInSeconds: {
-			title: "Inizia in secondi",
-			subtitle:
-				"Nessuna configurazione complicata, solo tu e i tuoi contenuti preferiti",
-			step1: {
-				title: "Crea la tua lista",
-				description:
-					'Inizia con "I miei film preferiti" o diventa nostalgico con "Film dell\'infanzia".',
-			},
-			step2: {
-				title: "Aggiungi film",
-				description:
-					"Cerca un film o una serie usando una parola chiave e aggiungilo alla tua lista attuale.",
-			},
-			step3: {
-				title: "Condividi con i tuoi amici",
-				description:
-					'Rendi le tue liste "pubbliche" e condividile facilmente con un link.',
-			},
-		},
-		testimonials: {
-			title: "Amato dagli appassionati",
-			subtitle: "Unisciti a una comunità di utenti soddisfatti",
-			testimonial1: {
-				text: "App perfetta per organizzare le mie liste. Interfaccia chiara e intuitiva.",
-				author: "— Marie L.",
-			},
-			testimonial2: {
-				text: "Molto pratico! Aiuta a tenere traccia di ciò che abbiamo visto e di ciò che vogliamo consigliare.",
-				author: "— Thomas D.",
-			},
-			testimonial3: {
-				text: "Semplice, efficace, esattamente quello che cercavo per gestire i miei film da vedere.",
-				author: "— Julie M.",
-			},
-		},
-		finalCta: {
-			title: "Inizia a creare le tue liste facilmente",
-			subtitle:
-				"Unisciti a Poplist e organizza i tuoi contenuti preferiti in pochi clic.",
-			button: "Crea la mia lista",
-			disclaimer: "Applicazione gratuita • Nessuna carta richiesta",
-		},
-	},
+  landing: {
+    hero: {
+      tagline: 'Pianifica, segui e goditi i tuoi film insieme',
+      title: 'Crea e condividi liste dei tuoi film e serie preferiti',
+      subtitle: 'Organizza le tue serate TV e condividi le tue scoperte con i tuoi amici',
+      cta: 'Crea una lista',
+    },
+    features: {
+      sectionTitle: 'Condividi il tuo universo cinematografico',
+      sectionSubtitle: 'Scopri tutte le nostre funzionalità',
+      organize: {
+        tagline: 'Organizzazione',
+        title: 'Crea liste',
+        description: 'Crea liste personali di film e serie da guardare.',
+      },
+      collaborate: {
+        tagline: 'Collaborazione',
+        title: 'Aggiungi collaboratori',
+        description: 'Invita amici a contribuire alle tue liste in tempo reale.',
+      },
+      share: {
+        tagline: 'Condivisione',
+        title: 'Condividi le tue liste',
+        description: 'Condividi le tue liste con un semplice link ai tuoi amici.',
+      },
+      discover: {
+        tagline: 'Scoperta',
+        title: 'Segui le liste della community',
+        description: 'Esplora e segui le liste di altri utenti.',
+      },
+    },
+    startInSeconds: {
+      title: 'Inizia in secondi',
+      subtitle: 'Nessuna configurazione complicata, solo tu e i tuoi contenuti preferiti',
+      step1: {
+        title: 'Crea la tua lista',
+        description: 'Dai un nome alla tua lista e inizia a organizzare.',
+      },
+      step2: {
+        title: 'Aggiungi film',
+        description: 'Aggiungi film e serie in pochi clic.',
+      },
+      step3: {
+        title: 'Condividi con i tuoi amici',
+        description: 'Un link è tutto ciò che serve per condividere.',
+      },
+    },
+    testimonials: {
+      title: 'Amato dagli appassionati',
+      subtitle: 'Unisciti a una comunità di utenti soddisfatti',
+      testimonial1: {
+        text: 'App perfetta per organizzare le mie liste. Interfaccia chiara e intuitiva.',
+        author: 'Marie L.',
+        pseudo: '@maried',
+      },
+      testimonial2: {
+        text: 'Molto pratico! Aiuta a tenere traccia di ciò che abbiamo visto e di ciò che vogliamo consigliare.',
+        author: 'Thomas D.',
+        pseudo: '@thomasdlm',
+      },
+      testimonial3: {
+        text: 'Semplice, efficace, esattamente quello che cercavo per gestire i miei film da vedere.',
+        author: 'Julie M.',
+        pseudo: '@juliem',
+      },
+    },
+    finalCta: {
+      title: 'Inizia a creare le tue liste facilmente',
+      subtitle: 'Unisciti a Poplist e organizza i tuoi contenuti preferiti in pochi clic.',
+      button: 'Crea la mia lista',
+      disclaimer: 'Applicazione gratuita • Nessuna carta richiesta',
+    },
+  },
 
   // Home Page
   home: {
