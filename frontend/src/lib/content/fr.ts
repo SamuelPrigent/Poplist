@@ -22,7 +22,7 @@ export const fr: Content = {
     email: 'Email',
     emailPlaceholder: 'votre@email.com',
     password: 'Mot de passe',
-    passwordPlaceholder: '••••••••',
+    passwordPlaceholder: 'Votre mot de passe',
     processing: 'Traitement...',
     dontHaveAccount: "Vous n'avez pas de compte ?",
     alreadyHaveAccount: 'Vous avez déjà un compte ?',

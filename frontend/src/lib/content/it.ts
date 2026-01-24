@@ -11,22 +11,22 @@ export const it: Content = {
 		logout: "Esci",
 	},
 
-	// Auth Drawer
-	auth: {
-		loginTitle: "Accedi",
-		loginDescription: "Bentornato! Accedi per accedere alle tue liste.",
-		signupTitle: "Registrati",
-		signupDescription: "Crea un account per salvare le tue liste.",
-		continueWithGoogle: "Continua con Google",
-		or: "Oppure",
-		email: "Email",
-		emailPlaceholder: "tua@email.it",
-		password: "Password",
-		passwordPlaceholder: "••••••••",
-		processing: "Elaborazione...",
-		dontHaveAccount: "Non hai un account?",
-		alreadyHaveAccount: "Hai già un account?",
-	},
+  // Auth Drawer
+  auth: {
+    loginTitle: 'Accedi',
+    loginDescription: 'Bentornato! Accedi per accedere alle tue liste.',
+    signupTitle: 'Registrati',
+    signupDescription: 'Crea un account per salvare le tue liste.',
+    continueWithGoogle: 'Continua con Google',
+    or: 'Oppure',
+    email: 'Email',
+    emailPlaceholder: 'tua@email.it',
+    password: 'Password',
+    passwordPlaceholder: 'La tua password',
+    processing: 'Elaborazione...',
+    dontHaveAccount: 'Non hai un account?',
+    alreadyHaveAccount: 'Hai già un account?',
+  },
 
 	// Watchlists Page
 	watchlists: {

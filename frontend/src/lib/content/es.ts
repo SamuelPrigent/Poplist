@@ -11,22 +11,22 @@ export const es: Content = {
 		logout: "Cerrar sesión",
 	},
 
-	// Auth Drawer
-	auth: {
-		loginTitle: "Iniciar sesión",
-		loginDescription: "¡Bienvenido! Inicia sesión para acceder a tus listas.",
-		signupTitle: "Registrarse",
-		signupDescription: "Crea una cuenta para guardar tus listas.",
-		continueWithGoogle: "Continuar con Google",
-		or: "O",
-		email: "Correo electrónico",
-		emailPlaceholder: "tu@email.com",
-		password: "Contraseña",
-		passwordPlaceholder: "••••••••",
-		processing: "Procesando...",
-		dontHaveAccount: "¿No tienes una cuenta?",
-		alreadyHaveAccount: "¿Ya tienes una cuenta?",
-	},
+  // Auth Drawer
+  auth: {
+    loginTitle: 'Iniciar sesión',
+    loginDescription: '¡Bienvenido! Inicia sesión para acceder a tus listas.',
+    signupTitle: 'Registrarse',
+    signupDescription: 'Crea una cuenta para guardar tus listas.',
+    continueWithGoogle: 'Continuar con Google',
+    or: 'O',
+    email: 'Correo electrónico',
+    emailPlaceholder: 'tu@email.com',
+    password: 'Contraseña',
+    passwordPlaceholder: 'Tu contraseña',
+    processing: 'Procesando...',
+    dontHaveAccount: '¿No tienes una cuenta?',
+    alreadyHaveAccount: '¿Ya tienes una cuenta?',
+  },
 
 	// Watchlists Page
 	watchlists: {
