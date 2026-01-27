@@ -68,15 +68,15 @@ function PosterImage({ src, alt }: { src: string; alt: string }) {
 
    return (
       <>
-         {/* Skeleton - shown while loading */}
-         {!loaded && <div className="bg-muted absolute inset-0 animate-pulse" />}
-         {/* Actual image */}
+         {/* Static background - shown while loading (no pulse to avoid flash) */}
+         {!loaded && <div className="bg-muted absolute inset-0" />}
+         {/* Actual image with fade-in */}
          <Image
             src={src}
             alt={alt}
             fill
             sizes="48px"
-            className={`object-cover transition-opacity duration-200 ${
+            className={`object-cover transition-opacity duration-150 ${
                loaded ? "opacity-100" : "opacity-0"
             }`}
             onLoad={() => setLoaded(true)}
