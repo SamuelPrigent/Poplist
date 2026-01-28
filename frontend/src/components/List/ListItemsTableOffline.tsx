@@ -634,7 +634,7 @@ export function ListItemsTableOffline({
             size: 400,
          },
          {
-            accessorKey: "type",
+            accessorKey: "mediaType",
             header: content.watchlists.tableHeaders.type,
             cell: (info) => {
                const type = info.getValue() as "movie" | "tv";
