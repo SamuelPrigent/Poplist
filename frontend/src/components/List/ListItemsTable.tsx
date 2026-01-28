@@ -80,6 +80,7 @@ function PosterImage({ src, alt }: { src: string; alt: string }) {
                loaded ? "opacity-100" : "opacity-0"
             }`}
             onLoad={() => setLoaded(true)}
+            unoptimized
          />
       </>
    );
