@@ -3,8 +3,8 @@
 import { Film, Plus } from 'lucide-react';
 import Image from 'next/image';
 
-// URLs TMDB pour films connus (w342 = 342px width)
-const TMDB_BASE = 'https://image.tmdb.org/t/p/w342';
+// URLs TMDB pour films connus (w154 = suffisant pour l'affichage ~80px)
+const TMDB_BASE = 'https://image.tmdb.org/t/p/w154';
 
 // Posters de films célèbres - URLs vérifiées sur TMDB
 const POSTERS = {
