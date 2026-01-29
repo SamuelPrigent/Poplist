@@ -234,7 +234,7 @@ export function RightSectionPreviewV2() {
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs text-white">
               Mes listes
             </span>
-            <span className="rounded-full px-3 py-1 text-xs text-gray-500">Suivies</span>
+            <span className="rounded-full px-3 py-1 text-xs text-gray-400">Suivies</span>
           </div>
         </div>
 
@@ -278,7 +278,7 @@ export function RightSectionPreviewV3() {
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs text-white">
               Mes listes
             </span>
-            <span className="rounded-full px-3 py-1 text-xs text-gray-500">Suivies</span>
+            <span className="rounded-full px-3 py-1 text-xs text-gray-400">Suivies</span>
           </div>
         </div>
 
