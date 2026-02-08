@@ -161,13 +161,13 @@ export function ListCard({
             alt="Suivi"
             width={16}
             height={16}
-            className="h-4 w-4 shrink-0"
+            className="h-3.5 w-3.5 shrink-0"
           />
         )}
 
         {/* Collaborative Badge */}
-        {showCollaborativeBadge && (
-          <UsersRound strokeWidth={2.1} className="text-gray-300 h-3.5 w-3.5 shrink-0" />
+        {showCollaborativeBadge && !showSavedBadge && (
+          <UsersRound strokeWidth={2} className="text-gray-300 h-[13px] w-[13px] shrink-0" />
         )}
 
         <h3 className="line-clamp-2 text-[14.5px] font-semibold text-white">
