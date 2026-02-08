@@ -129,7 +129,18 @@ export default function ListDetailPage() {
   }, [authLoading, isAuthenticated, fetchWatchlist]);
 
   if (loading) {
-    return null;
+    return (
+      <div className="from-background via-background/95 to-background mb-16 min-h-screen bg-linear-to-b">
+        <div className="bg-muted/20 h-[340px] w-full animate-pulse" />
+        <div className="container mx-auto w-(--sectionWidth) max-w-(--maxWidth) px-4 py-8">
+          <div className="space-y-4">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <div key={i} className="bg-muted/30 h-16 w-full animate-pulse rounded-lg" />
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (notFound || !watchlist) {
