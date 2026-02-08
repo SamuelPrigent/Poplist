@@ -7,6 +7,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { mutate } from 'swr';
+import dynamic from 'next/dynamic';
 import { AddCollaboratorPopover } from '@/components/List/AddCollaboratorPopover';
 import {
   LIST_HEADER_BUTTON_CLASS,
@@ -14,10 +15,12 @@ import {
   ListHeader,
 } from '@/components/List/ListHeader';
 import { ListItemsTable } from '@/components/List/ListItemsTable';
-import { AddItemModal } from '@/components/List/modal/AddItemModal';
-import { DeleteListDialog } from '@/components/List/modal/DeleteListDialog';
-import { EditListDialog, type EditListDialogRef } from '@/components/List/modal/EditListDialog';
-import { LeaveListDialog } from '@/components/List/modal/LeaveListDialog';
+import type { EditListDialogRef } from '@/components/List/modal/EditListDialog';
+
+const AddItemModal = dynamic(() => import('@/components/List/modal/AddItemModal').then(m => m.AddItemModal), { ssr: false });
+const DeleteListDialog = dynamic(() => import('@/components/List/modal/DeleteListDialog').then(m => m.DeleteListDialog), { ssr: false });
+const EditListDialog = dynamic(() => import('@/components/List/modal/EditListDialog').then(m => m.EditListDialog), { ssr: false });
+const LeaveListDialog = dynamic(() => import('@/components/List/modal/LeaveListDialog').then(m => m.LeaveListDialog), { ssr: false });
 import { Button } from '@/components/ui/button';
 import { Pagination } from '@/components/ui/pagination';
 import { useAuth } from '@/context/auth-context';
