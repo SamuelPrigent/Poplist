@@ -32,7 +32,7 @@ export function getClientURL(): string {
   return env.CLIENT_URL
 }
 
-export function getGoogleAuthURL(): string {
+export function getGoogleAuthURL(state?: string): string {
   const client = getGoogleOAuthClient()
 
   const scopes = [
@@ -44,6 +44,7 @@ export function getGoogleAuthURL(): string {
     access_type: 'offline',
     scope: scopes,
     prompt: 'select_account',
+    ...(state ? { state } : {}),
   })
 }
 
