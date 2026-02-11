@@ -48,6 +48,59 @@ export function getGoogleAuthURL(state?: string): string {
   })
 }
 
+// Mobile: verify an idToken obtained directly from Google Sign-In SDK
+export async function verifyGoogleIdToken(idToken: string) {
+  const { CLIENT_ID } = getOAuthConfig()
+  const client = getGoogleOAuthClient()
+
+  const ticket = await client.verifyIdToken({
+    idToken,
+    audience: CLIENT_ID,
+  })
+
+  const payload = ticket.getPayload()
+
+  if (!payload) {
+    throw new Error('Failed to get user info from Google')
+  }
+
+  return {
+    googleId: payload.sub,
+    email: payload.email,
+    name: payload.name,
+    picture: payload.picture,
+  }
+}
+
+// Mobile: exchange an authorization code using a custom redirect URI (Expo proxy)
+export async function exchangeGoogleCodeMobile(code: string, redirectUri: string) {
+  const { CLIENT_ID, CLIENT_SECRET } = getOAuthConfig()
+  const client = new OAuth2Client(CLIENT_ID, CLIENT_SECRET, redirectUri)
+
+  const { tokens } = await client.getToken(code)
+
+  if (!tokens?.id_token) {
+    throw new Error('Missing id_token from Google token exchange')
+  }
+
+  const ticket = await client.verifyIdToken({
+    idToken: tokens.id_token,
+    audience: CLIENT_ID,
+  })
+
+  const payload = ticket.getPayload()
+  if (!payload) {
+    throw new Error('Failed to get user info from Google')
+  }
+
+  return {
+    googleId: payload.sub,
+    email: payload.email,
+    name: payload.name,
+    picture: payload.picture,
+  }
+}
+
 export async function getGoogleUserInfo(code: string) {
   const client = getGoogleOAuthClient()
   const { CLIENT_ID } = getOAuthConfig()
