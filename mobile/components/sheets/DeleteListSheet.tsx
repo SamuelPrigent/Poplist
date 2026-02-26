@@ -25,8 +25,12 @@ export interface DeleteListSheetRef {
   dismiss: () => void
 }
 
-const DeleteListSheet = forwardRef<DeleteListSheetRef>(function DeleteListSheet(
-  _props,
+interface DeleteListSheetProps {
+  onDeleted?: () => void
+}
+
+const DeleteListSheet = forwardRef<DeleteListSheetRef, DeleteListSheetProps>(function DeleteListSheet(
+  { onDeleted },
   ref,
 ) {
   const theme = useTheme()
@@ -85,6 +89,7 @@ const DeleteListSheet = forwardRef<DeleteListSheetRef>(function DeleteListSheet(
 
       Toast.show({ type: 'success', text1: 'Liste supprimée' })
       bottomSheetRef.current?.dismiss()
+      onDeleted?.()
     } catch (error) {
       // Rollback on error
       await mutate('/watchlists/mine')
