@@ -12,6 +12,7 @@ import {
   BottomSheetView,
 } from '@gorhom/bottom-sheet'
 import type { BottomSheetBackdropProps } from '@gorhom/bottom-sheet'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Toast from 'react-native-toast-message'
 import { mutate } from 'swr'
 import { watchlistAPI } from '../../lib/api-client'
@@ -29,8 +30,8 @@ const DeleteListSheet = forwardRef<DeleteListSheetRef>(function DeleteListSheet(
   ref,
 ) {
   const theme = useTheme()
+  const insets = useSafeAreaInsets()
   const bottomSheetRef = useRef<BottomSheetModal>(null)
-  const snapPoints = ['30%']
 
   const [targetList, setTargetList] = useState<{ id: string; name: string } | null>(null)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -99,7 +100,7 @@ const DeleteListSheet = forwardRef<DeleteListSheetRef>(function DeleteListSheet(
   return (
     <BottomSheetModal
       ref={bottomSheetRef}
-      snapPoints={snapPoints}
+      enableDynamicSizing
       enablePanDownToClose
       backdropComponent={renderBackdrop}
       handleIndicatorStyle={{
@@ -112,7 +113,7 @@ const DeleteListSheet = forwardRef<DeleteListSheetRef>(function DeleteListSheet(
         borderTopRightRadius: 20,
       }}
     >
-      <BottomSheetView style={styles.container}>
+      <BottomSheetView style={[styles.container, { paddingBottom: Math.max(insets.bottom, spacing.lg) }]}>
         {/* Title */}
         <Text style={styles.title}>Supprimer cette liste ?</Text>
 
