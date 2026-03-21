@@ -33,7 +33,6 @@ import type { ItemActionsSheetRef } from '../../components/sheets/ItemActionsShe
 import type { SearchSheetRef } from '../../components/sheets/SearchSheet'
 import type { ConfirmDeleteSheetRef } from '../../components/sheets/ConfirmDeleteSheet'
 import type { ListMenuSheetRef } from '../../components/sheets/ListMenuSheet'
-import AddToListSheet from '../../components/AddToListSheet'
 import type { Watchlist, WatchlistItem } from '../../types'
 import { useLanguageStore } from '../../store/language'
 import { useTheme } from '../../hooks/useTheme'
@@ -52,7 +51,7 @@ export default function ListDetailScreen() {
   const [isCollaborator, setIsCollaborator] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
-  const [addToListItem, setAddToListItem] = useState<WatchlistItem | null>(null)
+  const [openAddToList, setOpenAddToList] = useState(false)
   const [titleBottomY, setTitleBottomY] = useState(0)
 
   // Sheet refs
@@ -447,7 +446,11 @@ export default function ListDetailScreen() {
       <ItemDetailSheet
         item={selectedIndex !== null ? watchlist.items[selectedIndex] : null}
         visible={selectedIndex !== null}
-        onClose={() => setSelectedIndex(null)}
+        onClose={() => {
+          setSelectedIndex(null)
+          setOpenAddToList(false)
+        }}
+        initialShowAddToList={openAddToList}
         items={watchlist.items}
         currentIndex={selectedIndex ?? 0}
         onNavigate={setSelectedIndex}
@@ -468,7 +471,13 @@ export default function ListDetailScreen() {
         }}
         onMoveToFirst={(item) => moveToTop(item.tmdbId)}
         onMoveToLast={(item) => moveToBottom(item.tmdbId)}
-        onAddToList={(item) => setAddToListItem(item)}
+        onAddToList={(item) => {
+          const index = watchlist.items.findIndex(i => i.tmdbId === item.tmdbId)
+          if (index !== -1) {
+            setOpenAddToList(true)
+            setSelectedIndex(index)
+          }
+        }}
       />
       <SearchSheet ref={searchSheetRef} watchlistId={id} onItemAdded={loadWatchlist} />
       <ConfirmDeleteSheet ref={confirmDeleteRef} />
@@ -477,15 +486,6 @@ export default function ListDetailScreen() {
         onEdit={handleEdit}
         onCoverPhoto={handleCoverPhoto}
         onDelete={handleDelete}
-      />
-      <AddToListSheet
-        visible={addToListItem !== null}
-        onClose={() => setAddToListItem(null)}
-        selectedItem={addToListItem ? {
-          tmdbId: addToListItem.tmdbId,
-          mediaType: addToListItem.mediaType,
-          title: addToListItem.title,
-        } : undefined}
       />
     </SafeAreaView>
   )
