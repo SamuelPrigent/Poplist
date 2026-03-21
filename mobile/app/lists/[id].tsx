@@ -185,7 +185,7 @@ export default function ListDetailScreen() {
     try {
       const imageData = `data:image/jpeg;base64,${result.assets[0].base64}`
       const { watchlist: updated } = await watchlistAPI.uploadCover(watchlist.id, imageData)
-      setWatchlist(updated)
+      setWatchlist(prev => prev ? { ...prev, ...updated, items: prev.items, collaborators: prev.collaborators } : updated)
       mutate(`/watchlists/${watchlist.id}`)
       mutate('/watchlists/mine')
       Toast.show({ type: 'success', text1: 'Photo de couverture mise à jour' })
@@ -317,7 +317,7 @@ export default function ListDetailScreen() {
   }
 
   const handleEditUpdated = (updated: Watchlist) => {
-    setWatchlist(updated)
+    setWatchlist(prev => prev ? { ...prev, ...updated, items: updated.items ?? prev.items, collaborators: updated.collaborators ?? prev.collaborators, owner: updated.owner ?? prev.owner } : updated)
   }
 
   const handleAddCollaborator = () => {
@@ -330,6 +330,7 @@ export default function ListDetailScreen() {
 
   const handleCollaboratorsChanged = (collaborators: Watchlist['collaborators']) => {
     setWatchlist((prev) => (prev ? { ...prev, collaborators } : prev))
+    mutate('/watchlists/mine')
   }
 
   const handleDelete = () => {
@@ -375,7 +376,7 @@ export default function ListDetailScreen() {
         </View>
 
         {/* Items */}
-        {watchlist.items.length === 0 ? (
+        {!watchlist.items?.length ? (
           <EmptyState
             title={content.watchlists.noItemsYet}
             description={content.watchlists.noItemsDescription}
@@ -391,7 +392,7 @@ export default function ListDetailScreen() {
                   itemActionsSheetRef.current?.present({
                     item,
                     index,
-                    totalItems: watchlist.items.length,
+                    totalItems: watchlist.items?.length ?? 0,
                     canEdit,
                     watchlistId: id!,
                   })
