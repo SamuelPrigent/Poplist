@@ -312,6 +312,7 @@ export default function ListDetailScreen() {
       name: watchlist.name,
       description: watchlist.description,
       isPublic: watchlist.isPublic,
+      genres: watchlist.genres,
     })
   }
 
