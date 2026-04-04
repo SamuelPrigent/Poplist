@@ -299,6 +299,7 @@ const SearchSheet = forwardRef<SearchSheetRef, SearchSheetProps>(function Search
             contentContainerStyle={[styles.listContent, { paddingBottom: Math.max(insets.bottom + spacing.lg, spacing['4xl']) }]}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
             ListEmptyComponent={
               !isSearching ? (
                 <View style={styles.emptyContainer}>
