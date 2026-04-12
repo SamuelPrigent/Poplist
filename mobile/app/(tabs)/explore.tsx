@@ -737,6 +737,7 @@ const styles = StyleSheet.create({
   gridContent: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
+    paddingBottom: 80,
   },
   posterPlaceholder: {
     justifyContent: 'center',

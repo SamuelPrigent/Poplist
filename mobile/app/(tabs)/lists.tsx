@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
   },
   createButton: {
     position: 'absolute',
-    bottom: 24,
+    bottom: 110,
     alignSelf: 'center',
   },
   createButtonInner: {

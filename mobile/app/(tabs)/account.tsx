@@ -526,7 +526,7 @@ const styles = StyleSheet.create({
   },
   pageContent: {
     padding: spacing.lg,
-    paddingBottom: spacing['4xl'],
+    paddingBottom: 100,
   },
   // Header
   headerRow: {

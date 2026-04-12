@@ -278,7 +278,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingBottom: spacing['2xl'],
+    paddingBottom: 80,
   },
   loading: {
     flex: 1,
