@@ -6,6 +6,7 @@ export interface Content {
 		login: string;
 		signup: string;
 		logout: string;
+		myLists: string;
 	};
 	auth: {
 		loginTitle: string;

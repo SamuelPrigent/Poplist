@@ -9,6 +9,7 @@ export const fr: Content = {
     login: 'Connexion',
     signup: 'Inscription',
     logout: 'Déconnexion',
+    myLists: 'Mes listes',
   },
 
   // Auth Drawer
