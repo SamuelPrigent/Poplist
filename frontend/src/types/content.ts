@@ -167,10 +167,8 @@ export interface Content {
 	};
 	landing: {
 		hero: {
-			tagline: string;
 			title: string;
 			subtitle: string;
-			cta: string;
 		};
 		features: {
 			sectionTitle: string;
