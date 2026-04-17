@@ -14,6 +14,7 @@ import {
 import { domAnimation, LazyMotion, m } from 'motion/react';
 import { useAuth } from '@/context/auth-context';
 import { tmdbAPI } from '@/lib/api-client';
+import { useIsMounted } from '@/hooks/useIsMounted';
 import { useLanguageStore } from '@/store/language';
 import { useThemeStore } from '@/store/theme';
 
@@ -35,11 +36,7 @@ function LandingPageInner() {
   const { theme } = useThemeStore();
   const { isAuthenticated } = useAuth();
   const [trending, setTrending] = useState<TrendingItem[]>([]);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useIsMounted();
 
   // Determine the lists URL based on authentication status
   // Utilise /local/lists par défaut côté SSR pour éviter hydration mismatch

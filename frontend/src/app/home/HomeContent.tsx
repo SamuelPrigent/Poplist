@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { tmdbAPI, type Watchlist, type WatchlistItem, watchlistAPI } from '@/lib/api-client';
 import { getTMDBImageUrl } from '@/lib/utils';
 import { getLocalWatchlistsWithOwnership } from '@/lib/localStorageHelpers';
+import { useIsMounted } from '@/hooks/useIsMounted';
 import { MoviePoster } from '@/components/Home/MoviePoster';
 import {
   getTMDBLanguage,
@@ -62,7 +63,7 @@ function HomeContentInner() {
   const { user, isAuthenticated } = useAuth();
   const tmdbLanguage = getTMDBLanguage(language);
 
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsMounted();
   const [userWatchlists, setUserWatchlists] = useState<Watchlist[]>([]);
   const [publicWatchlists, setPublicWatchlists] = useState<Watchlist[]>([]);
   const [recommendations, setRecommendations] = useState<DiscoverItem[]>([]);
@@ -76,10 +77,6 @@ function HomeContentInner() {
   const [selectedTrendingIndex, setSelectedTrendingIndex] = useState<number>(-1);
   const [trendingModalOpen, setTrendingModalOpen] = useState(false);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
   //   const [addingTo, setAddingTo] = useState<number | null>(null);
   const [detailsModalOpen, setDetailsModalOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<{
