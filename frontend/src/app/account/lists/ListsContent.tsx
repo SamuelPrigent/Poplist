@@ -36,8 +36,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/ui/empty';
-import type { Watchlist } from '@/lib/api-client';
-import { watchlistAPI } from '@/lib/api-client';
+import { honoAPI, type Watchlist } from '@/api';
 import { useMyWatchlists } from '@/hooks/swr';
 import { useScrollToTopOnMount } from '@/hooks/useScrollToTopOnMount';
 import { useLanguageStore } from '@/store/language';
@@ -175,7 +174,7 @@ function ListsContentInner() {
       // Persist to backend
       try {
         const allWatchlistIds = newWatchlists.map(w => w.id);
-        await watchlistAPI.reorderWatchlists(allWatchlistIds);
+        await honoAPI.watchlists.reorderWatchlists(allWatchlistIds);
       } catch (error) {
         console.error('Failed to reorder watchlists:', error);
         // Revert on error

@@ -13,8 +13,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/ui/empty';
-import type { Watchlist } from '@/lib/api-client';
-import { userAPI } from '@/lib/api-client';
+import type { Watchlist } from '@/api';
+import { honoAPI } from '@/api';
 import { useLanguageStore } from '@/store/language';
 
 // Skeleton components
@@ -51,8 +51,8 @@ function UserProfilePageInner() {
 
   const [user, setUser] = useState<{
     id: string;
-    username: string;
-    avatarUrl?: string;
+    username: string | null;
+    avatarUrl?: string | null;
   } | null>(null);
   const [watchlists, setWatchlists] = useState<Watchlist[]>([]);
   const [totalPublicWatchlists, setTotalPublicWatchlists] = useState(0);
@@ -69,7 +69,7 @@ function UserProfilePageInner() {
       setLoading(true);
       setNotFound(false);
 
-      const data = await userAPI.getUserProfileByUsername(username);
+      const data = await honoAPI.users.getByUsername(username);
       setUser(data.user);
       setWatchlists(data.watchlists);
       setTotalPublicWatchlists(data.totalPublicWatchlists);

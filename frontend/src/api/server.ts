@@ -7,7 +7,7 @@ import type {
 	FullMediaDetails,
 	UserProfileResponse,
 	Watchlist,
-} from "./api-client";
+} from "./types";
 
 // Pour les Server Components, on utilise l'URL backend directement
 // car les rewrites ne s'appliquent qu'aux requêtes côté client

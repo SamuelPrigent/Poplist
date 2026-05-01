@@ -2,8 +2,8 @@
 
 import { motion } from 'motion/react';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
-import type { Watchlist } from '@/lib/api-client';
+import { useState, type CSSProperties } from 'react';
+import type { Watchlist } from '@/api';
 import type { Content } from '@/types/content';
 
 interface ListCardGenreProps {
