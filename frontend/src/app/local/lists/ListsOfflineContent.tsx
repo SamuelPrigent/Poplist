@@ -82,7 +82,7 @@ function WatchlistCardOffline({
                router.push(`/local/list/${watchlist.id}`);
             }
          }}
-         className="group cursor-pointer rounded-lg p-2 transition-colors hover:bg-[#36363780]"
+         className="group cursor-pointer rounded-lg p-2 transition-colors hover:bg-muted/50"
       >
          {/* Cover Image */}
          <button

@@ -122,14 +122,14 @@ function UsersContentInner() {
 
         {/* Creators grid */}
         {loading ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-6">
             {Array.from({ length: 10 }).map((_, i) => (
               <UserCardSkeleton key={i} />
             ))}
           </div>
         ) : creators.length > 0 ? (
           <>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-6">
               {paginatedCreators.map(creator => (
                 <UserCard key={creator.id} user={creator} listCount={creator.listCount} content={content} />
               ))}

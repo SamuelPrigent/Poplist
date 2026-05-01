@@ -233,7 +233,7 @@ function HomeContentInner() {
           setTrending(
             (trendingData.results || [])
               .filter((r: DiscoverItem) => r.poster_path)
-              .slice(0, 5)
+              .slice(0, 6)
               .map((r: DiscoverItem) => ({ ...r, media_type: r.media_type || 'movie' }))
           );
         } catch {
@@ -597,14 +597,14 @@ function HomeContentInner() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {Array.from({ length: 10 }).map((_, i) => (
+          <div className="grid grid-cols-3 gap-[8px] md:grid-cols-4 lg:grid-cols-6">
+            {Array.from({ length: 12 }).map((_, i) => (
               <ListCardSkeleton key={i} />
             ))}
           </div>
         ) : publicWatchlists.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {publicWatchlists.slice(0, 10).map((watchlist, index) => {
+          <div className="grid grid-cols-3 gap-[4px] md:grid-cols-4 lg:grid-cols-6">
+            {publicWatchlists.slice(0, 12).map((watchlist, index) => {
               const userWatchlist = userWatchlists.find(uw => uw.id === watchlist.id);
               const isOwner = userWatchlist?.isOwner ?? false;
               const isCollaborator = userWatchlist?.isCollaborator ?? false;
@@ -654,13 +654,13 @@ function HomeContentInner() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {Array.from({ length: 10 }).map((_, i) => (
+          <div className="grid grid-cols-3 gap-[11px] md:grid-cols-4 lg:grid-cols-6">
+            {Array.from({ length: 12 }).map((_, i) => (
               <UserCardSkeleton key={i} />
             ))}
           </div>
         ) : creators.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-3 gap-[11px] md:grid-cols-4 lg:grid-cols-6">
             {creators.map(creator => (
               <UserCard
                 key={creator.id}
@@ -688,7 +688,7 @@ function HomeContentInner() {
               {content.home.creators.seeMore}
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
             {trending.map((item, index) => (
               <MoviePoster
                 key={item.id}
