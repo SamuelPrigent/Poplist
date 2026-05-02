@@ -623,16 +623,22 @@ export const createWatchlist = async (c: C, data: CreateWatchlistInput) => {
 export const reorderWatchlists = async (c: C, data: ReorderWatchlistsInput) => {
   const userId = c.get('user')!.sub;
 
+  // Upsert : crée la ligne si elle n'existe pas (cas typique : watchlist
+  // importée externe sans ligne user_watchlist_positions), ou met à jour la
+  // position existante. Frontend envoie toutes les watchlists dans l'ordre,
+  // donc une passe régularise tout.
   for (let i = 0; i < data.orderedWatchlistIds.length; i++) {
     await db
-      .update(userWatchlistPositions)
-      .set({ position: i })
-      .where(
-        and(
-          eq(userWatchlistPositions.userId, userId),
-          eq(userWatchlistPositions.watchlistId, data.orderedWatchlistIds[i])
-        )
-      );
+      .insert(userWatchlistPositions)
+      .values({
+        userId,
+        watchlistId: data.orderedWatchlistIds[i],
+        position: i,
+      })
+      .onConflictDoUpdate({
+        target: [userWatchlistPositions.userId, userWatchlistPositions.watchlistId],
+        set: { position: i },
+      });
   }
 
   return c.json({ message: 'Watchlists reordered successfully' } satisfies WatchlistsAPI.ReorderWatchlistsResponse);
