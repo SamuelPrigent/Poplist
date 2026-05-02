@@ -138,7 +138,6 @@ export function formatWatchlistWithRelations(watchlist: WatchlistWithRelations):
     dominantColor: watchlist.dominantColor,
     isPublic: watchlist.isPublic,
     genres: watchlist.genres,
-    position: watchlist.position,
     createdAt: watchlist.createdAt?.toISOString() ?? null,
     updatedAt: watchlist.updatedAt?.toISOString() ?? null,
     owner: watchlist.owner
@@ -559,7 +558,6 @@ export const createWatchlist = async (c: C, data: CreateWatchlistInput) => {
       description: data.description,
       isPublic: data.isPublic || false,
       genres: data.genres || [],
-      position: 0,
     })
     .returning();
 
@@ -1789,7 +1787,6 @@ export const duplicateWatchlist = async (c: C) => {
       isPublic: false,
       genres: originalWatchlist.genres,
       thumbnailUrl: originalWatchlist.thumbnailUrl,
-      position: 0,
     })
     .returning();
 
