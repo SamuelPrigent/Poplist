@@ -1,12 +1,21 @@
-'use client';
-
+import { createFileRoute } from '@tanstack/react-router';
 import { useLanguageStore } from '@/store/language';
-import { privacyContent } from './content';
+import { privacyContent } from '@/app/privacy/content';
 
-export default function PrivacyPage() {
+export const Route = createFileRoute('/privacy')({
+  head: () => ({
+    meta: [
+      { title: 'Confidentialité | Poplist' },
+      { name: 'description', content: 'Politique de confidentialité de Poplist' },
+    ],
+  }),
+  component: PrivacyPage,
+});
+
+function PrivacyPage() {
   const { language } = useLanguageStore();
   const t = privacyContent[language] || privacyContent.fr;
-  const email = 'samue.prigent@yahoo.fr';
+  const email = 'contact@samuelprigent.com';
 
   return (
     <div className="container mx-auto max-w-3xl px-4 py-16 pb-20">
@@ -46,7 +55,7 @@ export default function PrivacyPage() {
               >
                 Expo
               </a>{' '}
-              &mdash; {t.thirdPartyExpo.replace('Expo — ', '').replace('Expo — ', '')}
+              &mdash; {t.thirdPartyExpo.replace('Expo — ', '')}
             </li>
             <li>{t.thirdPartyGoogle}</li>
             <li>{t.thirdPartyCloudinary}</li>

@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @plugin "@toolwind/corner-shape";
-@plugin "tailwindcss-animate";
+@import "tw-animate-css";
 
 * {
   /* font */
