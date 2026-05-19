@@ -570,6 +570,7 @@ export function ExploreContent() {
                   variant="outline"
                   role="combobox"
                   aria-expanded={openYearFrom}
+                  aria-label={content.explore.filters.yearMin}
                   className="w-[200px] cursor-pointer justify-between"
                 >
                   {yearFromParam || content.explore.filters.yearMin}
@@ -618,6 +619,7 @@ export function ExploreContent() {
                   variant="outline"
                   role="combobox"
                   aria-expanded={openYearTo}
+                  aria-label={content.explore.filters.yearMax}
                   className="w-[200px] cursor-pointer justify-between"
                 >
                   {yearToParam || content.explore.filters.yearMax}
@@ -884,6 +886,7 @@ export function ExploreContent() {
                     <Button
                       variant="outline"
                       size="icon"
+                      aria-label="Page précédente"
                       className="cursor-pointer"
                       onClick={() => updatePage(Math.max(1, page - 1))}
                       disabled={page === 1}
@@ -900,6 +903,7 @@ export function ExploreContent() {
                     <Button
                       variant="outline"
                       size="icon"
+                      aria-label="Page suivante"
                       className="cursor-pointer"
                       onClick={() => updatePage(Math.min(totalPages, page + 1))}
                       disabled={page === totalPages}
