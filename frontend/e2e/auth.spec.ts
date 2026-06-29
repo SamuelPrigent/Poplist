@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { setupConsoleErrorTracking } from './helpers/console-errors';
 import { freshUser, getCurrentUser, logoutViaApi, signupAndLogin } from './helpers/auth';
+import { FRONTEND_BASE } from './helpers/config';
 import { resetDb } from './helpers/db';
 
 /**
@@ -28,8 +29,8 @@ test.describe('Auth', () => {
     await signupAndLogin(context, user);
 
     const cookies = await context.cookies();
-    expect(cookies.find(c => c.name === 'accessToken')).toBeTruthy();
-    expect(cookies.find(c => c.name === 'refreshToken')).toBeTruthy();
+    expect(cookies.find((c) => c.name === 'accessToken')).toBeTruthy();
+    expect(cookies.find((c) => c.name === 'refreshToken')).toBeTruthy();
 
     const me = await getCurrentUser(context.request);
     expect(me?.email).toBe(user.email);
@@ -39,18 +40,16 @@ test.describe('Auth', () => {
     tracker.assertNoErrors();
   });
 
-  test('login via API d\'un user existant → 200 + cookies posés', async ({
-    context,
-  }) => {
+  test("login via API d'un user existant → 200 + cookies posés", async ({ context }) => {
     const user = freshUser('relogin');
 
     await signupAndLogin(context, user);
     await logoutViaApi(context);
 
     const cookiesAfterLogout = await context.cookies();
-    expect(cookiesAfterLogout.find(c => c.name === 'accessToken' && c.value)).toBeFalsy();
+    expect(cookiesAfterLogout.find((c) => c.name === 'accessToken' && c.value)).toBeFalsy();
 
-    const loginRes = await context.request.post('http://localhost:3002/api/auth/login', {
+    const loginRes = await context.request.post(`${FRONTEND_BASE}/api/auth/login`, {
       data: user,
     });
     expect(loginRes.status()).toBe(200);
@@ -64,7 +63,7 @@ test.describe('Auth', () => {
     await signupAndLogin(context, user);
     await logoutViaApi(context);
 
-    const res = await context.request.post('http://localhost:3002/api/auth/login', {
+    const res = await context.request.post(`${FRONTEND_BASE}/api/auth/login`, {
       data: { email: user.email, password: 'WrongPassword!!' },
       failOnStatusCode: false,
     });
@@ -75,16 +74,14 @@ test.describe('Auth', () => {
     const user = freshUser('dup');
     await signupAndLogin(context, user);
 
-    const res = await context.request.post('http://localhost:3002/api/auth/signup', {
+    const res = await context.request.post(`${FRONTEND_BASE}/api/auth/signup`, {
       data: user,
       failOnStatusCode: false,
     });
     expect(res.status()).toBe(409);
   });
 
-  test('logout efface les cookies et /auth/me retourne 401', async ({
-    context,
-  }) => {
+  test('logout efface les cookies et /auth/me retourne 401', async ({ context }) => {
     const user = freshUser('logout');
     await signupAndLogin(context, user);
 
@@ -95,31 +92,28 @@ test.describe('Auth', () => {
     expect(await getCurrentUser(context.request)).toBeNull();
   });
 
-  test('refresh token rotation : un appel /auth/refresh remplace l\'ancien token', async ({
+  test("refresh token rotation : un appel /auth/refresh remplace l'ancien token", async ({
     context,
   }) => {
     const user = freshUser('refresh');
     await signupAndLogin(context, user);
 
     const cookiesBefore = await context.cookies();
-    const refreshBefore = cookiesBefore.find(c => c.name === 'refreshToken')?.value;
+    const refreshBefore = cookiesBefore.find((c) => c.name === 'refreshToken')?.value;
     expect(refreshBefore).toBeTruthy();
 
-    const res = await context.request.post('http://localhost:3002/api/auth/refresh', {
+    const res = await context.request.post(`${FRONTEND_BASE}/api/auth/refresh`, {
       data: {},
     });
     expect(res.status()).toBe(200);
 
     const cookiesAfter = await context.cookies();
-    const refreshAfter = cookiesAfter.find(c => c.name === 'refreshToken')?.value;
+    const refreshAfter = cookiesAfter.find((c) => c.name === 'refreshToken')?.value;
     expect(refreshAfter).toBeTruthy();
     expect(refreshAfter).not.toBe(refreshBefore);
   });
 
-  test('persistance auth après reload : cookies restent valides', async ({
-    page,
-    context,
-  }) => {
+  test('persistance auth après reload : cookies restent valides', async ({ page, context }) => {
     const tracker = setupConsoleErrorTracking(page);
     const user = freshUser('persist');
     await signupAndLogin(context, user);
