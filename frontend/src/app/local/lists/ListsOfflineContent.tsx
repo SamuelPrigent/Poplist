@@ -19,7 +19,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { ChevronRight, Database, Edit, Film, MoreVertical, Plus, Trash2 } from 'lucide-react';
+import { ChevronRight, Edit, Film, GlobeOff, MoreVertical, Plus, Trash2 } from 'lucide-react';
 import { domAnimation, LazyMotion, m } from 'motion/react';
 import { Img as Image } from '@/components/ui/Img';
 import { useNavigate } from '@tanstack/react-router';
@@ -430,7 +430,7 @@ function ListsOfflineContentInner() {
               onMouseEnter={handlePopoverEnter}
               onMouseLeave={handlePopoverLeave}
             >
-              <Database className="h-4 w-4 shrink-0 text-slate-400" />
+              <GlobeOff className="h-4 w-4 shrink-0 text-slate-400" />
               <span className="text-sm font-medium text-slate-300 select-none">
                 {content.watchlists.notLoggedInWarning}
               </span>
