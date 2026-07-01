@@ -364,6 +364,9 @@ export const it: Content = {
       search: 'Cerca...',
       noYearFound: 'Nessun anno trovato.',
       clearYears: 'Cancella anni',
+      genres: 'Generi',
+      year: 'Anno',
+      apply: 'Applica',
     },
     genres: {
       action: 'Azione',

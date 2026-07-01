@@ -364,6 +364,9 @@ export const es: Content = {
       search: 'Buscar...',
       noYearFound: 'No se encontró ningún año.',
       clearYears: 'Borrar años',
+      genres: 'Géneros',
+      year: 'Año',
+      apply: 'Aplicar',
     },
     genres: {
       action: 'Acción',

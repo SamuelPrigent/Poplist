@@ -340,6 +340,9 @@ export interface Content {
       search: string;
       noYearFound: string;
       clearYears: string;
+      genres: string;
+      year: string;
+      apply: string;
     };
     genres: {
       action: string;
