@@ -14,7 +14,12 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+      { name: 'theme-color', content: '#090a0c' },
+      { name: 'mobile-web-app-capable', content: 'yes' },
+      { name: 'apple-mobile-web-app-capable', content: 'yes' },
+      { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+      { name: 'apple-mobile-web-app-title', content: 'Poplist' },
       { title: 'Poplist' },
       {
         name: 'description',
@@ -36,9 +41,11 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { rel: 'stylesheet', href: appCss },
       { rel: 'preconnect', href: 'https://image.tmdb.org' },
       { rel: 'dns-prefetch', href: 'https://image.tmdb.org' },
+      { rel: 'manifest', href: '/manifest.json' },
       { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
-      { rel: 'icon', href: '/play.png', sizes: '512x512', type: 'image/png' },
-      { rel: 'apple-touch-icon', href: '/play.png' },
+      { rel: 'icon', href: '/icons/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+      { rel: 'icon', href: '/icons/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+      { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
     ],
   }),
   shellComponent: RootDocument,
