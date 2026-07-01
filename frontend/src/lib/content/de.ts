@@ -196,6 +196,8 @@ export const de: Content = {
       title: 'Erstellen und teilen Sie Listen Ihrer Lieblingsfilme und -serien',
       subtitle:
         'Organisieren Sie Ihre TV-Abende und teilen Sie Ihre Entdeckungen mit Ihren Freunden',
+      titleMobile: 'Erstelle Listen deiner Lieblingsfilme und -serien',
+      subtitleMobile: 'Plane deine TV-Abende',
     },
     features: {
       sectionTitle: 'Teilen Sie Ihr Filmuniversum',
@@ -260,6 +262,7 @@ export const de: Content = {
       title: 'Beginnen Sie einfach mit der Erstellung Ihrer Listen',
       subtitle:
         'Treten Sie Poplist bei und organisieren Sie Ihre Lieblingsinhalte mit nur wenigen Klicks.',
+      subtitleMobile: 'Tritt unserer Community bei und organisiere deine Inhalte',
       button: 'Meine Liste erstellen',
       disclaimer: 'Kostenlose Anwendung • Keine Karte erforderlich',
     },

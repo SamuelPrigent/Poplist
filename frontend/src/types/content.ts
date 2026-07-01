@@ -177,6 +177,8 @@ export interface Content {
     hero: {
       title: string;
       subtitle: string;
+      titleMobile: string;
+      subtitleMobile: string;
     };
     features: {
       sectionTitle: string;
@@ -240,6 +242,7 @@ export interface Content {
     finalCta: {
       title: string;
       subtitle: string;
+      subtitleMobile: string;
       button: string;
       disclaimer: string;
     };

@@ -193,6 +193,8 @@ export const fr: Content = {
     hero: {
       title: 'Créez et partagez des listes de vos films et séries favorites',
       subtitle: 'Organisez vos soirées TV et partagez vos découvertes',
+      titleMobile: 'Créez des listes de vos films et séries favorites',
+      subtitleMobile: 'Organisez vos soirées TV',
     },
     features: {
       sectionTitle: 'Découvrez toutes nos fonctionnalités',
@@ -256,6 +258,7 @@ export const fr: Content = {
     finalCta: {
       title: 'Commence à créer tes listes facilement',
       subtitle: 'Rejoignez Poplist et organisez vos contenus favoris en quelques clics.',
+      subtitleMobile: 'Rejoignez notre communauté et organisez vos contenus',
       button: 'Créer ma liste',
       disclaimer: 'Application gratuite • Pas de carte requise',
     },
