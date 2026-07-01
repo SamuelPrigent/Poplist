@@ -10,6 +10,7 @@ export const en: Content = {
     signup: 'Sign Up',
     logout: 'Logout',
     myLists: 'My lists',
+    categories: 'Categories',
   },
 
   // Auth Drawer

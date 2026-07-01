@@ -7,6 +7,7 @@ export interface Content {
     signup: string;
     logout: string;
     myLists: string;
+    categories: string;
   };
   auth: {
     loginTitle: string;

@@ -10,6 +10,7 @@ export const pt: Content = {
     signup: 'Registar',
     logout: 'Sair',
     myLists: 'Minhas listas',
+    categories: 'Categorias',
   },
 
   // Auth Drawer

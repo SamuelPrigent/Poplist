@@ -1,6 +1,8 @@
 import { createRootRouteWithContext, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import type { QueryClient } from '@tanstack/react-query';
 import { Footer } from '@/components/layout/Footer';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
+import { MobileHeader } from '@/components/layout/MobileHeader';
 import { Navbar } from '@/components/layout/Navbar';
 import { Providers } from '@/components/providers';
 
@@ -65,12 +67,14 @@ function RootDocument() {
           >
             Aller au contenu principal
           </a> */}
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-screen flex-col max-[749px]:pb-[calc(4.25rem+env(safe-area-inset-bottom))]">
             <Navbar />
+            <MobileHeader />
             <main id="main-content" className="flex-1">
               <Outlet />
             </main>
             <Footer />
+            <MobileBottomNav />
           </div>
         </Providers>
         <Scripts />
