@@ -116,6 +116,7 @@ export interface Content {
       director: string;
       creator: string;
       availableOn: string;
+      availableShort: string;
       mainCast: string;
       seeMore: string;
       seeLess: string;

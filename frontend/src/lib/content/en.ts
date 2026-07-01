@@ -129,6 +129,7 @@ export const en: Content = {
       director: 'Director',
       creator: 'Creator',
       availableOn: 'Available on',
+      availableShort: 'Available',
       mainCast: 'Main Cast',
       seeMore: 'See more',
       seeLess: 'See less',

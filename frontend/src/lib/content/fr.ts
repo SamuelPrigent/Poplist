@@ -130,6 +130,7 @@ export const fr: Content = {
       director: 'Réalisateur',
       creator: 'Créateur',
       availableOn: 'Disponible sur',
+      availableShort: 'Dispo',
       mainCast: 'Acteurs principaux',
       seeMore: 'Voir plus',
       seeLess: 'Voir moins',

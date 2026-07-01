@@ -132,6 +132,7 @@ export const de: Content = {
       director: 'Regisseur',
       creator: 'Schöpfer',
       availableOn: 'Verfügbar auf',
+      availableShort: 'Verfügbar',
       mainCast: 'Hauptbesetzung',
       seeMore: 'Mehr sehen',
       seeLess: 'Weniger anzeigen',
