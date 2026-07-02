@@ -347,7 +347,7 @@ export const fr: Content = {
       seeMore: 'Voir tout',
     },
     communityWatchlists: {
-      title: 'Listes de la communauté',
+      title: 'Par la communauté',
       subtitle: 'Découvrez les collections partagées par nos utilisateurs',
     },
   },
