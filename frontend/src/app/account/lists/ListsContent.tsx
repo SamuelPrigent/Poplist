@@ -227,7 +227,7 @@ function ListsContentInner() {
   });
 
   return (
-    <Section className="mb-20">
+    <Section className="mb-20 max-[749px]:mb-2">
       {/* Title */}
       <div className="mt-0 mb-1 max-[749px]:mb-5">
         <h1 className="text-3xl font-bold text-white max-[749px]:text-[28px]">
