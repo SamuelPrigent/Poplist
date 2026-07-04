@@ -239,7 +239,7 @@ export function ListRecommendations({
 
   if (isPending) {
     return (
-      <section className="border-border/60 mx-auto mt-12 w-[92%] border-t pt-8">
+      <section className="border-border/60 mx-auto mt-12 w-[92%] border-t pt-8 max-[749px]:mt-4 max-[749px]:pt-6">
         <RecommendationsHeader content={content} canEdit={canEdit} />
         <div className="mt-6 space-y-2">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -270,7 +270,7 @@ export function ListRecommendations({
     : -1;
 
   return (
-    <section className="border-border/60 mx-auto mt-12 w-[94%] border-t pt-8">
+    <section className="border-border/60 mx-auto mt-12 w-[94%] border-t pt-8 max-[749px]:mt-4 max-[749px]:pt-6">
       <RecommendationsHeader content={content} canEdit={canEdit} />
 
       <div className="mt-6 overflow-x-auto max-[749px]:hidden">
