@@ -48,7 +48,13 @@ interface SearchResult {
 // ---------------------------------------------------------------------------
 // Hook partagé : recherche, sélection, ajout/retrait — consommé par les 2 shells.
 // ---------------------------------------------------------------------------
-function useAddItem({ open, watchlist, onSuccess, offline = false }: AddItemModalProps) {
+function useAddItem(
+  { open, watchlist, onSuccess, offline = false }: AddItemModalProps,
+  // Hauteur d'un slot du virtualizer : doit refléter la hauteur RÉELLE de la
+  // row de chaque shell (desktop : p-3 + h-24 = 120px ; drawer mobile : p-2 +
+  // h-20 = 96px + 4px de respiration), sinon du vide apparaît sous chaque row.
+  rowHeight = 120,
+) {
   const { content, language } = useLanguageStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
@@ -154,7 +160,7 @@ function useAddItem({ open, watchlist, onSuccess, offline = false }: AddItemModa
   const virtualizer = useVirtualizer({
     count: searchResults.length,
     getScrollElement: () => scrollContainerRef.current,
-    estimateSize: () => 120,
+    estimateSize: () => rowHeight,
     overscan: 5,
   });
 
@@ -366,7 +372,7 @@ function AddItemDrawerShell(props: AddItemModalProps) {
     getMediaType,
     formatRuntime,
     buildPosterUrl,
-  } = useAddItem(props);
+  } = useAddItem(props, 100);
 
   // Réinitialise le "Voir plus" à chaque changement d'élément.
   useEffect(() => {
