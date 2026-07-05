@@ -373,14 +373,17 @@ function AddItemDrawerShell(props: AddItemModalProps) {
     setOverviewExpanded(false);
   }, [selectedItem?.id]);
 
-  // Auto-focus de la recherche à l'ouverture. setTimeout (pas onOpenAutoFocus)
-  // pour passer APRÈS le focus-trap de vaul et le BlurTriggerOnMount du drawer.
+  // Auto-focus de la recherche UNIQUEMENT à l'ouverture du drawer. setTimeout
+  // (pas onOpenAutoFocus) pour passer APRÈS le focus-trap de vaul et le
+  // BlurTriggerOnMount. Volontairement PAS re-déclenché au retour de la
+  // sous-vue détail : les résultats sont déjà là, rouvrir le clavier serait
+  // pénible sur mobile.
   const searchInputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (!open || selectedItem) return;
+    if (!open) return;
     const t = window.setTimeout(() => searchInputRef.current?.focus(), 80);
     return () => window.clearTimeout(t);
-  }, [open, selectedItem]);
+  }, [open]);
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
