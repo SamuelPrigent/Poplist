@@ -48,7 +48,6 @@ import {
   type WatchlistItem,
 } from '@/api';
 import { cn } from '@/lib/cn';
-import { getLocalWatchlistsWithOwnership } from '@/lib/localStorageHelpers';
 import { getTMDBLanguage, getTMDBRegion, tmdbPosterSrcSet } from '@/lib/utils';
 import { useLanguageStore } from '@/store/language';
 import type { Content } from '@/types/content';
@@ -302,16 +301,13 @@ export function ExploreContent() {
   }, [page]);
 
   // Mes watchlists côté auth via TQ (partagé avec /home, /account/lists, etc.)
-  // Côté non-auth, on lit le localStorage.
   const myWatchlistsQuery = useQuery({
     ...watchlistsQueries.mine(),
     enabled: isAuthenticated,
   });
   useEffect(() => {
-    if (isAuthenticated) {
-      if (myWatchlistsQuery.data) setWatchlists(myWatchlistsQuery.data.watchlists);
-    } else {
-      setWatchlists(getLocalWatchlistsWithOwnership());
+    if (isAuthenticated && myWatchlistsQuery.data) {
+      setWatchlists(myWatchlistsQuery.data.watchlists);
     }
   }, [isAuthenticated, myWatchlistsQuery.data]);
 

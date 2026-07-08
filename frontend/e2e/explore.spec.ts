@@ -52,7 +52,7 @@ test.describe('Page /explore', () => {
     await signupAndLogin(context);
 
     const wlRes = await context.request.post(`${FRONTEND_BASE}/api/watchlists`, {
-      data: { name: 'From explore', description: '', isPublic: true, genres: [] },
+      data: { name: 'From explore', description: '', genres: [] },
     });
     const { watchlist } = (await wlRes.json()) as { watchlist: { id: string } };
 
