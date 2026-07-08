@@ -1,7 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { ExploreContent } from '@/app/explore/ExploreContent';
 import { tmdbQueries, watchlistsQueries } from '@/api/queries';
-import { getAuthStatus } from '@/server/auth';
+import { getAuthStatusFast } from '@/lib/auth-status';
+import { ExplorePending } from '@/components/skeletons/RoutePending';
 import { getMineForSSR } from '@/server/watchlists';
 
 export const Route = createFileRoute('/explore')({
@@ -13,7 +14,7 @@ export const Route = createFileRoute('/explore')({
     q: search.q ?? '',
   }),
   beforeLoad: async () => {
-    const { isAuthenticated } = await getAuthStatus();
+    const { isAuthenticated } = await getAuthStatusFast();
     return { isAuthenticated };
   },
   loader: async ({ context: { queryClient, isAuthenticated }, deps: { q } }) => {
@@ -67,5 +68,6 @@ export const Route = createFileRoute('/explore')({
       { name: 'description', content: 'Découvrez les films et séries populaires' },
     ],
   }),
+  pendingComponent: ExplorePending,
   component: ExploreContent,
 });
