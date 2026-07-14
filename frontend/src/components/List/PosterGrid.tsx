@@ -8,10 +8,22 @@ interface PosterGridProps {
   items: WatchlistItem[]
   alt: string
   priority?: boolean
+  /**
+   * Priorité réseau des 4 posters, dérivée de l'ordre d'affichage de la card
+   * ('high' pour les premières, 'low' pour celles du bas) : sous contention
+   * réseau, les covers du haut de la grille chargent avant celles du bas.
+   */
+  fetchPriority?: 'high' | 'auto' | 'low'
   imageSize?: 'w92' | 'w154' | 'w185'
 }
 
-export function PosterGrid({ items, alt, priority = false, imageSize = 'w154' }: PosterGridProps) {
+export function PosterGrid({
+  items,
+  alt,
+  priority = false,
+  fetchPriority,
+  imageSize = 'w154',
+}: PosterGridProps) {
   const posters = items.slice(0, 4).map(item => item.posterPath)
 
   // Pad to 4 slots
@@ -80,6 +92,7 @@ export function PosterGrid({ items, alt, priority = false, imageSize = 'w154' }:
               sizes="(max-width: 768px) 25vw, 12vw"
               className="object-cover"
               priority={priority}
+              fetchPriority={fetchPriority}
               unoptimized
               onLoad={() => markLoaded(index)}
               onError={() => markLoaded(index)}

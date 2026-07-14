@@ -55,6 +55,7 @@ interface SortableWatchlistCardProps {
   onEdit: (watchlist: Watchlist) => void;
   onDelete: (watchlist: Watchlist) => void;
   priority?: boolean;
+  imageFetchPriority?: 'high' | 'auto' | 'low';
 }
 
 function SortableWatchlistCard({
@@ -62,6 +63,7 @@ function SortableWatchlistCard({
   onEdit,
   onDelete,
   priority = false,
+  imageFetchPriority,
 }: SortableWatchlistCardProps) {
   const { content } = useLanguageStore();
 
@@ -93,6 +95,7 @@ function SortableWatchlistCard({
       showSavedBadge={!isOwner && !watchlist.isCollaborator && watchlist.isSaved}
       showCollaborativeBadge={(watchlist.collaborators?.length ?? 0) > 0}
       priority={priority}
+      imageFetchPriority={imageFetchPriority}
       draggableProps={{
         ref: setNodeRef,
         style,
@@ -341,6 +344,9 @@ function ListsContentInner() {
                     setDeleteDialogOpen(true);
                   }}
                   priority={index < 4}
+                  // Priorité réseau étagée selon l'ordre d'affichage : les
+                  // covers du haut chargent avant celles du bas.
+                  imageFetchPriority={index < 4 ? 'high' : index < 10 ? 'auto' : 'low'}
                 />
               ))}
             </ListCardGrid>
