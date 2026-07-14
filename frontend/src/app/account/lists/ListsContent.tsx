@@ -223,8 +223,15 @@ function ListsContentInner() {
   // filtres actifs (afficher toutes les listes). matchMedia évalué après mount.
   const isMobile =
     mounted && typeof window !== 'undefined' && window.matchMedia('(max-width: 749px)').matches;
-  const showOwnedEff = isMobile || showOwned;
-  const showSavedEff = isMobile || showSaved;
+  // `!mounted ||` : avant le montage (SSR + 1er rendu client), on affiche TOUT.
+  // Sinon le HTML SSR omettait les listes suivies (showSaved=false par défaut,
+  // store pas encore réhydraté) et elles s'inséraient dans la grille après
+  // l'hydratation → gros Cumulative Layout Shift dès qu'une suivie n'était pas
+  // en fin de liste (toutes les cards se décalaient). Rendre la grille complète
+  // dès le SSR = zéro insertion. Un utilisateur desktop ayant explicitement
+  // filtré verra l'ajustement au rehydrate : cas minoritaire et choix explicite.
+  const showOwnedEff = !mounted || isMobile || showOwned;
+  const showSavedEff = !mounted || isMobile || showSaved;
 
   // Filter watchlists based on selected filters
   const filteredWatchlists = watchlists.filter((watchlist) => {
