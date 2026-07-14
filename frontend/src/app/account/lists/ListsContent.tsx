@@ -22,14 +22,30 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
 import { PageFade } from '@/components/ui/PageFade';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ListCard } from '@/components/List/ListCard';
 import { ListCardGrid } from '@/components/List/ListCardGrid';
 import { LibraryEmpty } from '@/components/List/LibraryEmpty';
 import { useAuth } from '@/context/auth-context';
-import { CreateListDialog } from '@/components/List/modal/CreateListDialog';
-import { DeleteListDialog } from '@/components/List/modal/DeleteListDialog';
-import { EditListDialog } from '@/components/List/modal/EditListDialog';
+// Dialogs en lazy : importés statiquement, leurs ~870 lignes (+ deps) partaient
+// dans le chunk initial de la page et gonflaient le Total Blocking Time à
+// l'hydratation, alors qu'ils ne servent qu'à l'interaction. Le chunk ne se
+// charge qu'à la première ouverture (cf. private/lighthouse.md §7).
+const CreateListDialog = lazy(() =>
+  import('@/components/List/modal/CreateListDialog').then((m) => ({
+    default: m.CreateListDialog,
+  })),
+);
+const DeleteListDialog = lazy(() =>
+  import('@/components/List/modal/DeleteListDialog').then((m) => ({
+    default: m.DeleteListDialog,
+  })),
+);
+const EditListDialog = lazy(() =>
+  import('@/components/List/modal/EditListDialog').then((m) => ({
+    default: m.EditListDialog,
+  })),
+);
 import { Section } from '@/components/layout/Section';
 import { Button } from '@/components/ui/button';
 import { watchlists as watchlistsApi, type Watchlist } from '@/api';
@@ -123,6 +139,12 @@ function ListsContentInner() {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedWatchlist, setSelectedWatchlist] = useState<Watchlist | null>(null);
+  // Passe à true à la 1ère ouverture du dialog de création et n'en bouge plus :
+  // garde le dialog monté après fermeture (animation de sortie + état conservés).
+  const [createDialogTouched, setCreateDialogTouched] = useState(false);
+  useEffect(() => {
+    if (dialogOpen) setCreateDialogTouched(true);
+  }, [dialogOpen]);
 
   useScrollToTopOnMount();
 
@@ -273,14 +295,21 @@ function ListsContentInner() {
         </Button>
       </div>
 
-      <CreateListDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        onSuccess={handleCreateSuccess}
-      />
+      {/* Monté à la 1ère ouverture puis laissé monté (animation de fermeture
+          préservée). Suspense fallback null : rien à afficher pendant le
+          chargement du chunk (~1 frame). */}
+      {(dialogOpen || createDialogTouched) && (
+        <Suspense fallback={null}>
+          <CreateListDialog
+            open={dialogOpen}
+            onOpenChange={setDialogOpen}
+            onSuccess={handleCreateSuccess}
+          />
+        </Suspense>
+      )}
 
       {selectedWatchlist && (
-        <>
+        <Suspense fallback={null}>
           <EditListDialog
             open={editDialogOpen}
             onOpenChange={setEditDialogOpen}
@@ -293,7 +322,7 @@ function ListsContentInner() {
             onSuccess={() => queryClient.invalidateQueries({ queryKey: mineKey })}
             watchlist={selectedWatchlist}
           />
-        </>
+        </Suspense>
       )}
 
       {loading ? (
