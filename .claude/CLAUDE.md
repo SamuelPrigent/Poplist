@@ -2,6 +2,26 @@
 
 - Never use `rm` to delete files or directories. Always use `trash` instead, to allow recovery in case of mistakes.
 
+## ⛔ Base de données : ne JAMAIS toucher la DB de dev
+
+**Tu ne dois JAMAIS créer, modifier ou supprimer de données dans la base de dev
+locale (`poplist-db`), sous aucun prétexte.** Toute exécution susceptible
+d'écrire (tests, scripts, requêtes de vérification, serveurs que tu lances)
+doit passer par la base de TEST :
+`postgresql://samuel:@localhost:5432/poplist-db-test`.
+
+Concrètement :
+- Backend pour tester : `npm run test:server` (charge `.env.test` → port 4005 +
+  DB de test), JAMAIS `tsx src/index.ts`/`npm run dev` si des écritures sont
+  possibles.
+- E2E : laisser Playwright lancer sa stack. ⚠️ Piège vécu : un serveur front
+  résiduel sur 3005 lancé sans l'env de test proxie `/api` vers le backend DEV
+  (3456) et `reuseExistingServer` le réutilise → les tests écrivent dans la DB
+  de dev. Un garde-fou (`frontend/e2e/global-setup.ts`) fait échouer le run si
+  le proxy n'atteint pas le backend de test ; s'il échoue : tuer les ports
+  3005/4005 et relancer.
+- Lire la DB de dev (SELECT) pour du debug est toléré ; écrire, jamais.
+
 ## Stack
 
 - **Frontend** : TanStack Start (React en SSR via **Vite 8 + Nitro 3**). Ce n'est plus Next.js. Point d'entrée config : `frontend/vite.config.ts`. Dev : `vite dev` (port 3001).
