@@ -20,3 +20,12 @@ export const GOOGLE_EXPO_CLIENT_ID =
   '31083873731-utp0kdcctml6t5770ssrdtqb2ak9cgrk.apps.googleusercontent.com';
 // androidClientId = Android type (needed for production standalone builds)
 export const GOOGLE_ANDROID_CLIENT_ID = '';
+
+/**
+ * Site web public (PWA) — utilisé pour les liens sortants de l'app,
+ * ex. la politique de confidentialité de l'onglet Compte.
+ */
+export const WEB_APP_URL = 'https://poplist.me';
+
+/** Lien de soutien, identique au footer de la PWA. */
+export const BUY_ME_A_COFFEE_URL = 'https://buymeacoffee.com/samuelprigl';
