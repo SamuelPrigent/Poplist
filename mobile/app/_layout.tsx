@@ -1,3 +1,6 @@
+// Effet de bord : enregistre le transport HTTP du SDK généré (Kubb) AVANT
+// tout rendu. Sans lui, les hooks générés jettent au premier appel.
+import '../lib/kubb-transport';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { View, Text, StyleSheet, LogBox } from 'react-native';
