@@ -44,6 +44,31 @@ img {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Grain photographique (hero landing).
+   SVG feTurbulence inline (fractalNoise) : zéro asset externe, zéro requête,
+   rendu net à tous les DPR — la technique « grainy gradients » classique
+   (CSS-Tricks / Frontend Masters). Posé en overlay au-dessus des spots de
+   couleur du hero pour casser le banding des dégradés et donner la texture.
+--------------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------------
+   Titre façon template Strix (section Steps, version « Template » uniquement).
+   Texte en dégradé vertical blanc → gris. Exception assumée à la Weight Rule
+   de DESIGN.md, demandée explicitement pour comparer les deux versions.
+--------------------------------------------------------------------------- */
+.effect-font-gradient {
+  background: linear-gradient(180deg, #fcfdff 30%, #a7abb3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+
 @property --border-angle {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -153,6 +178,50 @@ img {
   --animate-slide-left: slide-left 60s linear infinite;
   --animate-fade-in: fade-in 0.2s ease-out;
   --animate-border-spin: border-spin 9s linear infinite;
+  /* CTA final « Workflow » : point lumineux qui parcourt la ligne. */
+  --animate-flow-dot: flow-dot 7s linear infinite;
+  /* CTA final « Projecteur » : poussières en suspension dans le faisceau. */
+  --animate-dust: dust 9s ease-in-out infinite alternate;
+
+  @keyframes flow-dot {
+    0% {
+      left: 0%;
+      opacity: 0;
+    }
+    6% {
+      opacity: 1;
+    }
+    94% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes dust {
+    from {
+      transform: translateY(0);
+      opacity: 0.5;
+    }
+    to {
+      transform: translateY(-16px);
+      opacity: 0.15;
+    }
+  }
+
+  /* CTA final « Workflow » : flottement doux des tuiles de plateformes. */
+  --animate-tile-float: tile-float 5s ease-in-out infinite alternate;
+
+  @keyframes tile-float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-7px);
+    }
+  }
 
   @keyframes border-spin {
     to {
