@@ -33,10 +33,11 @@ Concrètement :
 
 - Vérifie toujours que le build TypeScript passe : depuis `frontend/`, `npm run typecheck` (= `tsc --noEmit -p tsconfig.json`).
 
-## Tu ne dois jamais commit
+## Commits et worktrees
 
-- Tu ne dois jamais tenter de commit ou push la seul personne qui fait ça c'est moi
-- la seul commande git que tu peux utiliser c'est git history pour voir l'historique des modifications d'un fichier pour le debug
+- Un commit par sujet, fait par l'agent avec le skill `commit` après accord dans le chat (règle globale). L'agent ne pousse jamais : c'est Samuel qui pousse.
+- **Pas de worktree par défaut** : on travaille tous dans le dossier principal, pour voir les changements en direct et tester l'UX à la main ; une base de test et des ports partagés rendraient aussi plusieurs copies difficiles à faire tourner ensemble. Plusieurs sujets en parallèle restent possibles : le skill `commit` n'indexe que les fichiers ou les blocs de chacun.
+- Un worktree seulement si Samuel le demande. L'agent peut le suggérer en une ligne pour un gros refactor qui casserait la compilation longtemps, sans le lancer de lui-même.
 
 ## Design : DESIGN.md et PRODUCT.md font autorité
 
